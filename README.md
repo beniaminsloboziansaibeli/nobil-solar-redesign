@@ -127,7 +127,7 @@ Logo-ul și numele „Nobil“ aparțin clientului și apar aici cu acordul lui.
 ## Licență
 
 Codul este sub licența [MIT](LICENSE). Excepții: numele și logo-ul „Nobil“ (ale clientului), fonturile (SIL OFL 1.1)
-și capturile site-ului live — detalii în [`LICENSE`](LICENSE).
+și capturile site-ului live — detalii în [`NOTICE`](NOTICE).
 
 ---
 

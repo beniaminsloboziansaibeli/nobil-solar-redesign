@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Not covered by this license:
-
-- The "Nobil" / "nobil." name and logo (src/assets/brand/, src/assets/icons/app/,
-  src/assets/email/logo.png) belong to Nobil GmbH and are shown here with the
-  client's permission. They may not be reused.
-- The fonts in src/assets/fonts/ and presentation/fonts/ are licensed under the
-  SIL Open Font License 1.1 (see src/assets/fonts/LICENSES.md).
-- Before/after screenshots in docs/case-study/ show the client's public website.
