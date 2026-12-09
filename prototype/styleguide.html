@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="de" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Styleguide | Nobil Solar</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/icons/app/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icons/app/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icons/app/apple-touch-icon.png"><link rel="manifest" href="/assets/icons/app/site.webmanifest">
+  <link rel="stylesheet" href="/dist/main.css">
+  <script type="module" src="/dist/main.js"></script>
+</head>
+<body>
+  <main id="main">
+    <header class="section">
+      <div class="container sg-head">
+        <span class="sg-label">Designsystem</span>
+        <h1>Styleguide</h1>
+        <p class="measure">Farben, Schrift, Abstände und Raster aus <code>tokens.css</code>. plus Komponenten (2.2–2.4). Header &amp; Footer: <a class="link" href="/header.html">header.html</a>.</p>
+        
+      </div>
+    </header>
+
+    <nav class="sg-nav" aria-label="Styleguide-Inhalt"><ul class="sg-toc">
+          <li><a href="#farben">Farben</a></li>
+          <li><a href="#typografie">Typografie</a></li>
+          <li><a href="#abstaende">Abstände</a></li>
+          <li><a href="#raster">Raster</a></li>
+          <li><a href="#form">Form &amp; Tiefe</a></li>
+          <li><a href="#platzhalter">Platzhalter</a></li>
+          <li><a href="#icons">Icons</a></li>
+          <li><a href="#buttons">Buttons &amp; Links</a></li>
+          <li><a href="#labels">Labels</a></li>
+          <li><a href="#header">Sektions-Kopf</a></li>
+          <li><a href="#karten">Karten</a></li>
+          <li><a href="#faq">Akkordeon</a></li>
+          <li><a href="#tabs">Tabs</a></li>
+          <li><a href="#slider">Slider</a></li>
+          <li><a href="#video">Video</a></li>
+          <li><a href="#zahlen">Kennzahlen</a></li>
+          <li><a href="#formular">Formular</a></li>
+          <li><a href="#bewegung">Bewegung</a></li>
+          <li><a href="/header.html">Header &amp; Footer ↗</a></li>
+          <li><a href="/logo.html">Logo ↗</a></li>
+          <li><a href="#dunkel">Dunkles Band</a></li>
+        </ul></nav>
+
+    <!-- ---------- Colour ---------- -->
+    <section class="section" id="farben" aria-labelledby="farben-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">01</span>
+          <h2 id="farben-title">Farben</h2>
+          <p class="measure">Hell, neutral, ruhig. Graphit für Text, Orange nur als Sonne. Kontrast nach WCAG 2.1 gemessen.</p>
+        </div>
+
+        <ul class="sg-swatches">
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--color-bg)"></div><b>Hintergrund</b><span class="sg-meta">--color-bg · #FFFFFF</span><span>Seitenhintergrund</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--color-surface)"></div><b>Fläche</b><span class="sg-meta">--color-surface · #F6F6F5</span><span>Ruhige Felder, Kacheln, Kontaktbox</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--color-ink)"></div><b>Graphit</b><span class="sg-meta">--color-ink · #1F2024</span><span>Text, Hauptbutton · 16,3 : 1</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--color-muted)"></div><b>Gedämpft</b><span class="sg-meta">--color-muted · #686A70</span><span>Zweittext, Labels · 5,4 : 1</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--color-line)"></div><b>Linie</b><span class="sg-meta">--color-line · #ECECEA</span><span>Haarlinien, nur dekorativ</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--color-line-strong)"></div><b>Linie stark</b><span class="sg-meta">--color-line-strong · #8A8C92</span><span>Ränder von Feldern und Chips · 3,4 : 1</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--color-accent)"></div><b>Sonne</b><span class="sg-meta">--color-accent · #EF7830</span><span>Nur dekorativ: Punkt, Sterne, Linien · nie Text</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--color-accent-strong)"></div><b>Sonne kräftig</b><span class="sg-meta">--color-accent-strong · #E26A22</span><span>Gefüllte Elemente mit weißem Icon · 3,3 : 1</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--color-accent-text)"></div><b>Orange Text</b><span class="sg-meta">--color-accent-text · #B04A12</span><span>Eyebrows, Kennzahl-Labels, Fehler · 5,5 : 1</span></li>
+        </ul>
+
+        <p class="sg-label">Illustration</p>
+        <ul class="sg-swatches">
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--ill-top)"></div><span class="sg-meta">--ill-top · #FFFFFF</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--ill-left)"></div><span class="sg-meta">--ill-left · #EFEFED</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--ill-right)"></div><span class="sg-meta">--ill-right · #DADAD6</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--ill-dark)"></div><span class="sg-meta">--ill-dark · #2B2C31</span></li>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="--sw: var(--ill-line)"></div><span class="sg-meta">--ill-line · #8A8C92</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- Type ---------- -->
+    <section class="section" id="typografie" aria-labelledby="typo-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">02</span>
+          <h2 id="typo-title">Typografie</h2>
+          <p class="measure">Eine Schrift: Geist 300 / 400 / 500, selbst gehostet. Eleganz durch Größe und Gewicht, nie durch Fettdruck.</p>
+        </div>
+
+        <ul class="sg-type">
+          <li><span class="sg-meta">--text-display<br>40–84 px · 300 · 1,02</span><p class="text-display">Ihr komplettes Energiesystem mit Solaranlage, Speicher und Wärmepumpe.</p></li>
+          <li><span class="sg-meta">--text-h2<br>32–44 px · 300 · 1,05</span><p class="text-h2">In 3 einfachen Schritten zu Ihrer Solaranlage</p></li>
+          <li><span class="sg-meta">--text-h3<br>28–44 px · 300 · 1,1</span><p class="text-h3">Nobil Solar Lösungen</p></li>
+          <li><span class="sg-meta">--text-quote<br>26–48 px · 300 · 1,15</span><p class="text-quote">„So eine Betreuung findet man selten am Bau.“</p></li>
+          <li><span class="sg-meta">--text-num<br>48–88 px · 300 · 0,9</span><p class="text-num">600+</p></li>
+          <li><span class="sg-meta">--text-l<br>20–24 px · 400 · 1,3</span><p class="text-l">Ganzheitliche Energielösungen aus einer Hand.</p></li>
+          <li><span class="sg-meta">--text-m · Fließtext<br>17 px · 400 · 1,6</span><p class="measure">Ganzheitliche Energielösungen aus einer Hand: Solaranlagen, Stromspeicher, Wärmepumpen, Klimaanlagen und Wallboxen. Ä Ö Ü ß – „Anführungszeichen“ · 4,9 / 5</p></li>
+          <li><span class="sg-meta">--text-s · UI<br>15 px · 400–500 · 1,5</span><p class="text-s">Beratung anfragen · <b>Kostenlos und unverbindlich</b></p></li>
+          <li><span class="sg-meta">--text-xs · Meta<br>13 px · 400 · 1,4</span><p class="text-xs text-muted">Augsburg · Photovoltaik · Stromspeicher</p></li>
+          <li><span class="sg-meta">.text-caps · Eyebrow<br>13 px · +0,08 em</span><p class="sg-label">So arbeiten wir</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- Spacing ---------- -->
+    <section class="section" id="abstaende" aria-labelledby="space-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">03</span>
+          <h2 id="space-title">Abstände</h2>
+          <p class="measure">Fünf Stufen. Sektionsabstand oben = <code>--space-5 × 1,3</code>.</p>
+        </div>
+        <ul class="sg-space">
+          <li><span class="sg-meta">--space-1 · 8 px</span><span class="sg-space__bar" style="--sp: var(--space-1)"></span></li>
+          <li><span class="sg-meta">--space-2 · 16 px</span><span class="sg-space__bar" style="--sp: var(--space-2)"></span></li>
+          <li><span class="sg-meta">--space-3 · 24 px</span><span class="sg-space__bar" style="--sp: var(--space-3)"></span></li>
+          <li><span class="sg-meta">--space-4 · 40 px</span><span class="sg-space__bar" style="--sp: var(--space-4)"></span></li>
+          <li><span class="sg-meta">--space-5 · 48–96 px</span><span class="sg-space__bar" style="--sp: var(--space-5)"></span></li>
+          <li><span class="sg-meta">--section-space</span><span class="sg-space__bar" style="--sp: var(--section-space)"></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- Layout ---------- -->
+    <section class="section" id="raster" aria-labelledby="grid-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">04</span>
+          <h2 id="grid-title">Raster</h2>
+          <p class="measure">Container max. 76 rem inkl. Rand, Rand 16–40 px. Kein 12-Spalten-Raster – drei bewährte Aufteilungen, zweispaltig ab 60 rem Sektionsbreite.</p>
+        </div>
+
+        <div class="sg-demo">
+          <span class="sg-meta">.split--text-media · 4 | 8 (Region, Quiz)</span>
+          <div class="split split--text-media"><div class="sg-box">Text</div><div class="sg-box">Bild / Karte</div></div>
+        </div>
+        <div class="sg-demo">
+          <span class="sg-meta">.split--media-text · 5 | 6 (Kundenstory)</span>
+          <div class="split split--media-text"><div class="sg-box">Bild 4 : 5</div><div class="sg-box">Zitat</div></div>
+        </div>
+        <div class="sg-demo">
+          <span class="sg-meta">.split--list-aside · 7 | 4 (FAQ &amp; Kontakt)</span>
+          <div class="split split--list-aside"><div class="sg-box">Liste</div><div class="sg-box">Kontakt</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Shape, depth, focus, motion ---------- -->
+    <section class="section" id="form" aria-labelledby="shape-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">05</span>
+          <h2 id="shape-title">Form, Tiefe, Fokus, Bewegung</h2>
+          <p class="measure">Eckig überall (nur Sonne und Punkte sind rund). Tiefe sparsam: Schatten nur für Dinge, die auf etwas liegen. Ein Fokus-Ring für alles. Eine Dauer, eine Kurve.</p>
+        </div>
+        <ul class="sg-shapes">
+          <li><span class="sg-shape"></span><b>Radius 0</b><span class="sg-meta">--radius</span></li>
+          <li><span class="sg-shape sg-shape--round"></span><b>Rund nur Sonne / Punkte</b><span class="sg-meta">--radius-round</span></li>
+          <li><span class="sg-shape sg-shape--lines"></span><b>Linien 1 px / 2 px</b><span class="sg-meta">--hairline · --line-active</span></li>
+          <li><span class="sg-shape sg-shape--shadow"></span><b>Liegt auf etwas</b><span class="sg-meta">--shadow-1</span></li>
+          <li><span class="sg-shape sg-shape--obj"></span><b>Objekt-Schatten</b><span class="sg-meta">--shadow-obj</span></li>
+          <li><span class="sg-shape sg-shape--glow"></span><b>Sonnen-Glanz</b><span class="sg-meta">--glow-sun</span></li>
+          <li><span class="sg-shape sg-shape--focus" tabindex="0" role="img" aria-label="Fokus-Beispiel"></span><b>Fokus 3 px Graphit</b><span class="sg-meta">--focus-width · --focus-color</span></li>
+          <li><span class="sg-shape sg-shape--motion"></span><b>Hover: 800 ms, sanft</b><span class="sg-meta">--dur · --ease · --lift</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- Placeholders ---------- -->
+    <section class="section" id="platzhalter" aria-labelledby="ph-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">06</span>
+          <h2 id="ph-title">Platzhalter für Fotos &amp; Videos</h2>
+          <p class="measure">Solange echte Aufnahmen fehlen: endgültiges Seitenverhältnis + ID aus <code>docs/MEDIA.md</code> (Etikett nur im Prototyp). Hell für ruhige Stellen, dunkel wo weiße Schrift darauf steht.</p>
+        </div>
+        <ul class="sg-ph">
+          <li><div class="media-ph is-proto" data-media="T1 · 16:9" style="--ratio: 16 / 9"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#play"/></svg></div><span class="sg-meta">16:9 · Film, Video</span></li>
+          <li><div class="media-ph media-ph--dark is-proto" data-media="K1 · 4:5" style="--ratio: 4 / 5"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#play"/></svg></div><span class="sg-meta">4:5 · Kundenbild (dunkel)</span></li>
+          <li><div class="media-ph is-proto" data-media="P1 · 3:2" style="--ratio: 3 / 2"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div><span class="sg-meta">3:2 · Projektfoto</span></li>
+          <li><div class="media-ph is-proto" data-media="M1 · 1:1" style="--ratio: 1"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div><span class="sg-meta">1:1 · Karte, Porträt</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- Icons ---------- -->
+    <section class="section" id="icons" aria-labelledby="icons-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">07</span>
+          <h2 id="icons-title">Icons</h2>
+          <p class="measure">Ein SVG-Sprite, 24er-Raster, 1,5 px Linie, eckige Enden – bewusst wenige. Farbe = Textfarbe.</p>
+        </div>
+        <ul class="sg-icons"><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"/></svg><span class="sg-meta">plus</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#minus"/></svg><span class="sg-meta">minus</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#close"/></svg><span class="sg-meta">close</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"/></svg><span class="sg-meta">check</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg><span class="sg-meta">arrow-right</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-left"/></svg><span class="sg-meta">arrow-left</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-up-right"/></svg><span class="sg-meta">arrow-up-right</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg><span class="sg-meta">chevron-down</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-right"/></svg><span class="sg-meta">chevron-right</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#play"/></svg><span class="sg-meta">play</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#star"/></svg><span class="sg-meta">star</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#phone"/></svg><span class="sg-meta">phone</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#mail"/></svg><span class="sg-meta">mail</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg><span class="sg-meta">map-pin</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#clock"/></svg><span class="sg-meta">clock</span></li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#whatsapp"/></svg><span class="sg-meta">whatsapp</span></li></ul>
+      </div>
+    </section>
+
+    <!-- ---------- Buttons & links ---------- -->
+    <section class="section" id="buttons" data-module="toggle" aria-labelledby="buttons-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">08</span>
+          <h2 id="buttons-title">Buttons &amp; Links</h2>
+          <p class="measure">Ein Hauptbutton pro Ansicht. Orange nur als Punkt bzw. als „+“ – nie als Fläche für Text.</p>
+        </div>
+        <div class="sg-row">
+          <a class="btn" href="/kontakt/">Beratung anfragen</a>
+          <a class="btn btn--secondary" href="/quiz/">Angebot anfragen</a>
+          <a class="btn btn--s" href="/kontakt/">Beratung</a>
+          <a class="btn btn--secondary btn--s" href="tel:+498210000000"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#phone"/></svg>0821 0000000</a>
+        </div>
+        <div class="sg-row">
+          <button class="icon-btn" type="button" aria-label="Zurück"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-left"/></svg></button>
+          <button class="icon-btn" type="button" aria-label="Weiter"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></button>
+          <button class="icon-btn" type="button" aria-label="Zurück" disabled><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-left"/></svg></button>
+          <button class="icon-btn icon-btn--accent" type="button" aria-label="Details öffnen" aria-expanded="false" data-toggle><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"/></svg></button>
+          <button class="icon-btn icon-btn--accent icon-btn--s" type="button" aria-label="Details öffnen" aria-expanded="true" data-toggle><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"/></svg></button>
+          <span class="sg-meta">„+“ klicken: geöffnet = weiß mit „×“</span>
+        </div>
+        <div class="sg-row">
+          <p class="measure">Fließtext mit <a class="link" href="/uber-uns/">einem Textlink</a> – Unterstrich 1 px, beim Hover orange.</p>
+        </div>
+        <div class="sg-row">
+          <a class="link-arrow" href="/photovoltaik/">Mehr erfahren <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></a>
+          <a class="link-plus" href="/projects/">Mehr Kundenstimmen <span class="icon-btn icon-btn--s icon-btn--accent"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"/></svg></span></a>
+        </div>
+        <ul class="link-rows sg-rows">
+          <li><a class="link-row" href="/photovoltaik/"><span><span class="link-row__title">Photovoltaik</span><span class="link-row__meta">bis zu 70 % Eigenstrom</span></span><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></a></li>
+          <li><a class="link-row" href="/stromspeicher/"><span><span class="link-row__title">Stromspeicher</span><span class="link-row__meta">+30 % Energie nutzbar</span></span><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></a></li>
+          <li><a class="link-row" href="/warmepumpen/"><span><span class="link-row__title">Wärmepumpe</span><span class="link-row__meta">60 % weniger Heizkosten</span></span><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- Labels ---------- -->
+    <section class="section" id="labels" data-module="toggle" aria-labelledby="labels-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">09</span>
+          <h2 id="labels-title">Eyebrow, Badges, Bewertung, Chips</h2>
+        </div>
+        <div class="sg-row">
+          <span class="eyebrow">So arbeiten wir</span>
+          <span class="eyebrow eyebrow--accent eyebrow--plain">Photovoltaik</span>
+        </div>
+        <div class="sg-row">
+          <ul class="badges"><li class="badge">Bobingen</li><li class="badge"><b>[[TODO]]</b> kWp</li><li class="badge">Stromspeicher</li></ul>
+          <ul class="badges"><li class="badge badge--outline">Bayern</li><li class="badge badge--outline">Baden-Württemberg</li></ul>
+        </div>
+        <div class="sg-row">
+          <span class="rating"><span class="rating__stars" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#star"/></svg></span><b>4,9</b> von 5 · Google</span>
+        </div>
+        <div class="sg-row" role="group" aria-label="Interesse">
+          <button class="chip" type="button" aria-pressed="true" data-toggle>Photovoltaik</button>
+          <button class="chip" type="button" aria-pressed="false" data-toggle>Stromspeicher</button>
+          <button class="chip" type="button" aria-pressed="false" data-toggle>Wärmepumpe</button>
+          <button class="chip" type="button" aria-pressed="false" data-toggle>Wallbox</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Section headers ---------- -->
+    <section class="section" id="header" aria-labelledby="header-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">10</span>
+          <h2 id="header-title">Sektions-Kopf</h2>
+          <p class="measure">Eyebrow + Titel (+ ein Satz, + eine Aktion). Beantwortet: Wozu ist dieser Abschnitt da?</p>
+        </div>
+        <div class="sg-demo">
+          <span class="sg-meta">.section-head</span>
+          <div class="section-head sg-frame">
+            <div class="section-head__title"><span class="eyebrow">So arbeiten wir</span><h3 class="text-h2">In 3 einfachen Schritten zu Ihrer Solaranlage</h3></div>
+          </div>
+        </div>
+        <div class="sg-demo">
+          <span class="sg-meta">.section-head--split</span>
+          <div class="section-head section-head--split sg-frame">
+            <div class="section-head__title"><span class="eyebrow">Leistungen</span><h3 class="text-h2">Nobil Solar Lösungen</h3></div>
+            <div class="section-head__intro"><p>Ganzheitliche Energielösungen aus einer Hand: Solaranlagen, Stromspeicher, Wärmepumpen, Klimaanlagen und Wallboxen.</p><a class="link-arrow" href="/photovoltaik/">Alle Leistungen <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></a></div>
+          </div>
+        </div>
+        <div class="sg-demo">
+          <span class="sg-meta">.section-head--center</span>
+          <div class="section-head section-head--center sg-frame">
+            <div class="section-head__title"><span class="eyebrow">Kundenstimmen</span><h3 class="text-h2">Das sagen unsere Kunden</h3></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Cards ---------- -->
+    <section class="section" id="karten" aria-labelledby="karten-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">11 · alle vier im Einsatz</span>
+          <h2 id="karten-title">Karten</h2>
+          <p class="measure">Bild- bzw. objektgeführt, ruhig, ohne Rahmen – nie „Karte auf Karte“. Auf dem Handy als wischbare Reihe. Platzhalter = späteres Foto.</p>
+        </div>
+
+        <div class="sg-demo">
+          <span class="sg-label">A · Bildkarte (wie EKD) — Leistungen mit Foto</span>
+          <ul class="cards">
+            <li class="card card--photo">
+              <div class="card__media"><div class="media-ph media-ph--dark is-proto" data-media="S1 · 4:5"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div></div>
+              <div class="card__body">
+                <h3>Photovoltaik</h3>
+                <div class="card__foot"><a class="card__link" href="/photovoltaik/">Mehr zu Photovoltaik</a><span class="icon-btn icon-btn--s icon-btn--accent" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></span></div>
+              </div>
+            </li>
+            <li class="card card--photo">
+              <div class="card__media"><div class="media-ph media-ph--dark is-proto" data-media="S2 · 4:5"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div></div>
+              <div class="card__body">
+                <h3>Wärmepumpe</h3>
+                <div class="card__foot"><a class="card__link" href="/warmepumpen/">Mehr zu Wärmepumpe</a><span class="icon-btn icon-btn--s icon-btn--accent" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></span></div>
+              </div>
+            </li>
+            <li class="card card--photo">
+              <div class="card__media"><div class="media-ph media-ph--dark is-proto" data-media="S3 · 4:5"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div></div>
+              <div class="card__body">
+                <h3>Stromspeicher</h3>
+                <div class="card__foot"><a class="card__link" href="/stromspeicher/">Mehr zu Stromspeicher</a><span class="icon-btn icon-btn--s icon-btn--accent" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></span></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="sg-demo">
+          <span class="sg-label">B · Produktkarte (wie 1KOMMA5° / Enpal) — Leistungen mit Produktbild</span>
+          <ul class="cards cards--4">
+            <li class="card card--product">
+              <div class="card__media"><picture><source srcset="/assets/images/products/pv-module-full-black.avif" type="image/avif"><img src="/assets/images/products/pv-module-full-black.webp" width="1288" height="1800" alt="Full-Black-Solarmodul" loading="lazy" decoding="async"></picture></div>
+              <h3><a class="card__link" href="/photovoltaik/">Photovoltaik</a></h3>
+              <p class="card__kpi">bis zu 70 % Eigenstrom</p>
+              <p class="card__text">Mehr eigene Energie das ganze Jahr über.</p>
+              <span class="link-arrow" aria-hidden="true">Mehr erfahren <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></span>
+            </li>
+            <li class="card card--product">
+              <div class="card__media"><picture><source srcset="/assets/images/products/battery-modular.avif" type="image/avif"><img src="/assets/images/products/battery-modular.webp" width="704" height="1024" alt="Modularer Batteriespeicher" loading="lazy" decoding="async"></picture></div>
+              <h3><a class="card__link" href="/stromspeicher/">Stromspeicher</a></h3>
+              <p class="card__kpi">+30 % Energie nutzbar</p>
+              <p class="card__text">Nutzen Sie die Sonne auch abends und nachts.</p>
+              <span class="link-arrow" aria-hidden="true">Mehr erfahren <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></span>
+            </li>
+            <li class="card card--product">
+              <div class="card__media"><picture><source srcset="/assets/images/products/heat-pump-indoor-outdoor.avif" type="image/avif"><img src="/assets/images/products/heat-pump-indoor-outdoor.webp" width="840" height="630" alt="Wärmepumpe mit Innen- und Außeneinheit" loading="lazy" decoding="async"></picture></div>
+              <h3><a class="card__link" href="/warmepumpen/">Wärmepumpe</a></h3>
+              <p class="card__kpi">60 % weniger Heizkosten</p>
+              <p class="card__text">Energieeffizient heizen &amp; maximaler Komfort.</p>
+              <span class="link-arrow" aria-hidden="true">Mehr erfahren <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></span>
+            </li>
+            <li class="card card--product">
+              <div class="card__media"><picture><source srcset="/assets/images/products/solax-wallbox.avif" type="image/avif"><img src="/assets/images/products/solax-wallbox.webp" width="1100" height="1422" alt="Wallbox an der Wand" loading="lazy" decoding="async"></picture></div>
+              <h3><a class="card__link" href="/wallbox/">Wallbox</a></h3>
+              <p class="card__kpi">100 % Sonne fürs Auto</p>
+              <p class="card__text">Laden Sie Ihr Elektroauto mit Sonnenenergie.</p>
+              <span class="link-arrow" aria-hidden="true">Mehr erfahren <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#arrow-right"/></svg></span>
+            </li>
+          </ul>
+        </div>
+        <div class="sg-demo">
+          <span class="sg-label">C · Ratgeber-Karte (wie 1KOMMA5°) — Blog</span>
+          <ul class="cards">
+            <li class="card card--article">
+              <div class="card__body"><span class="eyebrow eyebrow--plain eyebrow--accent">Photovoltaik</span><h3><a class="card__link" href="/blog/photovoltaik-mit-oder-ohne-speicher/">Photovoltaik mit oder ohne Speicher?</a></h3></div>
+              <div class="card__media"><div class="media-ph is-proto" data-media="B · 3:2"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div></div>
+            </li>
+            <li class="card card--article">
+              <div class="card__body"><span class="eyebrow eyebrow--plain eyebrow--accent">Wärmepumpe</span><h3><a class="card__link" href="/blog/waermepumpe-kosten-was-kostet-kauf-einbau-und-betrieb-wirklich/">Wärmepumpe Kosten: Was kosten Kauf, Einbau und Betrieb wirklich?</a></h3></div>
+              <div class="card__media"><div class="media-ph is-proto" data-media="B · 3:2"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div></div>
+            </li>
+            <li class="card card--article">
+              <div class="card__body"><span class="eyebrow eyebrow--plain eyebrow--accent">Förderung</span><h3><a class="card__link" href="/blog/photovoltaik-foerderung-2026/">Photovoltaik Förderung 2026</a></h3></div>
+              <div class="card__media"><div class="media-ph is-proto" data-media="B · 3:2"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div></div>
+            </li>
+          </ul>
+        </div>
+        <div class="sg-demo">
+          <span class="sg-label">D · Projektkarte (wie Enpal) — Projekte &amp; Kundenstimmen</span>
+          <ul class="cards">
+            <li class="card card--project">
+              <div class="card__media"><img src="/assets/images/testimonials/zw.webp" width="800" height="1000" alt="Standbild aus dem Kundenvideo mit Kunde A., Bobingen" loading="lazy" decoding="async"></div>
+              <span class="card__meta">Bobingen</span>
+              <h3><a class="card__link" href="/projects/">Kunde A.</a></h3>
+              <ul class="badges"><li class="badge">Photovoltaik</li><li class="badge"><b>[[TODO]]</b> kWp</li><li class="badge">Speicher [[TODO]]</li></ul>
+            </li>
+            <li class="card card--project">
+              <div class="card__media"><img src="/assets/images/testimonials/ag.webp" width="800" height="1000" alt="Standbild aus dem Kundenvideo, Augsburg" loading="lazy" decoding="async"></div>
+              <span class="card__meta">Augsburg</span>
+              <h3><a class="card__link" href="/projects/">[[TODO: Name]]</a></h3>
+              <ul class="badges"><li class="badge">Photovoltaik</li><li class="badge"><b>[[TODO]]</b> kWp</li></ul>
+            </li>
+            <li class="card card--project">
+              <div class="card__media"><div class="media-ph is-proto" data-media="P · 3:2"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div></div>
+              <span class="card__meta">[[TODO: Ort]]</span>
+              <h3><a class="card__link" href="/projects/">[[TODO: Projekt]]</a></h3>
+              <ul class="badges"><li class="badge">Wärmepumpe</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Accordion ---------- -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">12</span>
+          <h2 id="faq-title">Akkordeon (FAQ)</h2>
+          <p class="measure">Natives <code>&lt;details&gt;</code>, ohne JavaScript; immer nur eine Antwort offen (<code>name</code>).</p>
+        </div>
+        <div class="accordion sg-narrow">
+          <details class="accordion__item" name="sg-faq" open>
+            <summary>Lohnt sich eine Photovoltaikanlage in meiner Region?<span class="accordion__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#minus"/></svg></span></summary>
+            <div class="accordion__body"><p>Ja, in der Regel lohnt sich Photovoltaik nahezu überall – auch in Regionen mit weniger Sonnenstunden. Gründe:</p><ul><li>moderne Module arbeiten sehr effizient und benötigen keine direkte Sonneneinstrahlung</li><li>in Deutschland wird flächendeckend ausreichend Solarenergie erzeugt</li><li>steigende Strompreise erhöhen die Wirtschaftlichkeit</li><li>regionale Förderungen verbessern die Rendite</li><li>Ost-/West-Dächer liefern ebenfalls sehr gute Erträge</li></ul><p>Eine Standortanalyse zeigt genau, wie viel Energie Ihr Dach erzeugen kann und welche Größe wirtschaftlich sinnvoll ist.</p></div>
+          </details>
+          <details class="accordion__item" name="sg-faq">
+            <summary>Welche Genehmigungen oder Anmeldungen sind für eine Photovoltaikanlage erforderlich?<span class="accordion__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#minus"/></svg></span></summary>
+            <div class="accordion__body"><p>Für die meisten Photovoltaikanlagen benötigen Sie keine bauliche Genehmigung. Jedoch sind einige Anmeldungen erforderlich:</p><ul><li>Meldung beim Netzbetreiber</li><li>Eintrag im Marktstammdatenregister (MaStR)</li><li>ggf. Anmeldung eines Batteriespeichers</li><li>bei größeren Anlagen: Netzverträglichkeitsprüfung</li></ul><p>Bei denkmalgeschützten Gebäuden oder besonderen Dachformen können zusätzliche Genehmigungen nötig sein. Wir übernehmen auf Wunsch alle erforderlichen Anmeldeprozesse.</p></div>
+          </details>
+          <details class="accordion__item" name="sg-faq">
+            <summary>Kann ich eine Wallbox mit meiner Photovoltaikanlage kombinieren?<span class="accordion__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#minus"/></svg></span></summary>
+            <div class="accordion__body"><p>Ja. Eine Wallbox lässt sich hervorragend mit einer Photovoltaikanlage kombinieren. Vorteile:</p><ul><li>Laden mit eigenem Solarstrom</li><li>maximale Kosteneinsparung</li><li>auf Wunsch Überschussladen, bei dem ausschließlich überschüssige PV-Energie zum Laden verwendet wird</li><li>geringere Abhängigkeit vom Stromnetz</li><li>optimale Nutzung der eigenen Energieerzeugung</li></ul><p>Viele Wallbox-Modelle bieten eine intelligente PV-Anbindung und passen die Ladeleistung automatisch an den aktuellen Solarstrom an.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Tabs ---------- -->
+    <section class="section" id="tabs" aria-labelledby="tabs-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">13</span>
+          <h2 id="tabs-title">Linien-Tabs</h2>
+          <p class="measure">Pfeiltasten, Pos1/Ende. Ohne JavaScript stehen alle Inhalte untereinander.</p>
+        </div>
+        <div class="tabs" data-module="tabs">
+          <div class="tabs__list" role="tablist" aria-label="So arbeiten wir"><button class="tabs__tab" type="button" role="tab" id="sg-tab-01" aria-controls="sg-panel-01" aria-selected="true"><span class="tabs__name">01 · Anfrage &amp; Planung</span><span class="tabs__meta">Satellitenanalyse</span></button><button class="tabs__tab" type="button" role="tab" id="sg-tab-02" aria-controls="sg-panel-02" aria-selected="false"><span class="tabs__name">02 · Montage</span><span class="tabs__meta">meist an einem Arbeitstag</span></button><button class="tabs__tab" type="button" role="tab" id="sg-tab-03" aria-controls="sg-panel-03" aria-selected="false"><span class="tabs__name">03 · Inbetriebnahme</span><span class="tabs__meta">inkl. Notstrom-Test</span></button></div>
+          <div class="tabs__panel split split--text-media" role="tabpanel" id="sg-panel-01" aria-labelledby="sg-tab-01" tabindex="0">
+            <div><p class="eyebrow">Schritt 01</p><h3 class="text-h3">Anfrage &amp; Planung</h3><p class="text-muted">Wir analysieren Ihr Dach per Satellit und senden Ihnen innerhalb eines Werktags ein Angebot.</p></div>
+            <div class="media-ph is-proto" data-media="P1 · 16:9"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div>
+          </div>
+          <div class="tabs__panel split split--text-media" role="tabpanel" id="sg-panel-02" aria-labelledby="sg-tab-02" tabindex="0">
+            <div><p class="eyebrow">Schritt 02</p><h3 class="text-h3">Montage</h3><p class="text-muted">Die Installation erfolgt meist an einem Arbeitstag.</p></div>
+            <div class="media-ph is-proto" data-media="P2 · 16:9"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div>
+          </div>
+          <div class="tabs__panel split split--text-media" role="tabpanel" id="sg-panel-03" aria-labelledby="sg-tab-03" tabindex="0">
+            <div><p class="eyebrow">Schritt 03</p><h3 class="text-h3">Inbetriebnahme</h3><p class="text-muted">Inbetriebnahme inklusive Notstrom-Test, danach Überwachung und 24/7-Kundensupport.</p></div>
+            <div class="media-ph is-proto" data-media="P3 · 16:9"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#map-pin"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Slider ---------- -->
+    <section class="section" id="slider" aria-labelledby="slider-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">14</span>
+          <h2 id="slider-title">Slider</h2>
+          <p class="measure">Ohne Bedienelemente: läuft alle 5 s weiter und beginnt am Ende von vorn. Hält an bei Maus darüber, Tastaturfokus, Berührung oder wenn nicht sichtbar; wischen geht immer. Bei reduzierter Bewegung steht er still.</p>
+        </div>
+        <div class="slider slider--peek" data-module="rail" data-autoplay="5000">
+          <ul class="slider__track" data-rail-track tabindex="0" aria-label="Kundenstimmen – läuft automatisch, pausiert bei Maus, Fokus oder Berührung">
+            <li><blockquote class="quote-card"><p>„So eine Betreuung findet man selten am Bau: Nobil hört zu, geht auf jeden Wunsch ein und liefert eine Lösung, die rundum begeistert.“</p><footer><strong>Kunde A.</strong><span>Bobingen</span></footer></blockquote></li>
+            <li><blockquote class="quote-card"><p>„Was mich wirklich überzeugt hat, war die Beratung von Nobil. Vom ersten Moment an absolut vertrauensvoll.“</p><footer><strong>Kunde</strong><span>Augsburg</span></footer></blockquote></li>
+            <li><blockquote class="quote-card"><p>„Die Beratung und Umsetzung waren hervorragend; sowohl technisch als auch finanziell wurden alle unsere Anforderungen vollständig erfüllt.“</p><footer><strong>Kunde C.</strong><span>München</span></footer></blockquote></li>
+            <li><blockquote class="quote-card"><p>„Die Installation verlief sehr zügig, und alle kleineren Probleme wurden fachgerecht behoben.“</p><footer><strong>Kunde D.</strong><span>Lehrberg</span></footer></blockquote></li>
+          </ul>
+          <div class="slider__dots" data-rail-dots aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Video ---------- -->
+    <section class="section" id="video" aria-labelledby="video-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">15</span>
+          <h2 id="video-title">Video (Klick zum Laden)</h2>
+          <p class="measure">Vor dem Klick wird nichts von YouTube geladen; danach youtube-nocookie.com. Standbild später selbst gehostet.</p>
+        </div>
+        <div class="sg-video" data-module="ytfacade">
+          <div class="video" style="--ratio: 4 / 5">
+            <a href="https://www.youtube.com/shorts/XXXXXXXXXX1" data-yt="XXXXXXXXXX1" data-ratio="9:16" data-title="Kundenvideo: Kunde A., Bobingen">
+              <img src="/assets/images/testimonials/zw.webp" width="800" height="1000" alt="Standbild aus dem Kundenvideo mit Kunde A., Bobingen" loading="lazy" decoding="async">
+              <span class="video__play"><span class="icon-btn icon-btn--accent"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#play"/></svg></span>Video ansehen<span class="visually-hidden">: Kunde A., Bobingen</span></span>
+            </a>
+          </div>
+          <p class="video__note">Beim Abspielen wird das Video von YouTube geladen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Stats ---------- -->
+    <section class="section" id="zahlen" aria-labelledby="zahlen-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">16</span>
+          <h2 id="zahlen-title">Kennzahlen</h2>
+          <p class="measure">Die echte Zahl steht im HTML; sie zählt einmal hoch, sobald sie sichtbar wird (nicht bei reduzierter Bewegung).</p>
+        </div>
+        <ul class="stats" data-module="counter">
+          <li class="stat"><span class="stat__value"><span data-count>600</span>+</span><span class="stat__label">Wir haben bereits Hunderte Anlagen erfolgreich in ganz Deutschland umgesetzt.</span></li>
+          <li class="stat"><span class="stat__value"><span data-count>80</span> %</span><span class="stat__label">Unsere Kunden sparen bis zu 80 % ihrer Stromkosten durch Eigenproduktion.</span></li>
+          <li class="stat"><span class="stat__value"><span data-count>15</span>+</span><span class="stat__label">Unser Expertenteam begleitet Sie von der ersten Beratung bis zur Inbetriebnahme.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- Forms ---------- -->
+    <section class="section" id="formular" aria-labelledby="form-title">
+      <div class="container">
+        <div class="sg-title">
+          <span class="sg-label">17 · A gewählt, B + C als Alternativen</span>
+          <h2 id="form-title">Formularfelder</h2>
+          <p class="measure">Beschriftung über dem Feld, Ränder 3,4 : 1, Fokus 3 px. Fehler erst nach Eingabe (<code>:user-invalid</code>) oder vom Skript (<code>aria-invalid</code>).</p>
+        </div>
+        <div class="tabs" data-module="tabs">
+          <div class="tabs__list" role="tablist" aria-label="Formular-Varianten"><button class="tabs__tab" type="button" role="tab" id="fv-tab-a" aria-controls="fv-panel-a" aria-selected="true"><span class="tabs__name">A · Klassisch</span><span class="tabs__meta">Beschriftung oben, Kasten</span></button><button class="tabs__tab" type="button" role="tab" id="fv-tab-b" aria-controls="fv-panel-b" aria-selected="false"><span class="tabs__name">B · Linie</span><span class="tabs__meta">nur eine Linie, luftig</span></button><button class="tabs__tab" type="button" role="tab" id="fv-tab-c" aria-controls="fv-panel-c" aria-selected="false"><span class="tabs__name">C · Gefüllt</span><span class="tabs__meta">graue Fläche, Beschriftung im Feld</span></button></div>
+          <div class="tabs__panel" role="tabpanel" id="fv-panel-a" aria-labelledby="fv-tab-a">
+            <div class="split split--list-aside">
+            <form class="form" action="#" onsubmit="return false" novalidate>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fva-name">Name</label><input class="input" id="fva-name" name="name" autocomplete="name" required></div>
+                <div class="field"><label class="field__label" for="fva-mail">E-Mail</label><input class="input" id="fva-mail" name="email" type="email" autocomplete="email" required aria-invalid="true" aria-describedby="fva-mail-err" value="max@beispiel"><p class="field__error" id="fva-mail-err">Bitte geben Sie eine gültige E-Mail-Adresse ein.</p></div>
+              </div>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fva-tel">Telefon <span class="field__optional">(optional)</span></label><input class="input" id="fva-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+                <div class="field"><label class="field__label" for="fva-int">Interesse</label>
+                  <span class="select"><select id="fva-int" name="interesse"><option>Photovoltaik</option><option>Stromspeicher</option><option>Wärmepumpe</option><option>Klimaanlage</option><option>Wallbox</option><option>Energiemanagement</option></select><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></span></div>
+              </div>
+              <fieldset class="field"><legend>Was ist schon vorhanden?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="fva-has" checked><span>Noch nichts</span></label>
+                  <label class="choice"><input type="radio" name="fva-has"><span>PV-Anlage</span></label>
+                  <label class="choice"><input type="radio" name="fva-has"><span>PV + Speicher</span></label>
+                </div>
+              </fieldset>
+              <div class="field"><label class="field__label" for="fva-msg">Nachricht <span class="field__optional">(optional)</span></label><textarea class="textarea" id="fva-msg" name="nachricht" rows="4"></textarea><p class="field__hint">Z. B. Dachfläche, Verbrauch oder Wunschtermin.</p></div>
+              <label class="check"><input type="checkbox" name="consent" required><span class="check__box"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"/></svg></span><span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutzerklarung/">Datenschutzerklärung</a> zu.</span></label>
+              <div><button class="btn" type="submit">Anfrage senden</button></div>
+            </form>
+              <div class="sg-form-aside sg-form-aside--surface">
+                <p class="sg-label">Gleiches Formular im Kontakt-Kasten</p>
+            <form class="form sg-form-compact" action="#" onsubmit="return false" novalidate>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fxa-name">Name</label><input class="input" id="fxa-name" name="name" autocomplete="name" required></div>
+                <div class="field"><label class="field__label" for="fxa-mail">E-Mail</label><input class="input" id="fxa-mail" name="email" type="email" autocomplete="email" required aria-invalid="true" aria-describedby="fxa-mail-err" value="max@beispiel"><p class="field__error" id="fxa-mail-err">Bitte geben Sie eine gültige E-Mail-Adresse ein.</p></div>
+              </div>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fxa-tel">Telefon <span class="field__optional">(optional)</span></label><input class="input" id="fxa-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+                <div class="field"><label class="field__label" for="fxa-int">Interesse</label>
+                  <span class="select"><select id="fxa-int" name="interesse"><option>Photovoltaik</option><option>Stromspeicher</option><option>Wärmepumpe</option><option>Klimaanlage</option><option>Wallbox</option><option>Energiemanagement</option></select><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></span></div>
+              </div>
+              <fieldset class="field"><legend>Was ist schon vorhanden?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="fxa-has" checked><span>Noch nichts</span></label>
+                  <label class="choice"><input type="radio" name="fxa-has"><span>PV-Anlage</span></label>
+                  <label class="choice"><input type="radio" name="fxa-has"><span>PV + Speicher</span></label>
+                </div>
+              </fieldset>
+              <div class="field"><label class="field__label" for="fxa-msg">Nachricht <span class="field__optional">(optional)</span></label><textarea class="textarea" id="fxa-msg" name="nachricht" rows="4"></textarea><p class="field__hint">Z. B. Dachfläche, Verbrauch oder Wunschtermin.</p></div>
+              <label class="check"><input type="checkbox" name="consent" required><span class="check__box"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"/></svg></span><span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutzerklarung/">Datenschutzerklärung</a> zu.</span></label>
+              <div><button class="btn" type="submit">Anfrage senden</button></div>
+            </form>
+              </div>
+            </div>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="fv-panel-b" aria-labelledby="fv-tab-b">
+            <div class="split split--list-aside">
+            <form class="form form--line" action="#" onsubmit="return false" novalidate>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fvb-name">Name</label><input class="input" id="fvb-name" name="name" autocomplete="name" required></div>
+                <div class="field"><label class="field__label" for="fvb-mail">E-Mail</label><input class="input" id="fvb-mail" name="email" type="email" autocomplete="email" required aria-invalid="true" aria-describedby="fvb-mail-err" value="max@beispiel"><p class="field__error" id="fvb-mail-err">Bitte geben Sie eine gültige E-Mail-Adresse ein.</p></div>
+              </div>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fvb-tel">Telefon <span class="field__optional">(optional)</span></label><input class="input" id="fvb-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+                <div class="field"><label class="field__label" for="fvb-int">Interesse</label>
+                  <span class="select"><select id="fvb-int" name="interesse"><option>Photovoltaik</option><option>Stromspeicher</option><option>Wärmepumpe</option><option>Klimaanlage</option><option>Wallbox</option><option>Energiemanagement</option></select><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></span></div>
+              </div>
+              <fieldset class="field"><legend>Was ist schon vorhanden?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="fvb-has" checked><span>Noch nichts</span></label>
+                  <label class="choice"><input type="radio" name="fvb-has"><span>PV-Anlage</span></label>
+                  <label class="choice"><input type="radio" name="fvb-has"><span>PV + Speicher</span></label>
+                </div>
+              </fieldset>
+              <div class="field"><label class="field__label" for="fvb-msg">Nachricht <span class="field__optional">(optional)</span></label><textarea class="textarea" id="fvb-msg" name="nachricht" rows="4"></textarea><p class="field__hint">Z. B. Dachfläche, Verbrauch oder Wunschtermin.</p></div>
+              <label class="check"><input type="checkbox" name="consent" required><span class="check__box"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"/></svg></span><span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutzerklarung/">Datenschutzerklärung</a> zu.</span></label>
+              <div><button class="btn" type="submit">Anfrage senden</button></div>
+            </form>
+              <div class="sg-form-aside sg-form-aside--surface">
+                <p class="sg-label">Gleiches Formular im Kontakt-Kasten</p>
+            <form class="form sg-form-compact form--line" action="#" onsubmit="return false" novalidate>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fxb-name">Name</label><input class="input" id="fxb-name" name="name" autocomplete="name" required></div>
+                <div class="field"><label class="field__label" for="fxb-mail">E-Mail</label><input class="input" id="fxb-mail" name="email" type="email" autocomplete="email" required aria-invalid="true" aria-describedby="fxb-mail-err" value="max@beispiel"><p class="field__error" id="fxb-mail-err">Bitte geben Sie eine gültige E-Mail-Adresse ein.</p></div>
+              </div>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fxb-tel">Telefon <span class="field__optional">(optional)</span></label><input class="input" id="fxb-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+                <div class="field"><label class="field__label" for="fxb-int">Interesse</label>
+                  <span class="select"><select id="fxb-int" name="interesse"><option>Photovoltaik</option><option>Stromspeicher</option><option>Wärmepumpe</option><option>Klimaanlage</option><option>Wallbox</option><option>Energiemanagement</option></select><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></span></div>
+              </div>
+              <fieldset class="field"><legend>Was ist schon vorhanden?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="fxb-has" checked><span>Noch nichts</span></label>
+                  <label class="choice"><input type="radio" name="fxb-has"><span>PV-Anlage</span></label>
+                  <label class="choice"><input type="radio" name="fxb-has"><span>PV + Speicher</span></label>
+                </div>
+              </fieldset>
+              <div class="field"><label class="field__label" for="fxb-msg">Nachricht <span class="field__optional">(optional)</span></label><textarea class="textarea" id="fxb-msg" name="nachricht" rows="4"></textarea><p class="field__hint">Z. B. Dachfläche, Verbrauch oder Wunschtermin.</p></div>
+              <label class="check"><input type="checkbox" name="consent" required><span class="check__box"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"/></svg></span><span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutzerklarung/">Datenschutzerklärung</a> zu.</span></label>
+              <div><button class="btn" type="submit">Anfrage senden</button></div>
+            </form>
+              </div>
+            </div>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="fv-panel-c" aria-labelledby="fv-tab-c">
+            <div class="split split--list-aside">
+            <form class="form form--filled" action="#" onsubmit="return false" novalidate>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fvc-name">Name</label><input class="input" id="fvc-name" name="name" autocomplete="name" required></div>
+                <div class="field"><label class="field__label" for="fvc-mail">E-Mail</label><input class="input" id="fvc-mail" name="email" type="email" autocomplete="email" required aria-invalid="true" aria-describedby="fvc-mail-err" value="max@beispiel"><p class="field__error" id="fvc-mail-err">Bitte geben Sie eine gültige E-Mail-Adresse ein.</p></div>
+              </div>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fvc-tel">Telefon <span class="field__optional">(optional)</span></label><input class="input" id="fvc-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+                <div class="field"><label class="field__label" for="fvc-int">Interesse</label>
+                  <span class="select"><select id="fvc-int" name="interesse"><option>Photovoltaik</option><option>Stromspeicher</option><option>Wärmepumpe</option><option>Klimaanlage</option><option>Wallbox</option><option>Energiemanagement</option></select><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></span></div>
+              </div>
+              <fieldset class="field"><legend>Was ist schon vorhanden?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="fvc-has" checked><span>Noch nichts</span></label>
+                  <label class="choice"><input type="radio" name="fvc-has"><span>PV-Anlage</span></label>
+                  <label class="choice"><input type="radio" name="fvc-has"><span>PV + Speicher</span></label>
+                </div>
+              </fieldset>
+              <div class="field"><label class="field__label" for="fvc-msg">Nachricht <span class="field__optional">(optional)</span></label><textarea class="textarea" id="fvc-msg" name="nachricht" rows="4"></textarea><p class="field__hint">Z. B. Dachfläche, Verbrauch oder Wunschtermin.</p></div>
+              <label class="check"><input type="checkbox" name="consent" required><span class="check__box"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"/></svg></span><span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutzerklarung/">Datenschutzerklärung</a> zu.</span></label>
+              <div><button class="btn" type="submit">Anfrage senden</button></div>
+            </form>
+              <div class="sg-form-aside">
+                <p class="sg-label">Gleiches Formular im Kontakt-Kasten</p>
+            <form class="form sg-form-compact form--filled" action="#" onsubmit="return false" novalidate>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fxc-name">Name</label><input class="input" id="fxc-name" name="name" autocomplete="name" required></div>
+                <div class="field"><label class="field__label" for="fxc-mail">E-Mail</label><input class="input" id="fxc-mail" name="email" type="email" autocomplete="email" required aria-invalid="true" aria-describedby="fxc-mail-err" value="max@beispiel"><p class="field__error" id="fxc-mail-err">Bitte geben Sie eine gültige E-Mail-Adresse ein.</p></div>
+              </div>
+              <div class="form__row">
+                <div class="field"><label class="field__label" for="fxc-tel">Telefon <span class="field__optional">(optional)</span></label><input class="input" id="fxc-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+                <div class="field"><label class="field__label" for="fxc-int">Interesse</label>
+                  <span class="select"><select id="fxc-int" name="interesse"><option>Photovoltaik</option><option>Stromspeicher</option><option>Wärmepumpe</option><option>Klimaanlage</option><option>Wallbox</option><option>Energiemanagement</option></select><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></span></div>
+              </div>
+              <fieldset class="field"><legend>Was ist schon vorhanden?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="fxc-has" checked><span>Noch nichts</span></label>
+                  <label class="choice"><input type="radio" name="fxc-has"><span>PV-Anlage</span></label>
+                  <label class="choice"><input type="radio" name="fxc-has"><span>PV + Speicher</span></label>
+                </div>
+              </fieldset>
+              <div class="field"><label class="field__label" for="fxc-msg">Nachricht <span class="field__optional">(optional)</span></label><textarea class="textarea" id="fxc-msg" name="nachricht" rows="4"></textarea><p class="field__hint">Z. B. Dachfläche, Verbrauch oder Wunschtermin.</p></div>
+              <label class="check"><input type="checkbox" name="consent" required><span class="check__box"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"/></svg></span><span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutzerklarung/">Datenschutzerklärung</a> zu.</span></label>
+              <div><button class="btn" type="submit">Anfrage senden</button></div>
+            </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sg-demo sg-tiles-wrap">
+          <fieldset class="field sg-tiles"><legend>Kacheln (Quiz) – Wofür interessieren Sie sich?</legend>
+            <div class="tiles">
+              <label class="tile"><input type="checkbox" checked><span class="tile__img"><img src="/assets/images/products/pv-module-full-black.webp" width="1288" height="1800" alt="" loading="lazy"></span>Photovoltaik<span class="check__box"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"/></svg></span></label>
+              <label class="tile"><input type="checkbox"><span class="tile__img"><img src="/assets/images/products/battery-modular.webp" width="704" height="1024" alt="" loading="lazy"></span>Stromspeicher<span class="check__box"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"/></svg></span></label>
+              <label class="tile"><input type="checkbox"><span class="tile__img"><img src="/assets/images/products/heat-pump-indoor-outdoor.webp" width="840" height="630" alt="" loading="lazy"></span>Wärmepumpe<span class="check__box"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"/></svg></span></label>
+              <label class="tile"><input type="checkbox"><span class="tile__img"><img src="/assets/images/products/air-conditioner-indoor.webp" width="1600" height="1066" alt="" loading="lazy"></span>Klimaanlage<span class="check__box"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"/></svg></span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="field sg-dis"><label class="field__label" for="sg-dis">Deaktiviert</label><input class="input" id="sg-dis" disabled value="86150 Augsburg"></div>
+      </div>
+    </section>
+
+    <!-- ---------- Motion ---------- -->
+    <section class="section" id="bewegung" aria-labelledby="motion-title" data-module="parallax">
+      <div class="container">
+        <div class="sg-title" data-reveal>
+          <span class="sg-label">18</span>
+          <h2 id="motion-title">Bewegung</h2>
+          <p class="measure">Weiches Scrollen (Lenis) auf allen Seiten, Touch bleibt nativ. Elemente erscheinen beim Scrollen einmal – mit <code>data-reveal</code>, Gruppen mit <code>data-reveal-stagger</code>. GSAP + ScrollTrigger laden nur dort, wo eine Seite sie braucht. Bei reduzierter Bewegung: alles sofort und still.</p>
+        </div>
+
+        <div class="sg-demo">
+          <span class="sg-label" data-reveal="fade">data-reveal-stagger — Karten nacheinander</span>
+          <ul class="cards" data-reveal-stagger>
+            <li class="card card--product">
+              <div class="card__media"><picture><source srcset="/assets/images/products/pv-module-full-black.avif" type="image/avif"><img src="/assets/images/products/pv-module-full-black.webp" width="1288" height="1800" alt="Photovoltaik" loading="lazy" decoding="async"></picture></div>
+              <h3><a class="card__link" href="/photovoltaik/">Photovoltaik</a></h3>
+              <p class="card__kpi">bis zu 70 % Eigenstrom</p>
+            </li>
+            <li class="card card--product">
+              <div class="card__media"><picture><source srcset="/assets/images/products/battery-modular.avif" type="image/avif"><img src="/assets/images/products/battery-modular.webp" width="704" height="1024" alt="Stromspeicher" loading="lazy" decoding="async"></picture></div>
+              <h3><a class="card__link" href="/stromspeicher/">Stromspeicher</a></h3>
+              <p class="card__kpi">+30 % Energie nutzbar</p>
+            </li>
+            <li class="card card--product">
+              <div class="card__media"><picture><source srcset="/assets/images/products/heat-pump-indoor-outdoor.avif" type="image/avif"><img src="/assets/images/products/heat-pump-indoor-outdoor.webp" width="840" height="630" alt="Wärmepumpe" loading="lazy" decoding="async"></picture></div>
+              <h3><a class="card__link" href="/warmepumpen/">Wärmepumpe</a></h3>
+              <p class="card__kpi">60 % weniger Heizkosten</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sg-demo">
+          <span class="sg-label" data-reveal="fade">data-parallax="0.12" — Bild bewegt sich leicht gegen das Scrollen (GSAP ScrollTrigger)</span>
+          <div class="sg-parallax" data-reveal="photo">
+            <img src="/assets/images/testimonials/zw.webp" width="800" height="1000" alt="Standbild aus dem Kundenvideo mit Kunde A., Bobingen" loading="lazy" decoding="async" data-parallax="0.12">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Dark band ---------- -->
+    <section class="section section--dark" id="dunkel" aria-labelledby="dark-title">
+      <div class="container sg-dark">
+        <span class="sg-label">19 · max. einmal pro Seite</span>
+        <h2 id="dark-title">Dunkles Band</h2>
+        <p><code>.section--dark</code> stellt die Farb-Tokens um – Komponenten darin brauchen keine eigene dunkle Variante. Gedämpfter Text 8,2 : 1.</p>
+        <div class="sg-dots" aria-hidden="true">
+          <span style="--sw: var(--color-dot-1)"></span><span style="--sw: var(--color-dot-2)"></span><span style="--sw: var(--color-accent)"></span>
+        </div>
+        <div class="sg-row"><a class="btn" href="/kontakt/">Beratung anfragen</a><a class="btn btn--secondary" href="/quiz/">Angebot anfragen</a><a class="link-plus" href="/projects/">Mehr Kundenstimmen <span class="icon-btn icon-btn--s icon-btn--accent"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#plus"/></svg></span></a></div>
+        <div class="sg-row"><span class="eyebrow">Eyebrow</span><span class="rating"><span class="rating__stars" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#star"/></svg></span><b>4,9</b> von 5 · Google</span><a class="link" href="#main">Fokus testen (Tab)</a></div>
+      </div>
+    </section>
+
+    <section class="section section--end" aria-label="Ende">
+      <div class="container">
+        <p class="text-xs text-muted">Stand: Aufgabe 2.5 · Quelle: docs/DESIGN.md §3–§7</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

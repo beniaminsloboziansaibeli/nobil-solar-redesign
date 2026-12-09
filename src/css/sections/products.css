@@ -1,0 +1,536 @@
+/*
+ * „Leistungsstarke Solarmodule" (service pages: the product range). Intro + product photo on top, then the types as
+ * three key figures with their facts — number first, like the Home plinths, no cards.
+ */
+.products__head {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+  container-type: inline-size;
+
+  & .section-head { margin: 0; justify-items: start; }
+  & .btn { margin-top: var(--space-1); }
+}
+
+@container (min-width: 48rem) {
+  .products__head { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-5); }
+}
+
+/* the cut-out product shot stands on the page with a floor shadow */
+.products__img {
+  margin: 0;
+  justify-self: center;
+  width: min(60%, 18rem);
+  filter: drop-shadow(0 30px 30px var(--shadow-obj-color));
+
+  & img { width: 100%; height: auto; }
+}
+
+.specs {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+
+@container (min-width: 56rem) { .specs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); } }
+
+/* phones: the same snap rail as the model line-up (audit 2026-10-25: three stacked systems made the page ~1,500 px longer) */
+@media (max-width: 47.99rem) {
+  .specs {
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: var(--space-3);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) var(--space-2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+  }
+  .specs__item { scroll-snap-align: start; }
+}
+
+.specs__item {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--color-line-strong);
+
+  & p { margin: 0; }
+}
+
+.specs__num {
+  font-size: var(--text-num);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-num);
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+
+  & small { font-size: 0.32em; letter-spacing: 0; color: var(--color-muted); white-space: pre; }
+}
+
+.specs__label { font-size: var(--text-s); font-weight: var(--weight-medium); color: var(--color-accent-text); }
+
+.specs__name { margin: var(--space-2) 0 0; font-size: var(--text-l); line-height: var(--leading-l); letter-spacing: 0; font-weight: var(--weight-medium); }
+
+.specs__facts {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+  color: var(--color-muted);
+
+  & li::marker { color: var(--color-accent); }
+}
+
+.products__note { max-width: var(--measure); margin: var(--space-4) 0 0; font-size: var(--text-xs); line-height: var(--leading-xs); color: var(--color-muted); }
+
+/* task 3.10: an item without a key figure (models, „weitere Hersteller") + the models row under the key figures */
+.specs__text { font-size: var(--text-s); line-height: var(--leading-s); color: var(--color-muted); }
+.products__sub { margin: var(--space-5) 0 0; font-size: var(--text-l); font-weight: var(--weight-medium); line-height: var(--leading-l); letter-spacing: 0; }
+.products__sub + :is(.specs, .specs--models) { margin-top: var(--space-3); }
+.specs--models .specs__name { margin-top: 0; }
+
+/* ---------- Product-section variants (2026-10-21, open) — real product shots per service page ---------- */
+/* the product on a quiet field; manufacturer cut-outs (white backgrounds) melt into the surface */
+.prod-stage {
+  display: grid;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  background: var(--color-surface);
+
+  --stage-pad: var(--space-4);
+
+  position: relative;
+  overflow: hidden;
+
+  & picture { display: contents; }
+  & img { position: absolute; inset: var(--stage-pad); width: calc(100% - 2 * var(--stage-pad)); height: calc(100% - 2 * var(--stage-pad)); object-fit: contain; mix-blend-mode: multiply; }
+}
+
+.prod-stage--fill img { inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+
+.prod-stage--empty { & .media-ph { width: 100%; height: 100%; aspect-ratio: auto; } }
+
+.prod-brand {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-muted);
+
+  /* prototype only: the slot for the manufacturer logo + model name the owners still have to send */
+  &.is-proto { justify-self: start; padding: 0.15em 0.5em; outline: var(--hairline) dashed var(--color-line-strong); font-family: var(--font-mono); text-transform: none; letter-spacing: 0; }
+}
+
+.prod-name { margin: 0; font-size: var(--text-h3); font-weight: var(--weight-light); line-height: var(--leading-h3); letter-spacing: var(--tracking-tight); }
+.prod-text { margin: 0; font-size: var(--text-s); line-height: var(--leading-s); color: var(--color-muted); }
+
+.prod-logos {
+  --logo-cell: 1.5rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  margin: var(--space-1) 0 0;
+  padding: var(--space-2) 0 0;
+  border-top: var(--hairline) solid var(--color-line);
+  list-style: none;
+
+  & li { display: flex; }
+  /* fixed height (the about-page logo wall sizes by its grid cells, here they sit in a free row) */
+  & img { width: auto; max-width: none; height: var(--logo-cell); max-height: none; }
+  & .logos__img--square { height: calc(var(--logo-cell) * 1.8); }
+}
+
+/* B „Modell-Tabs" */
+.prod-tabs { container-type: inline-size; }
+
+.prod-tabs__panel { display: grid; gap: var(--space-4); align-items: center; &[hidden] { display: none; } }
+.prod-tabs__panel .prod-stage { --stage-pad: var(--space-3); aspect-ratio: 4 / 3; }
+/* phones: three tabs side by side only fit the names */
+@media (max-width: 47.99rem) { .prod-tabs .tabs__meta { display: none; } }
+
+.prod-tabs__body {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+
+  & p { margin: 0; }
+  & .prod-name { margin-bottom: var(--space-2); }
+  & .specs__facts { margin-top: var(--space-2); }
+  & .btn { justify-self: start; margin-top: var(--space-3); }
+}
+
+@container (min-width: 48rem) {
+  .prod-tabs__panel { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-5); }
+}
+
+/* C „System" */
+.prod-system {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+
+@container (min-width: 56rem) { .prod-system { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.prod-system__item {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+
+  & .prod-stage { --stage-pad: var(--space-3); margin-bottom: var(--space-1); }
+  & .prod-name { font-size: var(--text-l); font-weight: var(--weight-regular); line-height: var(--leading-l); letter-spacing: 0; }
+}
+
+/* D „Modellreihe": a snap rail on phones (the rail scrolls, never the page), three columns from tablets */
+.prod-lineup {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 80%;
+  gap: var(--space-3);
+  margin: var(--space-5) calc(var(--gutter) * -1) 0;
+  padding: 0 var(--gutter) var(--space-2);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+}
+
+@media (min-width: 48rem) {
+  .prod-lineup { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: 0; padding: 0; overflow: visible; }
+}
+
+/* review 2026-11-19: right under the section head the head's own margin is the gap (was head margin + space-5 ≈ 140 px) */
+.section-head + .prod-lineup { margin-top: 0; }
+
+.prod-lineup__item {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  scroll-snap-align: start;
+
+  & p { margin: 0; }
+  /* review 2026-11-19: square field, tighter edge — square manufacturer shots carry their own margins (was 4:5 + 40 px: small device, tall empty tile) */
+  & .prod-stage { margin-bottom: var(--space-2); aspect-ratio: 1 / 1; --stage-pad: var(--space-2); }
+  & .prod-name { margin-bottom: var(--space-2); font-size: var(--text-l); font-weight: var(--weight-regular); line-height: var(--leading-l); letter-spacing: 0; }
+  /* the hairline opens the data block — on the key figure, or on the facts when a product has none */
+  & .specs__num,
+  & .prod-name + :is(.specs__facts, .prod-text) { padding-top: var(--space-2); border-top: var(--hairline) solid var(--color-line-strong); }
+  & .prod-name + .specs__facts { margin-top: 0; }
+  & .specs__facts { margin-top: var(--space-2); }
+}
+
+.prod-lineup__foot { display: grid; gap: var(--space-3); justify-items: start; margin-top: var(--space-4); & :is(.products__note, .prod-text) { max-width: var(--measure); margin: 0; } }
+
+/* line-up head with an ambient photo (product in place) — text left, photo right from tablets */
+.prod-head {
+  display: grid;
+  gap: var(--space-4);
+  align-items: end;
+  container-type: inline-size;
+
+  & .section-head { margin: 0; }
+}
+
+@container (min-width: 48rem) { .prod-head { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-5); } }
+
+.prod-head__img {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-surface);
+
+  & picture { display: contents; }
+  & img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+}
+
+/* ---------- E „Marken" / F „Marken-Tabs" (2026-11-12): brands with their models, guide, comparison table ---------- */
+.brand-cards {
+  display: grid;
+  gap: var(--space-5) var(--space-4);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) { .brand-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* three brands below 64rem: a snap rail (like the model line-up) — 2 + 1 looks unfinished, three stacked cards double the page */
+@media (max-width: 63.99rem) {
+  .brand-cards:has(> li:nth-child(3)) {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-template-rows: auto auto auto;
+    grid-auto-columns: 85%;
+    gap: 0 var(--space-3);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) var(--space-2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+
+    & > li { scroll-snap-align: start; }
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) { .brand-cards:has(> li:nth-child(3)) { grid-auto-columns: 46%; } }
+/* three brands side by side once each card still has room for the data list (≈ 22rem) */
+@media (min-width: 64rem) {
+  .brand-cards:has(> li:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-3);
+
+    /* narrower columns: card-title size for the profile, a smaller key figure */
+    & .prod-name { font-size: var(--text-l); font-weight: var(--weight-regular); line-height: var(--leading-l); letter-spacing: 0; }
+    & .specs__num { font-size: var(--text-h2); }
+  }
+}
+
+/* a calm card: the hairline on top carries it, the product field is the only filled surface (no card-on-card) */
+.brand-card {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  gap: var(--space-3);
+  align-content: start;
+  padding-top: var(--space-3);
+  border-top: var(--line-active) solid var(--color-ink);
+
+  & p { margin: 0; }
+}
+
+.brand-card__head { display: grid; gap: var(--space-1); align-content: start; }
+
+.brand-card__logo {
+  display: flex;
+  height: 1.75rem;
+  margin-bottom: var(--space-1);
+
+  & img { width: auto; max-width: none; height: 100%; }
+  /* full-strength grey logos (the logo wall's opacity made Heckert's navy look faint); raster logos keep their own background,
+     multiplied away — only the white SVG word marks (AIKO, BAUER) turn into a dark silhouette */
+  & .logos__img { filter: grayscale(1); opacity: 1; scale: 1; mix-blend-mode: multiply; }
+  & .logos__img--light { filter: brightness(0); opacity: 0.85; }
+}
+
+.brand-card .tabs__list { margin-bottom: var(--space-3); }
+
+.brand-card__panel {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+
+  &[hidden] { display: none; } /* sections layer beats the components' [hidden] rule */
+  & .prod-stage { --stage-pad: var(--space-4); aspect-ratio: 4 / 3; margin-bottom: var(--space-2); }
+}
+
+.brand-card__model {
+  margin: 0;
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-s);
+
+  & span { margin-left: var(--space-1); font-weight: var(--weight-regular); color: var(--color-muted); }
+}
+
+.brand-card__facts { margin: 0; padding-top: var(--space-3); border-top: var(--hairline) solid var(--color-line); }
+
+/* front + back side by side (bifacial: the transparent back is the point) */
+.prod-stage--pair {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+
+  & img { position: static; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: normal; min-height: 0; }
+  & picture { display: block; min-height: 0; }
+  & figcaption { position: absolute; inset: auto var(--space-3) var(--space-2); font-size: var(--text-xs); color: var(--color-muted); text-align: center; }
+}
+
+.brand-data {
+  display: grid;
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+
+  & div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-2); padding: 0.45rem 0; border-bottom: var(--hairline) solid var(--color-line); }
+  & dt { color: var(--color-muted); }
+  & dd { margin: 0; font-variant-numeric: tabular-nums; }
+}
+
+.brand-sheet { justify-self: start; margin-top: var(--space-2); font-size: var(--text-s); }
+
+/* F: one brand per tab — models as columns under the brand's advantages */
+.brand-tabs .prod-tabs__panel { align-items: start; }
+.brand-tabs .prod-stage { aspect-ratio: 4 / 5; }
+.brand-tabs__models {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & li { display: grid; gap: var(--space-1); align-content: start; padding-top: var(--space-3); border-top: var(--hairline) solid var(--color-line-strong); }
+  & .specs__num { font-size: var(--text-h3); }
+}
+
+.brand-tabs .prod-tabs__body { container-type: inline-size; }
+.brand-tabs__models .brand-data div { grid-template-columns: 6.5rem minmax(0, 1fr); }
+@container (min-width: 36rem) { .brand-tabs__models:has(> li + li) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* „Welches Modul passt?" — three plain rows: situation → model */
+.brand-guide { margin-top: var(--space-5); }
+.brand-guide__list {
+  display: grid;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & li { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-top: var(--hairline) solid var(--color-line-strong); }
+  & li:last-child { border-bottom: var(--hairline) solid var(--color-line-strong); }
+}
+
+.brand-guide__when { font-size: var(--text-l); line-height: var(--leading-l); }
+.brand-guide__pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-1);
+  align-items: baseline;
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+  color: var(--color-muted);
+
+  & .icon { align-self: center; color: var(--color-accent); }
+  & strong { font-weight: var(--weight-medium); color: var(--color-ink); }
+}
+
+@media (min-width: 48rem) {
+  .brand-guide__list li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: baseline; }
+}
+
+/* comparison table — folded; scrolls inside its own box on phones */
+.brand-compare {
+  margin-top: var(--space-5);
+  border-top: var(--hairline) solid var(--color-line-strong);
+  border-bottom: var(--hairline) solid var(--color-line-strong);
+
+  & > summary {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) 0;
+    font-size: var(--text-l);
+    line-height: var(--leading-l);
+    cursor: pointer;
+    list-style: none;
+  }
+  & > summary::-webkit-details-marker { display: none; }
+  & > summary:hover .accordion__icon { border-color: var(--color-ink); }
+  &[open] > summary .accordion__icon { border-color: var(--color-accent-strong); color: var(--color-on-dark); background: var(--color-accent-strong); }
+  &[open] > summary .accordion__icon .icon:first-child { opacity: 0; }
+  &[open] > summary .accordion__icon .icon:last-child { opacity: 1; }
+  & .products__note { margin: var(--space-2) 0 var(--space-3); }
+}
+
+.brand-compare__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+
+.brand-compare__table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+  font-variant-numeric: tabular-nums;
+
+  & :is(th, td) { padding: 0.6rem var(--space-2) 0.6rem 0; text-align: left; vertical-align: top; border-bottom: var(--hairline) solid var(--color-line); }
+  & thead th { font-weight: var(--weight-medium); border-bottom-color: var(--color-line-strong); }
+  & thead th span { font-weight: var(--weight-regular); color: var(--color-muted); }
+  & tbody th { width: 26%; font-weight: var(--weight-regular); color: var(--color-muted); }
+}
+
+.brand-compare__common { margin: var(--space-2) 0 0; max-width: var(--measure); font-size: var(--text-s); line-height: var(--leading-s); color: var(--color-muted); & strong { color: var(--color-ink); font-weight: var(--weight-medium); } }
+
+/* phones (user 2026-11-19: „more compact“): smaller type, narrower columns, the row label stays put while the models scroll */
+@container (max-width: 39.99rem) {
+  .brand-compare__table {
+    min-width: 0;
+    width: max-content;
+    /* separate (not collapsed) borders: a sticky cell then fully covers what scrolls under it */
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+
+    & :is(th, td) { min-width: 6.5rem; max-width: 8.5rem; padding: var(--space-1) var(--space-2) var(--space-1) 0; }
+    & :is(thead td, tbody th) {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      width: 6.5rem;
+      min-width: 6.5rem;
+      max-width: 6.5rem;
+      padding-right: var(--space-2);
+      background: var(--color-bg);
+      box-shadow: var(--hairline) 0 0 var(--color-line);
+    }
+    & :is(th, td) + :is(th, td) { padding-left: var(--space-2); }
+    /* long German compounds break with a hyphen instead of running past the fixed column (review 2026-11-19) */
+    & tbody th { hyphens: auto; overflow-wrap: break-word; }
+  }
+}
+
+/* a brand with one model: the same line as the model tabs, so both cards' product fields start at the same height */
+.brand-card .brand-card__single {
+  display: grid;
+  gap: 0.15rem;
+  min-height: var(--control-h);
+  margin: 0 0 var(--space-3);
+  padding-top: var(--space-2);
+  border-top: var(--line-active) solid var(--color-accent);
+
+  & .tabs__name { font-size: var(--text-s); line-height: var(--leading-l); }
+  & .tabs__meta { font-size: var(--text-xs); color: var(--color-muted); }
+}
+
+/* a small addition under the brand cards (heat pumps: Fronius Ohmpilot) — quieter than a brand: smaller field, text beside it */
+.brand-extra {
+  display: grid;
+  gap: var(--space-3);
+  align-items: center;
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--color-line-strong);
+  container-type: inline-size;
+
+  & .prod-stage { --stage-pad: var(--space-3); aspect-ratio: 4 / 3; }
+  & .prod-name { font-size: var(--text-l); font-weight: var(--weight-regular); line-height: var(--leading-l); letter-spacing: 0; }
+}
+
+.brand-extra__body {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  max-width: var(--measure);
+
+  & p { margin: 0; }
+  & .specs__facts { margin-top: var(--space-1); }
+}
+
+@media (min-width: 48rem) { .brand-extra { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-4); } }

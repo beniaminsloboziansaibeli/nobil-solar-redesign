@@ -1,0 +1,150 @@
+/*
+ * Isometric illustration set (DESIGN §6): the house (.ill-house) and the single parts (.ill-part: PV, Speicher,
+ * Wärmepumpe, Wallbox, Klima, EMS, Plan). SVG markup is generated (tools/proto/home-data.mjs); classes inside the SVG
+ * pick the faces. Orange only for small details and the dashed energy flow.
+ */
+.ill-house {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  & .ground { fill: var(--ill-ground); }
+  & .ground-side { fill: var(--ill-ground-side); }
+  & .wall-l { fill: var(--ill-top); }
+  & .wall-r { fill: var(--ill-left); }
+  & .roof { fill: var(--ill-roof); }
+  & .roof-back { fill: var(--ill-dark); }
+  & .panel { fill: var(--ill-panel); }
+  & .grid { fill: none; stroke: var(--ill-grid); stroke-width: 1; }
+  & .dt { fill: var(--ill-right); }
+  & .flow {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 6 8;
+    animation: ill-flow var(--dur-flow) linear infinite;
+  }
+}
+
+.ill-part {
+  height: auto;
+  overflow: visible;
+
+  & .t { fill: var(--ill-top); }
+  & .l { fill: var(--ill-left); }
+  & .r { fill: var(--ill-right); }
+  & .k { fill: var(--ill-dark); }
+  & .g { fill: none; stroke: var(--ill-line); stroke-width: 1; }
+  & .s { fill: none; stroke: var(--ill-line); stroke-width: 1.5; stroke-linecap: round; }
+  & .o { fill: var(--color-accent); }
+  & .ol { fill: none; stroke: var(--color-accent); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 3 4; }
+  & .shadow { fill: var(--shadow-floor); }
+}
+
+@keyframes ill-flow { to { stroke-dashoffset: -140; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ill-house .flow { animation: none; }
+}
+
+/*
+ * House v2 (.ill2, task 3.2) — the detailed isometric house of the energy flow (tools/proto/house2.mjs). Light comes
+ * from the left: front faces white, side faces one step darker. Orange only for LEDs, the grid cut and the energy flow.
+ */
+.ill2 {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  & .plate { fill: var(--ill-ground); }
+  & .plate-front { fill: var(--ill-ground-side); }
+  & .plate-side { fill: var(--ill-right); }
+  & :is(.drive, .slab) { fill: var(--ill-paving); }
+  & .soft-shadow { fill: var(--shadow-floor); }
+
+  & .wall-front { fill: var(--ill-top); }
+  & .wall-side { fill: var(--ill-wall-shade); }
+  & .plinth { fill: var(--ill-right); }
+  & .plinth-side { fill: var(--ill-plinth-side); }
+  & .floor-line { fill: none; stroke: var(--ill-left); stroke-width: 1; }
+  & :is(.win-frame, .sill) { fill: var(--ill-right); }
+  & .win-frame-side { fill: var(--ill-frame-side); }
+  & .glass { fill: var(--ill-glass); }
+  & .glass-side { fill: var(--ill-glass-shade); }
+  & .glint { fill: var(--ill-top); opacity: 0.55; }
+  & .door { fill: var(--ill-dark); }
+  & .handle { fill: var(--ill-top); }
+
+  & .roof { fill: var(--ill-roof); }
+  & .tiles { fill: none; stroke: var(--ill-dark); stroke-width: 0.7; }
+  & :is(.roof-edge, .fascia, .ridge) { fill: var(--ill-dark); }
+  & .module { fill: var(--ill-panel); stroke: var(--ill-module-frame); stroke-width: 0.8; }
+  & .cells { fill: none; stroke: var(--ill-roof); stroke-width: 0.4; opacity: 0.7; }
+  & .shine { fill: var(--ill-top); opacity: 0.07; }
+
+  & :is(.dev-top, .dev-front, .cab-top, .cab-front, .hp-top) { fill: var(--ill-top); }
+  & :is(.dev-side, .cab-side, .hp-front) { fill: var(--ill-left); }
+  & .hp-side { fill: var(--ill-right); }
+  & .hp-fan { fill: var(--ill-right); stroke: var(--ill-line); stroke-width: 0.8; }
+  & .dev-screen { fill: var(--ill-dark); }
+  & :is(.bat-front, .wb-side) { fill: var(--ill-roof); }
+  & :is(.bat-side, .wb-front) { fill: var(--ill-dark); }
+  & .bat-top { fill: var(--ill-dark-top); }
+  & .led { fill: var(--color-accent); }
+
+  & :is(.car-front, .car-top) { fill: var(--ill-top); }
+  & .car-side { fill: var(--ill-left); }
+  & .car-glass { fill: var(--ill-dark); }
+  & .car-screen { fill: var(--ill-roof); }
+  & .car-pillar { fill: none; stroke: var(--ill-top); stroke-width: 1.4; }
+  & .car-light { fill: var(--ill-right); }
+  & .wheel { fill: var(--ill-dark); }
+  & .rim { fill: var(--ill-line); }
+
+  & .leaf { fill: var(--ill-green); }
+  & .leaf-dark { fill: var(--ill-green-dark); }
+  & .leaf-light { fill: var(--ill-green-light); }
+  & .trunk { fill: none; stroke: var(--ill-line); stroke-width: 2.5; stroke-linecap: round; }
+
+  & .cable { fill: none; stroke: var(--ill-cable); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  & .cut { fill: none; stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; opacity: 0; }
+  & .flow {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 5 7;
+    animation: ill-flow var(--dur-flow) linear infinite;
+  }
+}
+
+/* symbolic version (task 3.2 round 4): warm walls, grey platform, timber lines, graphite ducts — mirrors the 3D house */
+.ill2 {
+  & .plate { fill: var(--ill2-plate); }
+  & .plate-front { fill: var(--ill2-plate-front); }
+  & .plate-side { fill: var(--ill2-plate-side); }
+  & :is(.drive, .slab) { fill: var(--ill2-drive); }
+  & .wall-front { fill: var(--ill2-wall); }
+  & .wall-side { fill: var(--ill2-wall-side); }
+  & .roof { fill: var(--ill2-roof); }
+  & .timber { fill: none; stroke: var(--ill2-timber); stroke-width: 1.6; }
+  & .tiles { stroke: var(--ill-dark); stroke-width: 0.5; opacity: 0.6; }
+  & .module { stroke: none; }
+  & .seams { fill: none; stroke: var(--ill-module-frame); stroke-width: 0.6; }
+  & .duct { fill: none; stroke: var(--ill2-duct); stroke-width: 1.8; stroke-linejoin: round; transition: opacity var(--dur-long) var(--ease); }
+  & .cable { stroke: var(--ill2-duct); stroke-width: 1.1; }
+  & .pit { fill: var(--ill2-duct); }
+  & .flow { stroke-width: 1.8; stroke-dasharray: 4 6; }
+  & .pad-top { fill: var(--ill2-drive); }
+  & :is(.pad-front, .pad-side) { fill: var(--ill2-plate-side); }
+  & .hp-hub { fill: var(--ill-line); }
+  & .led-bar { fill: var(--color-accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ill2 .flow { animation: none; }
+}

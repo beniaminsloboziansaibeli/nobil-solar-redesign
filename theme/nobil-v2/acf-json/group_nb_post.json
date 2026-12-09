@@ -1,0 +1,161 @@
+{
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0,
+    "key": "group_nb_post",
+    "title": "Ratgeber-Artikel (Nobil v2)",
+    "description": "Vorspann und passende Leistung; Inhaltsverzeichnis + Lesezeit werden berechnet.",
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "fields": [
+        {
+            "key": "field_nb_lead",
+            "label": "Vorspann (unter der Überschrift)",
+            "name": "nb_lead",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_nb_service",
+            "label": "Passende Leistung",
+            "name": "nb_service",
+            "aria-label": "",
+            "instructions": "Thema in der Liste + Link „Mehr zu …“",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "type": "post_object",
+            "post_type": [
+                "product"
+            ],
+            "return_format": "id",
+            "allow_null": 1,
+            "ui": 1
+        },
+        {
+            "key": "field_nb_key",
+            "label": "Kennzahl",
+            "name": "nb_key",
+            "aria-label": "",
+            "instructions": "Die eine Zahl des Artikels – aus dem eigenen Text, nie erfunden. Ohne Kennzahl erscheint der Artikel nicht in der Ratgeber-Liste.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "group",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_nb_key__pre",
+                    "label": "Vorsatz",
+                    "name": "pre",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "15",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text",
+                    "placeholder": "bis zu"
+                },
+                {
+                    "key": "field_nb_key__num",
+                    "label": "Zahl",
+                    "name": "num",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "15",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text",
+                    "placeholder": "70"
+                },
+                {
+                    "key": "field_nb_key__unit",
+                    "label": "Einheit",
+                    "name": "unit",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "15",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text",
+                    "placeholder": "%"
+                },
+                {
+                    "key": "field_nb_key__label",
+                    "label": "Beschriftung",
+                    "name": "label",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text"
+                },
+                {
+                    "key": "field_nb_key__count",
+                    "label": "Hochzählen",
+                    "name": "count",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "15",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "true_false",
+                    "ui": 1,
+                    "default_value": 0
+                }
+            ]
+        }
+    ],
+    "modified": 1795124004
+}

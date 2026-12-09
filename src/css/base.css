@@ -1,0 +1,179 @@
+/* Element defaults + minimal reset. Element selectors only — no classes. Values come from tokens.css. */
+
+/* Geist (OFL), self-hosted, latin subset — the only family (DESIGN §4). No 600/700 faces: bold = 500. */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/fonts/geist-300.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/geist-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/geist-500.woff2") format("woff2");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Wide screens (user 2026-11-20, variant A): above 1920 px the whole page grows in proportion — 1 rem = 16 px @1920 →
+     21.3 px @2560, then stays (centred). Everything is in rem, so the approved 1920 layout simply scales. Below 1920 the
+     user's own font size (100 %) applies; browser zoom-in shrinks the CSS viewport below 1920 → zoom keeps working (WCAG 1.4.4). */
+  font-size: clamp(100%, calc(100vw / 120), var(--root-max));
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-m);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Headings: semantic level → default look; sections may restyle ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+}
+
+h4 {
+  font-size: var(--text-l);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-l);
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+b,
+strong {
+  font-weight: var(--weight-medium);
+}
+
+small {
+  font-size: var(--text-xs);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* ---------- Links ---------- */
+a {
+  color: inherit;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Media ---------- */
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+/* ---------- Forms ---------- */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ---------- Focus & selection ---------- */
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+::selection {
+  color: var(--color-ink);
+  background: var(--color-accent);
+}
+
+/* ---------- Shared motion (DESIGN §7): a panel / slide / step appears ---------- */
+@keyframes detail-in {
+  from { opacity: 0; transform: translateY(0.75rem); }
+}
+
+/* ---------- Reduced motion: safety net (components still provide their own static states) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,297 @@
+/*
+ * Home „Unsere Top-Produkte“ (task 3c.5, 2026-11-17 — variants open): the lead products of the service pages, large.
+ *   .tp-raster  A „Raster“  four large tiles, 2 × 2 from 48rem — the product on a quiet field, the whole tile is the link
+ *   .tp-leiste  B „Leiste“  large photo cards in a horizontal rail that runs to the screen edge
+ *   .tp-buehne  C „Bühne“   one product large, the others as a list beside it (module switcher)
+ * Below each: the brand strip — the lead brands (Bosch, Viessmann, Daikin, Fronius) large, the others smaller.
+ */
+.top-products {
+  /* distance from the viewport edge to the container's text edge (the section is the query container) */
+  --tp-edge: max(var(--gutter), (100cqi - var(--container)) / 2 + var(--gutter));
+}
+
+/* ---------- shared card parts ---------- */
+.tp-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.tp-media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-surface);
+
+  & picture { display: contents; }
+  & img {
+    position: absolute;
+    inset: var(--space-4);
+    width: calc(100% - 2 * var(--space-4));
+    height: calc(100% - 2 * var(--space-4));
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform var(--dur-long) var(--ease);
+  }
+  &.is-fill img, &.is-photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+  &.is-photo img { object-position: var(--pos, 50%); }
+
+  /* lifestyle photo with the product cut-out standing in front (bottom right) */
+  & .tp-product {
+    position: absolute;
+    inset: 12% 6% 6% auto;
+    width: 30%;
+    filter: drop-shadow(0 1.5rem 1.5rem var(--shadow-obj-color));
+
+    & img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; mix-blend-mode: normal; }
+  }
+
+  /* studio: the cut-out large on a warm, softly lit stage with a floor shadow */
+  &.is-studio {
+    background:
+      radial-gradient(ellipse 34% 6% at 50% 90%, var(--shadow-obj-color), transparent 70%),
+      radial-gradient(circle at 70% 25%, var(--glow-sun), transparent 55%),
+      linear-gradient(var(--color-surface), var(--color-bg));
+
+    & .tp-product { inset: 8% 25% 10%; width: auto; }
+  }
+}
+
+.tp-body {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+
+  & > p { margin: 0; }
+  & .brand-card__logo { margin-bottom: var(--space-1); }
+}
+
+.tp-badge { color: var(--color-accent-text); }
+
+.tp-name {
+  margin: 0;
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  font-weight: var(--weight-regular);
+
+  & a { color: inherit; text-decoration: none; }
+  /* the whole card is the link (one tab stop per product) */
+  & a::after { content: ""; position: absolute; inset: 0; }
+  & a:focus-visible { outline: none; }
+}
+
+.tp-card:has(.tp-name a:focus-visible) { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset); }
+
+.tp-lede { color: var(--color-muted); }
+
+.tp-figure { display: grid; gap: 0.2em; margin-top: var(--space-2); & p { margin: 0; } }
+
+.tp-num {
+  font-size: var(--text-h2);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-num);
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+
+  & small { font-size: var(--text-m); color: var(--color-muted); letter-spacing: 0; }
+}
+
+.tp-label { max-width: 15rem; font-size: var(--text-s); font-weight: var(--weight-medium); color: var(--color-accent-text); }
+
+.tp-more {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  margin-top: var(--space-2);
+  font-weight: var(--weight-medium);
+
+  & svg { width: var(--icon-s); height: var(--icon-s); transition: translate var(--dur) var(--ease); }
+}
+
+.tp-card:hover {
+  & .tp-media img { transform: scale(var(--zoom)); }
+  & .tp-more svg { translate: var(--nudge) 0; }
+}
+
+/* ---------- A „Raster“ ---------- */
+.tp-grid {
+  display: grid;
+  gap: var(--space-5) var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 48rem) {
+  .tp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .tp-raster .tp-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-4);
+
+    & > :not(.tp-figure) { grid-column: 1; }
+    & .tp-figure { grid-column: 2; grid-row: 1 / span 4; align-self: end; justify-items: end; margin: 0; text-align: right; }
+  }
+}
+
+/* ---------- B „Leiste“ ---------- */
+.tp-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 30rem);
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0 var(--tp-edge) var(--space-2);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--tp-edge);
+  scrollbar-width: thin;
+
+  & > li { scroll-snap-align: start; }
+  & .tp-media { aspect-ratio: 4 / 5; }
+}
+
+@container (min-width: 75rem) { .tp-rail { grid-auto-columns: calc((100cqi - 2 * var(--tp-edge) - 2 * var(--space-4)) / 2.6); } }
+
+/* ---------- C „Bühne“ ---------- */
+.tp-stage {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.tp-stage__panel {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+
+  &[hidden] { display: none; }
+  & .tp-media { aspect-ratio: 16 / 10; }
+}
+
+/* „groß“ (variant C2): square photo on phones, 16:10 on tablets — see the desktop rules below */
+.tp-buehne--gross .tp-stage__panel .tp-media { aspect-ratio: 1; }
+@container (min-width: 36rem) { .tp-buehne--gross .tp-stage__panel .tp-media { aspect-ratio: 16 / 10; } }
+
+.tp-stage.is-enhanced .tp-stage__panel:not([hidden]) { animation: sc-fade var(--dur) var(--ease) both; }
+
+.tp-stage__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-content: start;
+}
+
+.tp-pick {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+  width: 100%;
+  padding: var(--space-1);
+  border: var(--hairline) solid var(--color-line);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+
+  &:hover { border-color: var(--color-line-strong); }
+  &[aria-pressed="true"] { border-color: var(--color-graphite); background: var(--color-surface); box-shadow: inset var(--line-active) 0 0 var(--color-accent); }
+}
+
+.tp-pick__img {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--color-surface);
+
+  & picture { display: contents; }
+  & img { position: absolute; inset: var(--space-1); width: calc(100% - 2 * var(--space-1)); height: calc(100% - 2 * var(--space-1)); object-fit: contain; mix-blend-mode: multiply; }
+}
+
+.tp-pick__img.is-photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50%); mix-blend-mode: normal; }
+
+.tp-pick__text { display: grid; gap: 0.2em; }
+.tp-pick__name { font-size: var(--text-m); font-weight: var(--weight-medium); }
+
+/* no JS: every panel stays visible as a list, the picks are decorative */
+.tp-stage:not(.is-enhanced) {
+  & .tp-stage__panel[hidden] { display: grid; }
+  & .tp-stage__list { display: none; }
+}
+
+/* C2 „groß“ (kept as an alternative): tablet — the picks as a 2 × 2 grid under the photo */
+@container (min-width: 36rem) {
+  .tp-buehne--gross .tp-stage__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* C2 „groß“ desktop: the photo over the full content width, the picks as one row below it */
+@container (min-width: 60rem) {
+  .tp-buehne--gross {
+    & .tp-stage { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+    & .tp-stage__panel .tp-media { aspect-ratio: 2 / 1; }
+    & .tp-media.is-photo img { object-position: var(--pos-wide, var(--pos, 50%)); }
+    & .tp-stage__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    & .tp-pick { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  }
+}
+
+/* ✓ C „Bühne“ (user 2026-11-17: the smaller photos): photo left (8 of 12), the picks as a list on the right */
+@container (min-width: 60rem) {
+  .tp-stage { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: start; }
+
+  .tp-stage__panel .tp-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-4);
+
+    & > :not(.tp-figure) { grid-column: 1; }
+    & .tp-figure { grid-column: 2; grid-row: 1 / span 5; align-self: end; margin: 0; text-align: right; }
+  }
+}
+
+/* ---------- brand strip ---------- */
+.tp-brands {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: var(--hairline) solid var(--color-line);
+}
+
+.tp-brands__label {
+  margin: 0;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.tp-brands__lead,
+.tp-brands__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li { flex: none; }
+  /* a fixed height (not max-height): some SVGs have no intrinsic size and would collapse to 0 in a flex row */
+  & .logos__img { width: auto; max-width: none; height: var(--logo-cell); max-height: none; }
+  & .logos__img--square { height: calc(var(--logo-cell) * 1.4); }
+}
+
+.tp-brands__lead { --logo-cell: 2.25rem; & .logos__img { opacity: 1; } }
+
+/* phones: the four lead brands as a 2 × 2 grid instead of one logo per line */
+@container (max-width: 47.99rem) {
+  .tp-brands__lead { display: grid; grid-template-columns: repeat(2, max-content); gap: var(--space-3) var(--space-4); --logo-cell: 1.75rem; }
+}
+.tp-brands__more { --logo-cell: 1.4rem; gap: var(--space-2) var(--space-4); }

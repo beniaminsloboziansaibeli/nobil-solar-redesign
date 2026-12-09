@@ -1,0 +1,83 @@
+[
+ {
+  "page": "photovoltaik",
+  "q": "Was kostet eine Photovoltaikanlage und wann amortisiert sie sich?",
+  "a": [
+   "Die Kosten einer Photovoltaikanlage hängen von der Größe, den eingesetzten Komponenten und den baulichen Gegebenheiten ab. Typische Preisbereiche:",
+   "- Privathaushalte: 7.000–20.000 €",
+   "- PV-Anlage mit Batteriespeicher: 12.000–30.000 €",
+   "- Gewerbliche Anlagen: abhängig von Dachfläche und Leistung",
+   "Die Amortisation erfolgt in der Regel nach 8–12 Jahren. Entscheidend dafür sind:",
+   "- der Anteil des Eigenverbrauchs",
+   "- die Höhe der Strompreise",
+   "- die verfügbare Dachfläche und Ausrichtung",
+   "- mögliche Förderungen",
+   "- die Kombination mit Speicher oder Wallbox",
+   "Da PV-Anlagen eine Lebensdauer von über 25 Jahren haben, profitieren Sie viele Jahre von einem deutlichen wirtschaftlichen Vorteil.",
+   "Wir beraten Sie umfassend, erstellen eine individuelle Wirtschaftlichkeitsberechnung und empfehlen die optimal auf Ihr Gebäude abgestimmte Anlagenkonfiguration."
+  ]
+ },
+ {
+  "page": "photovoltaik",
+  "q": "Welche staatlichen Förderungen und Zuschüsse gibt es für Photovoltaik?",
+  "a": [
+   "Für Photovoltaikanlagen stehen regelmäßig verschiedene Fördermöglichkeiten zur Verfügung, u. a.:",
+   "- 0 % Mehrwertsteuer auf PV-Anlagen und Speicher",
+   "- Einspeisevergütung für nicht selbst genutzten Solarstrom",
+   "- regionale Förderprogramme von Städten und Bundesländern",
+   "- Zuschüsse für Batteriespeicher (je nach Region)",
+   "- steuerliche Vorteile bei Eigenverbrauch und Abschreibung (für Gewerbe)",
+   "Da Förderprogramme regelmäßig aktualisiert werden, lohnt sich eine individuelle Prüfung. Wir informieren Sie gerne über die aktuell verfügbaren Förderungen und unterstützen Sie bei der Antragstellung."
+  ]
+ },
+ {
+  "page": "photovoltaik",
+  "q": "Lohnt sich eine Photovoltaikanlage in meiner Region?",
+  "a": [
+   "Ja, in der Regel lohnt sich Photovoltaik nahezu überall – auch in Regionen mit weniger Sonnenstunden. Gründe:",
+   "- moderne Module arbeiten sehr effizient und benötigen keine direkte Sonneneinstrahlung",
+   "- in Deutschland wird flächendeckend ausreichend Solarenergie erzeugt",
+   "- steigende Strompreise erhöhen die Wirtschaftlichkeit",
+   "- regionale Förderungen verbessern die Rendite",
+   "- Ost-/West-Dächer liefern ebenfalls sehr gute Erträge",
+   "Eine Standortanalyse zeigt genau, wie viel Energie Ihr Dach erzeugen kann und welche Größe wirtschaftlich sinnvoll ist."
+  ]
+ },
+ {
+  "page": "photovoltaik",
+  "q": "Welche Genehmigungen oder Anmeldungen sind für eine Photovoltaikanlage erforderlich?",
+  "a": [
+   "Für die meisten Photovoltaikanlagen benötigen Sie keine bauliche Genehmigung. Jedoch sind einige Anmeldungen erforderlich:",
+   "- Meldung beim Netzbetreiber",
+   "- Eintrag im Marktstammdatenregister (MaStR)",
+   "- ggf. Anmeldung eines Batteriespeichers",
+   "- bei größeren Anlagen: Netzverträglichkeitsprüfung",
+   "Bei denkmalgeschützten Gebäuden oder besonderen Dachformen können zusätzliche Genehmigungen nötig sein. Wir übernehmen auf Wunsch alle erforderlichen Anmeldeprozesse."
+  ]
+ },
+ {
+  "page": "stromspeicher",
+  "q": "Ist der nachträgliche Einbau eines Stromspeichers bei einer bestehenden PV-Anlage möglich und sinnvoll?",
+  "a": [
+   "Ja, in den meisten Fällen kann ein Stromspeicher problemlos nachgerüstet werden. Das ist besonders sinnvoll, wenn:",
+   "- Sie Ihren Eigenverbrauch erhöhen möchten",
+   "- die Strompreise gestiegen sind",
+   "- Ihre PV-Anlage mehr Strom erzeugt, als Sie tagsüber verbrauchen",
+   "- zusätzliche Verbraucher wie E-Auto oder Wärmepumpe hinzukommen",
+   "Die Nachrüstung erfolgt entweder über einen AC-gekoppelten Speicher oder durch den Austausch des Wechselrichters gegen ein Hybridmodell. Wir prüfen Ihre bestehende Anlage und empfehlen die beste Nachrüstlösung."
+  ]
+ },
+ {
+  "page": "wallbox",
+  "q": "Kann ich eine Wallbox mit meiner Photovoltaikanlage kombinieren?",
+  "a": [
+   "Ja. Eine Wallbox lässt sich hervorragend mit einer Photovoltaikanlage kombinieren. Vorteile:",
+   "- Laden mit eigenem Solarstrom",
+   "- maximale Kosteneinsparung",
+   "- auf Wunsch Überschussladen, bei dem ausschließlich überschüssige PV-Energie zum Laden verwendet wird",
+   "- geringere Abhängigkeit vom Stromnetz",
+   "- optimale Nutzung der eigenen Energieerzeugung",
+   "Viele Wallbox-Modelle bieten eine intelligente PV-Anbindung und passen die Ladeleistung automatisch an den aktuellen Solarstrom an."
+  ]
+ }
+]

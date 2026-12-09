@@ -1,0 +1,66 @@
+/*
+ * Links (DESIGN §7b).
+ *   .link        inline text link, hairline underline (orange on hover — decorative only)
+ *   .link-arrow  „Mehr erfahren →" — arrow nudges on hover
+ *   .link-plus   label + orange „+" square (EKD) — section exits like „Mehr Kundenstimmen"
+ *   .link-row    full-width list row with arrow — the calm alternative to a card grid
+ */
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--dur) var(--ease);
+
+  &:hover { text-decoration-color: var(--color-accent); }
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--color-ink);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+
+  & .icon { width: var(--icon-s); height: var(--icon-s); transition: transform var(--dur) var(--ease); }
+  &:hover .icon { transform: translateX(var(--nudge)); }
+}
+
+.link-plus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink);
+  font-size: var(--text-s);
+  text-decoration: none;
+
+  & .icon-btn { pointer-events: none; }
+  &:hover .icon { transform: rotate(90deg); }
+}
+
+.link-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--hairline) solid var(--color-line);
+}
+
+.link-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+  padding-block: var(--space-3);
+  border-bottom: var(--hairline) solid var(--color-line);
+  color: var(--color-ink);
+  text-decoration: none;
+
+  & .link-row__title { font-size: var(--text-l); line-height: var(--leading-l); transition: transform var(--dur) var(--ease); }
+  & .link-row__meta { display: block; margin-top: 0.15rem; font-size: var(--text-s); color: var(--color-muted); }
+  & .icon { transition: transform var(--dur) var(--ease); }
+  &:hover .link-row__title { transform: translateX(var(--nudge)); }
+  &:hover .icon { transform: translateX(var(--nudge)); color: var(--color-accent); }
+}

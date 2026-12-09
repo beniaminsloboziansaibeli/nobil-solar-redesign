@@ -1,0 +1,36 @@
+/*
+ * Media placeholder (DESIGN §6b) — stands in for a photo/video with the FINAL aspect ratio until real media exists.
+ * <div class="media-ph" style="--ratio: 4 / 5" data-media="P2"><svg class="icon">…</svg></div>
+ *   .media-ph--dark  graphite + soft sun glow (where white text sits on top, like a dark photo)
+ *   .is-proto        shows the MEDIA.md id (data-media) — prototype only, never in production
+ */
+.media-ph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--ratio, 16 / 9);
+  color: var(--color-line-strong);
+  background:
+    radial-gradient(60% 50% at 80% 10%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--color-surface), var(--ill-left));
+
+  & .icon { width: 2.5rem; height: 2.5rem; }
+}
+
+.media-ph--dark {
+  color: var(--color-on-dark-muted);
+  background:
+    radial-gradient(70% 55% at 75% 12%, var(--glow-sun), transparent 65%),
+    linear-gradient(160deg, var(--color-ink-hover), var(--color-graphite));
+}
+
+.media-ph.is-proto::after {
+  content: attr(data-media);
+  position: absolute;
+  inset: auto auto var(--space-1) var(--space-1);
+  padding: 0.1em 0.45em;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  background: var(--color-bg);
+}

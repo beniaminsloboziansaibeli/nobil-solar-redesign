@@ -1,0 +1,74 @@
+/* Year-end offer „In 7 Tagen zur fertigen Solaranlage" (DRAFT, branch offer-7-tage): offer page (tools/proto/offer.mjs) + Home strip.
+   Removed with the offer (SEO BACKLOG B-01, 2027-01-01). */
+
+/* footnote: always on screen next to the promise, never hidden or tiny */
+.offer-note { margin: var(--space-2) 0 0; font-size: var(--text-s); line-height: var(--leading-s); color: var(--color-muted); max-width: 60ch; }
+.offer-mark { font-size: 0.5em; vertical-align: super; line-height: 0; & a { color: inherit; text-decoration: none; } }
+
+/* owner placeholders: loud on purpose, so nothing unconfirmed goes live unnoticed */
+.todo { display: inline; padding: 0 0.25em; outline: var(--hairline) dashed var(--color-accent-strong); color: var(--color-accent-text); }
+
+.offer-hero { padding-block: var(--space-5) var(--space-4); }
+.offer-trust {
+  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3);
+  margin: var(--space-4) 0 0; padding: var(--space-3) 0 0; list-style: none;
+  border-top: var(--hairline) solid var(--color-line); font-size: var(--text-s); color: var(--color-steel);
+  & li { display: flex; align-items: center; gap: 0.35em; }
+  & .icon { width: var(--icon-s); height: var(--icon-s); color: var(--color-accent-strong); }
+  & strong { color: var(--color-ink); font-weight: 500; }
+}
+
+/* the 7 days: phones = vertical list, from tablets = 7 rising columns like the flyer (day 7 = the sun) */
+.offer-days {
+  display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none;
+  & li { padding: var(--space-2) var(--space-3); background: var(--color-surface); border-left: var(--space-1) solid var(--color-line-strong); }
+  & li.is-last { border-left-color: var(--color-accent); }
+  & h3 { margin: 0; font-size: var(--text-m); line-height: var(--leading-s); }
+  & p { margin: var(--space-1) 0 0; font-size: var(--text-s); line-height: var(--leading-s); }
+}
+.offer-days__day { font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+@media (min-width: 48rem) {
+  .offer-days { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; } /* as many columns as confirmed days */
+  .offer-days li { min-height: calc(var(--space-5) * 1.2 + var(--i) * var(--space-3)); border-left: 0; border-top: var(--space-1) solid var(--color-line-strong); }
+  .offer-days li.is-last { border-top-color: var(--color-accent); }
+}
+
+/* package: 4 products + the service card */
+.offer-pack {
+  display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.offer-pack__item {
+  display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3); background: var(--color-bg); border-radius: var(--radius);
+  & h3 { margin: var(--space-2) 0 0; font-size: var(--text-m); line-height: var(--leading-s); }
+  & p { margin: 0; display: flex; gap: 0.4em; font-size: var(--text-s); line-height: var(--leading-s); }
+  & .icon { flex: none; width: var(--icon-s); height: var(--icon-s); margin-top: 0.15em; color: var(--color-accent-strong); }
+}
+.offer-pack__img { display: grid; place-items: center; height: 10rem; & img { max-height: 10rem; width: auto; object-fit: contain; } }
+.offer-pack__proof { color: var(--color-muted); }
+
+/* FAQ without the contact panel (the closing block below carries the form → one #kontakt per page) */
+.offer-faq { max-width: var(--measure-article); }
+
+/* fits / does not fit */
+.offer-fit { display: grid; gap: var(--space-4); }
+@media (min-width: 48rem) { .offer-fit { grid-template-columns: 1fr 1fr; } }
+.offer-fit__col {
+  & h3 { margin: 0 0 var(--space-2); font-size: var(--text-m); }
+  & ul { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+  & li { display: flex; gap: 0.5em; line-height: var(--leading-s); }
+  & .icon { flex: none; width: var(--icon-s); height: var(--icon-s); margin-top: 0.2em; color: var(--color-accent-strong); }
+}
+.offer-fit__col--no li::before { content: "–"; flex: none; color: var(--color-muted); }
+
+/* Home strip: in the page flow under the hero — nothing covers content, nothing to close */
+.offer-strip { background: var(--color-surface); border-block: var(--hairline) solid var(--color-line); }
+.offer-strip__inner { display: grid; gap: var(--space-1) var(--space-3); padding-block: var(--space-3); align-items: center; }
+.offer-strip__text { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25em var(--space-2); font-size: var(--text-m); line-height: var(--leading-s); & strong { font-weight: 500; } }
+.offer-strip__sub { font-size: var(--text-s); color: var(--color-muted); }
+.offer-strip__note { margin: 0; font-size: var(--text-xs); line-height: var(--leading-xs); color: var(--color-muted); grid-column: 1 / -1; }
+.offer-strip .link-arrow { min-height: var(--target-min); }
+@media (min-width: 64rem) { .offer-strip__inner { grid-template-columns: 1fr auto; } }
+.offer-hero .svc-hero__lead { margin-top: var(--space-3); max-width: 46ch; }
+.offer-pack__item--service { grid-column: 1 / -1; } /* tablets: full row instead of an orphan card */
+@media (min-width: 64rem) { .offer-pack { grid-template-columns: repeat(5, minmax(0, 1fr)); } .offer-pack__item--service { grid-column: auto; } } /* desktop: 4 products + service in one row */

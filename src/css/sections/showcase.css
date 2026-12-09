@@ -1,0 +1,597 @@
+/*
+ * Product showcase (task 3c.4, 2026-11-17 — variants open): products large and first on the service pages.
+ *   .sc-stage  G „Bühne"  one brand at a time, the lead model's cut-out very large on a full-bleed light stage
+ *   .sc-split  H „Split"  one full-bleed 50/50 band per brand: in-context photo to the screen edge, brand + figures beside it
+ *   .sc-bento  I „Bento"  the lead product as a grid of photos and figures, the other brands as H bands below
+ * Full bleed = the section (a query container spanning the viewport) — text edges still line up with .container
+ * via --sc-edge. Square corners, hairlines, one filled surface per tile (no card-on-card).
+ */
+.showcase {
+  /* distance from the viewport edge to the container's text edge */
+  --sc-edge: max(var(--gutter), (100cqi - var(--container)) / 2 + var(--gutter));
+}
+
+.brand-wordmark { font-size: var(--text-l); font-weight: var(--weight-medium); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-ink); }
+
+.sc-title {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--tracking-tight);
+}
+
+.sc-lede { margin: 0; font-size: var(--text-l); line-height: var(--leading-l); color: var(--color-muted); }
+
+.sc-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+
+  & div { padding-top: var(--space-1); border-top: var(--hairline) solid var(--color-line); }
+  & dt { font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+  & dd { margin: var(--space-1) 0 0; font-size: var(--text-m); }
+}
+
+.sc-more {
+  margin: 0;
+  font-size: var(--text-s);
+  color: var(--color-muted);
+
+  & span { color: var(--color-ink); font-weight: var(--weight-medium); }
+  & small { font-size: inherit; color: var(--color-accent-text); }
+}
+
+/* Beratung · Anruf · WhatsApp — the three ways the owners want to be reached */
+.sc-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+}
+
+.sc-contact__link {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+  text-decoration: none;
+
+  & svg { width: var(--icon); height: var(--icon); flex: none; }
+  & span { text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 0.25em; transition: text-decoration-color var(--dur) var(--ease); }
+  &:hover span { text-decoration-color: currentColor; }
+}
+
+.sc-foot { margin-top: var(--space-5); }
+
+/* ---------- G „Bühne" ---------- */
+.sc-stage__brands {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  border-bottom: var(--hairline) solid var(--color-line);
+}
+
+.sc-stage__brand {
+  display: flex;
+  align-items: center;
+  height: calc(var(--logo-h) * 2.5);
+  padding: 0 0 var(--space-2);
+  border: 0;
+  border-bottom: var(--line-active) solid transparent;
+  margin-bottom: calc(var(--hairline) * -1);
+  background: none;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity var(--dur) var(--ease), border-color var(--dur) var(--ease);
+
+  & img { width: auto; height: 1.75rem; filter: grayscale(1); mix-blend-mode: multiply; }
+  &:hover { opacity: 0.8; }
+  &[aria-selected="true"] { opacity: 1; border-bottom-color: var(--color-accent); }
+}
+
+.sc-stage__field {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-top: var(--space-3);
+  height: clamp(18rem, 8rem + 55vw, 46rem);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.sc-stage__img {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--gutter), 60rem);
+  height: 86%;
+  margin: 0;
+
+  & picture { display: contents; }
+  & img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  &.is-fill img { mix-blend-mode: normal; }
+}
+
+/* the model name as a quiet giant behind the product (decorative, aria-hidden) */
+.sc-stage__name {
+  position: absolute;
+  inset: auto 0 -0.12em;
+  margin: 0;
+  font-size: var(--text-mega);
+  font-weight: var(--weight-light);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-bg);
+  pointer-events: none;
+}
+
+@container (max-width: 47.99rem) { .sc-stage__name { display: none; } } /* phones: the giant name would only show a fragment */
+
+.sc-stage__body {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.sc-stage__figure p { margin: 0; }
+.sc-stage__figure .specs__label { margin-top: var(--space-1); }
+
+.sc-stage__title { display: grid; gap: var(--space-2); align-content: start; }
+.sc-stage__actions { display: grid; gap: var(--space-3); justify-items: start; }
+
+@container (min-width: 60rem) {
+  .sc-stage__body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+    align-items: start;
+  }
+
+  .sc-stage__actions {
+    grid-column: 1 / -1;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--space-3);
+    border-top: var(--hairline) solid var(--color-line);
+  }
+}
+
+/* ---------- H „Split" ---------- */
+.sc-split__list {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-split__band { display: grid; }
+
+.sc-split__img {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-surface);
+
+  & picture { display: contents; }
+  & img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50%); }
+  &.is-cutout img { inset: var(--space-4); width: calc(100% - 2 * var(--space-4)); height: calc(100% - 2 * var(--space-4)); object-fit: contain; mix-blend-mode: multiply; }
+}
+
+.sc-split__body {
+  display: grid;
+  gap: var(--space-3);
+  align-content: center;
+  justify-items: start;
+  padding: var(--space-4) var(--gutter) 0;
+
+  & .brand-card__logo { margin: 0; }
+  & .specs__facts { margin: 0; max-width: var(--measure); }
+}
+
+.sc-split__models {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li { display: grid; padding: var(--space-1) var(--space-2); border: var(--hairline) solid var(--color-line-strong); }
+}
+
+.sc-split__model { font-size: var(--text-s); font-weight: var(--weight-medium); }
+.sc-split__short { font-size: var(--text-xs); color: var(--color-muted); }
+.sc-split__figure { display: grid; gap: var(--space-1); & p { margin: 0; } }
+.sc-split__of { font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+
+@container (min-width: 60rem) {
+  .sc-split__list { gap: 0; }
+
+  .sc-split__band {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: clamp(34rem, 72vh, 52rem);
+  }
+
+  .sc-split__img { aspect-ratio: auto; }
+  /* review 2026-11-19: a cut-out floats in its half with air around it instead of filling a 1100 px column (black slab) */
+  .sc-split__img.is-cutout img { inset: 0; margin: auto; height: min(100% - 2 * var(--space-5), 38rem); }
+
+  .sc-split__body { padding: var(--space-5) var(--sc-edge) var(--space-5) var(--space-5); }
+
+  .sc-split__band.is-flipped {
+    & .sc-split__img { order: 2; }
+    & .sc-split__body { padding: var(--space-5) var(--space-5) var(--space-5) var(--sc-edge); }
+  }
+
+  /* a hairline between bands that meet text-to-text */
+  .sc-split__band + .sc-split__band { border-top: var(--hairline) solid var(--color-line); }
+}
+
+/* ---------- I „Bento" ---------- */
+.sc-bento__eyebrow { margin-top: var(--space-4); }
+
+.sc-bento__grid {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+
+.sc-tile {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: var(--space-1);
+  min-height: 10rem;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: hidden;
+  background: var(--color-surface);
+
+  & p { margin: 0; }
+}
+
+.sc-tile--img {
+  padding: 0;
+  aspect-ratio: 4 / 3;
+
+  & picture { display: contents; }
+  & > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & figcaption { position: relative; padding: var(--space-4) var(--space-3) var(--space-3); font-size: var(--text-s); font-weight: var(--weight-medium); color: var(--color-on-dark); background: linear-gradient(transparent, var(--scrim)); }
+}
+
+.sc-tile--hero {
+  aspect-ratio: auto;
+  background: var(--color-bg);
+
+  /* phones + tablets: photo on top, title below it (no text over the products) */
+  & > picture img { position: static; height: auto; aspect-ratio: 16 / 10; }
+  & .sc-tile__over { position: static; max-width: none; padding: var(--space-3) 0 var(--space-2); }
+}
+
+.sc-tile__over {
+  position: absolute;
+  inset: 0 0 auto auto; /* top right: the free wall above the outdoor unit */
+  display: grid;
+  gap: var(--space-1);
+  max-width: 24rem;
+  padding: var(--space-4);
+}
+
+.sc-tile--badge {
+  background: var(--color-bg);
+  border: var(--hairline) solid var(--color-line-strong);
+}
+
+.sc-tile__badge {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-h3);
+  color: var(--color-accent-text);
+}
+
+.sc-tile--badge.is-quiet { border-color: transparent; background: var(--color-surface); }
+.sc-tile--badge.is-quiet .sc-tile__badge { color: var(--color-ink); }
+
+.sc-tile--cta { align-content: space-between; gap: var(--space-3); background: var(--color-bg); }
+.sc-tile__ask { font-size: var(--text-h3); line-height: var(--leading-h3); }
+
+.sc-bento__more { margin-top: var(--space-5); }
+
+.sc-bento__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
+.sc-tile--hero, .sc-tile--badge, .sc-tile--wide, .sc-tile--wider, .sc-tile--cta, .sc-tile--tall { grid-column: 1 / -1; }
+.sc-tile--num { container-type: inline-size; }
+.sc-tile--num .specs__num { font-size: min(var(--text-h2), 19cqi); } /* long ranges (3,9–11,6) shrink with the tile — 19cqi (review 2026-11-19, was 17: figures read smaller than their labels) */
+.sc-tile--num:has(+ .sc-tile--wide) { grid-column: 1 / -1; } /* an odd figure before a full-width photo: no half-empty row */
+
+@container (min-width: 36rem) {
+  .sc-tile--badge { grid-column: span 1; }
+  .sc-tile--tall { grid-column: span 1; grid-row: span 2; aspect-ratio: auto; }
+}
+
+@container (min-width: 60rem) {
+  .sc-bento__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(11rem, auto);
+    grid-auto-flow: row dense;
+  }
+
+  .sc-tile--img { aspect-ratio: auto; }
+  .sc-tile--hero {
+    grid-column: span 4;
+    grid-row: span 3;
+
+    & > picture img { position: absolute; height: 100%; aspect-ratio: auto; }
+    & .sc-tile__over { position: absolute; max-width: 22rem; padding: var(--space-4); }
+    & .sc-lede { font-size: var(--text-m); }
+  }
+  .sc-tile--badge, .sc-tile--cta { grid-column: span 2; }
+  .sc-tile--num, .sc-tile--num:has(+ .sc-tile--wide) { grid-column: span 1; }
+  .sc-tile--tall { grid-column: span 1; grid-row: span 2; }
+  .sc-tile--wide { grid-column: span 3; }
+  .sc-tile--cta { grid-column: span 2; }
+}
+
+/* ---------- Lead product looks (3c.4 follow-up, 2026-11-17 — open) ---------- */
+.sc-tile--img > picture img { object-position: var(--pos, 50%); }
+
+/* manufacturer cut-outs (transparent) standing in the tile instead of filling it */
+.sc-tile--cut {
+  background: var(--color-surface);
+
+  & > picture img { inset: var(--space-4); width: calc(100% - 2 * var(--space-4)); height: calc(100% - 2 * var(--space-4)); object-fit: contain; }
+  & figcaption { background: none; color: var(--color-ink); }
+}
+
+.sc-tile__over.is-left { inset: 0 auto auto 0; }
+
+/* over a photo the title gets its own quiet field (readable on any wall), from 60rem — below, it sits under the photo anyway */
+@container (min-width: 60rem) {
+  .sc-tile--hero .sc-tile__over.is-panel { margin: var(--space-3); padding: var(--space-3); background: var(--color-bg); }
+}
+
+/* the box with the cut-out's own ratio (hero): phones — centred, in the flow; from 60rem — as tall as the tile, slid by --pos */
+.sc-tile__stage {
+  position: relative;
+  width: min(100%, 24rem);
+  margin: var(--space-3) auto 0;
+
+  & picture { display: contents; }
+  & img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+}
+
+/* I2 „dunkel": the bento on a full-bleed graphite band (the page's one dark band moves here) */
+.sc-bento__band.on-dark {
+  padding-block: var(--space-4) var(--space-5);
+  margin-top: var(--space-4);
+
+  & .sc-bento__eyebrow { margin-top: 0; }
+  & .sc-tile--badge { background: var(--color-bg); }
+  & .sc-tile--cta { background: var(--color-surface); }
+  & .brand-card__logo .logos__img { mix-blend-mode: normal; filter: grayscale(1) invert(1); }
+
+  /* cut-outs (dark products such as Full-Black modules) stand on a light island inside the dark band */
+  & .sc-tile--cut {
+    --color-ink: var(--color-graphite);
+    --color-muted: var(--color-steel);
+
+    color: var(--color-ink);
+    background: var(--color-surface-light);
+
+    & .brand-card__logo .logos__img { mix-blend-mode: multiply; filter: grayscale(1); }
+    /* white logos (AIKO, E3/DC, BAUER) turn dark on the light island */
+    & .brand-card__logo .logos__img--light { filter: brightness(0); }
+  }
+}
+
+/* review 2026-11-19: on phones the lead title on the light island kept no inner edge (text flush with the tile),
+   and the cut-out touched the tile's sides — both get the tile's inner edge */
+@container (max-width: 59.99rem) {
+  .sc-tile--hero.sc-tile--cut .sc-tile__over { padding-inline: var(--space-3); padding-bottom: var(--space-3); }
+  .sc-tile--hero.sc-tile--cut .sc-tile__stage { width: min(100% - 2 * var(--space-3), 24rem); margin-top: var(--space-4); }
+}
+
+/* review 2026-11-19: the badge is the bento's one accent — the figure labels go quiet (light and dark) */
+.sc-tile--num .specs__label { color: var(--color-muted); hyphens: auto; hyphenate-limit-chars: 10 4 4; overflow-wrap: break-word; } /* long German compounds (Nenn-Wechselstromleistung) in a half tile on phones */
+
+/* I4 „Hotspots": „+" points on the hero photo, one card at a time (module switcher) */
+.sc-spots { position: absolute; inset: 0; }
+
+.sc-spot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: var(--control-h-s);
+  height: var(--control-h-s);
+  padding: 0;
+  border: 0;
+  translate: -50% -50%;
+  background: var(--color-accent);
+  color: var(--color-graphite);
+  font-size: var(--text-l);
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0 0 0.5rem var(--glow-pin);
+  transition: transform var(--dur) var(--ease);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--hairline) * -1);
+    border: 2px solid var(--color-accent);
+    animation: spot-pulse var(--dur-pulse) var(--ease) infinite;
+    pointer-events: none;
+  }
+  & span { transition: rotate var(--dur) var(--ease); }
+  &[aria-pressed="true"] span { rotate: 45deg; }
+  &[aria-pressed="true"]::before, .sc-spots.is-used &::before { animation: none; opacity: 0; }
+}
+
+.sc-spot__card {
+  position: absolute;
+  inset: auto var(--space-2) var(--space-2);
+  z-index: 1;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-float);
+  font-size: var(--text-s);
+
+  & p { margin: 0; }
+}
+
+.sc-spot__card[hidden] { display: none; }
+
+.sc-spot__title { font-size: var(--text-m); font-weight: var(--weight-medium); }
+
+/* no JS: the points stay decorative, the cards are not stacked over the photo */
+.sc-spots:not(.is-enhanced) { & .sc-spot { pointer-events: none; } & .sc-spot__card { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { .sc-spot::before { animation: none; } }
+
+/* H2 „Split + Modelle": model tabs in the text half, each panel brings its own photo */
+.sc-split__tabs { display: grid; gap: var(--space-3); width: 100%; }
+.sc-split__tabs .tabs__list { border: 0; }
+.sc-split__panel[hidden] { display: none; }
+/* opacity only: a transform (the tabs' slide-in) would make the panel the photo's containing block */
+.tabs.is-enhanced .sc-split__panel:not([hidden]) { animation: sc-fade var(--dur) var(--ease) both; }
+@keyframes sc-fade { from { opacity: 0; } }
+.sc-split__panel { display: grid; gap: var(--space-3); justify-items: start; }
+
+.sc-split__tab {
+  display: grid;
+  padding: var(--space-1) var(--space-2);
+  border: var(--hairline) solid var(--color-line-strong);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+
+  &:hover { border-color: var(--color-ink); }
+  &[aria-selected="true"] { border-color: var(--color-graphite); background: var(--color-graphite); color: var(--color-on-dark); & .sc-split__short { color: var(--color-on-dark-muted); } }
+}
+
+.sc-split__img--model { width: 100%; }
+
+@container (min-width: 60rem) {
+  .sc-split__band--models {
+    position: relative;
+
+    & .sc-split__body { grid-column: 2; }
+    & .sc-split__img--model { position: absolute; inset: 0 50% 0 0; width: auto; aspect-ratio: auto; }
+    &.is-flipped .sc-split__body { grid-column: 1; }
+    &.is-flipped .sc-split__img--model { inset: 0 0 0 50%; }
+  }
+
+  .sc-tile--wider { grid-column: span 4; }
+
+  .sc-tile--hero .sc-tile__stage {
+    position: absolute;
+    top: var(--space-3);
+    bottom: var(--space-3);
+    left: var(--pos, 50%);
+    width: auto;
+    height: auto;
+    margin: 0;
+    translate: calc(var(--pos, 50%) * -1) 0;
+  }
+
+  /* landscape cut-outs: sized by width (so they never run under the title), centred vertically */
+  .sc-tile--hero .sc-tile__stage.is-wide {
+    top: 50%;
+    bottom: auto;
+    width: 58%;
+    translate: calc(var(--pos, 50%) * -1) -50%;
+  }
+
+  /* I3 „Panorama": the hero photo across the full grid, figures in one row below */
+  .sc-bento__grid--pano {
+    & .sc-tile--hero { grid-column: 1 / -1; grid-row: span 3; }
+    & .sc-tile--tall { grid-row: span 1; }
+    & .sc-tile--wide, & .sc-tile--wider { grid-column: span 4; }
+  }
+
+  .sc-spot__card { inset: auto auto var(--space-3) var(--space-3); max-width: 22rem; }
+}
+
+/* ---------- „Duel“ (user 2026-11-19): two models of one brand compared — the claim word first, values small ---------- */
+.duel { width: 100%; max-width: 36rem; }
+
+.duel__head,
+.duel__table tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.duel__head { align-items: end; padding-bottom: var(--space-2); }
+.duel__model { display: grid; gap: var(--space-1); justify-items: start; }
+.duel__name { font-size: var(--text-s); font-weight: var(--weight-medium); }
+.duel__short { font-size: var(--text-xs); color: var(--color-muted); }
+.duel__model.is-win .duel__short { color: var(--color-accent-text); }
+
+.duel__table { width: 100%; border-collapse: collapse; }
+.duel__table tr { padding-block: var(--space-2); border-top: var(--hairline) solid var(--color-line); }
+.duel__table th,
+.duel__table td { display: grid; align-content: start; gap: var(--space-1); padding: 0; text-align: left; font-weight: var(--weight-regular); }
+.duel__claim { font-size: var(--text-m); font-weight: var(--weight-medium); }
+.duel__label { font-size: var(--text-xs); color: var(--color-muted); }
+.duel__val { font-size: var(--text-s); color: var(--color-muted); }
+.duel__note { font-size: var(--text-xs); color: var(--color-accent-text); }
+
+/* the winning value: ink + the sun dot */
+.duel__table td.is-win .duel__val {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.4em;
+    border-radius: var(--radius-round);
+    background: var(--color-accent);
+    vertical-align: 0.1em;
+  }
+}
+
+.duel__both {
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: var(--hairline) solid var(--color-line);
+  font-size: var(--text-s);
+  color: var(--color-muted);
+
+  & span { color: var(--color-ink); font-weight: var(--weight-medium); }
+}
+
+.duel__summary { margin: 0; max-width: var(--measure); }
+.duel__sheets { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; }
+.duel__name,
+.duel__val { white-space: nowrap; }
+
+.duel__who { display: none; }
+
+/* phones (user 2026-11-19: „clear on mobile“): no column header to scroll away from — each criterion carries two
+   labelled boxes, the winner on the tinted surface with the sun dot, the other one outlined */
+@container (max-width: 39.99rem) {
+  .duel__head { display: none; }
+  .duel__table tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-1); padding-block: var(--space-3); }
+  .duel__table tr:first-child { border-top: 0; padding-top: 0; }
+  .duel__table th { grid-column: 1 / -1; margin-bottom: var(--space-1); }
+  .duel__table td { padding: var(--space-2); border: var(--hairline) solid var(--color-line-strong); }
+  .duel__table td.is-win { border-color: var(--color-surface); background: var(--color-surface); }
+  .duel__who { display: block; font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); white-space: nowrap; }
+  .duel__val { font-size: var(--text-m); white-space: normal; }
+}

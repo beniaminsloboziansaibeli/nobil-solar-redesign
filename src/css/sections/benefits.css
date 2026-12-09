@@ -1,0 +1,95 @@
+/*
+ * „Ihre Vorteile mit Nobil Solar" (service pages): four numbered groups side by side, hairline on top, plain check
+ * lists — structure without cards.
+ */
+.benefits {
+  display: grid;
+  gap: var(--space-4) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+
+@container (min-width: 40rem) { .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 68rem) { .benefits { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.benefits__group {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--color-line-strong);
+
+  & h3 { margin: 0; font-size: var(--text-l); line-height: var(--leading-l); letter-spacing: 0; font-weight: var(--weight-medium); }
+}
+
+.benefits__n { font-size: var(--text-xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+.benefits__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+  color: var(--color-muted);
+
+  & li { display: grid; grid-template-columns: var(--icon-s) minmax(0, 1fr); gap: var(--space-1); }
+  & .icon { width: var(--icon-s); height: var(--icon-s); margin-top: 0.2em; color: var(--color-accent); }
+}
+
+/* „Gründe" (task 3.10): the same numbered columns with one paragraph instead of a check list */
+.benefits--text p { margin: 0; font-size: var(--text-s); line-height: var(--leading-s); color: var(--color-muted); }
+@container (min-width: 68rem) { .benefits--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* „Ihre Vorteile mit Nobil Solar" on service pages (user 2026-10-13: more contrast — light grey blocks with a stylised
+   orange outline): surface block, a 2 px orange bar on top and an orange corner bracket bottom right. Square corners.
+   2 × 2 from tablets up, one per row on phones (user 2026-10-14). */
+@container (min-width: 68rem) { .benefits.benefits--boxed { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.benefits.benefits--boxed {
+  gap: var(--space-3);
+
+  & .benefits__group {
+    position: relative;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-3) var(--space-4);
+    border-top: 2px solid var(--color-accent);
+    background: var(--color-surface);
+  }
+  & .benefits__group::after {
+    content: "";
+    position: absolute;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    width: 1.25rem;
+    height: 1.25rem;
+    border-right: 2px solid var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+  }
+  & .benefits__n { font-size: var(--text-l); font-weight: var(--weight-light); color: var(--color-muted); }
+  & .benefits__list { color: var(--color-ink); }
+  & .benefits__list .icon { color: var(--color-muted); } /* review 2026-11-19: bar + bracket are the accent, not five per card */
+
+  @container (min-width: 68rem) {
+    & .benefits__group { padding: var(--space-4); }
+  }
+}
+
+/* the group is a <details> (module fold): an accordion on phones, always open from tablets up */
+.benefits__fold {
+  & > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-3); align-items: center; list-style: none; }
+  & > summary::-webkit-details-marker { display: none; }
+  & > summary .benefits__n { grid-column: 1 / -1; }
+  & .benefits__list { margin-top: var(--space-3); }
+}
+
+.benefits:not(.is-folding) .benefits__fold > summary { cursor: default; }
+.benefits:not(.is-folding) .benefits__icon { display: none; }
+.benefits.is-folding .benefits__fold > summary { cursor: pointer; }
+.benefits.is-folding .benefits__fold[open] .benefits__list { animation: detail-in var(--dur) var(--ease) both; }
+.benefits.is-folding .benefits__group { padding-block: var(--space-3); }
+/* closed: the corner bracket would sit on the „+" — it belongs to an open group */
+.benefits.is-folding .benefits__group:not(:has(> .benefits__fold[open]))::after { display: none; }

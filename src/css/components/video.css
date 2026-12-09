@@ -1,0 +1,47 @@
+/*
+ * Video facade (DSGVO): <div class="video" style="--ratio: 16 / 9"><a href="https://www.youtube.com/…" data-yt="ID"
+ * data-title="…"> poster + play </a></div> inside a [data-module="ytfacade"] root. Nothing loads from YouTube before the
+ * click; then a youtube-nocookie.com iframe replaces the link. Poster = a self-hosted still (never hot-linked in production).
+ */
+.video {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio, 16 / 9);
+  background: var(--color-graphite);
+
+  & > a {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: var(--color-on-dark);
+    text-decoration: none;
+  }
+
+  & img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-long) var(--ease); }
+  & > a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, var(--scrim)); }
+  & > a:hover img { transform: scale(var(--zoom)); }
+  & > a:focus-visible { outline-offset: calc(var(--focus-width) * -1); outline-color: var(--color-on-dark); }
+  & > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+}
+
+.video__play {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+
+  & .icon-btn { pointer-events: none; }
+}
+
+.video > a:hover .video__play .icon-btn { color: var(--color-accent-strong); background: var(--color-on-dark); }
+
+.video__note {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}

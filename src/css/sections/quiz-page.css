@@ -1,0 +1,166 @@
+/*
+ * Quiz page /quiz/ (task 3.7) — all 5 steps; steps 1–3 share the inline quiz markup + quiz-inline.css.
+ *   A „Haus": form left, the house preview sticky right — „Ihr System entsteht": every chosen service appears on the house
+ *     (module quizhouse sets data-has), its energy flow lights up, a live summary lists the answers.
+ *   B „Fokus": a graphite stage with one centred column, one big question at a time.
+ */
+.quiz-page { container-type: inline-size; padding-block: var(--space-4) var(--section-space); }
+
+.quiz-page__intro {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  margin-bottom: var(--space-4);
+
+  & .quiz__facts { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+}
+
+.quiz-page__title { max-width: 18ch; margin: 0; font-size: var(--text-h2); font-weight: var(--weight-light); line-height: var(--leading-h2); letter-spacing: var(--tracking-tight); }
+.quiz-page__lead { max-width: var(--measure); margin: 0; font-size: var(--text-l); line-height: var(--leading-l); color: var(--color-muted); }
+.quiz-page .quiz__call { margin: var(--space-4) 0 0; font-size: var(--text-s); color: var(--color-muted); }
+
+/* step 4 blocks + step 3 extras */
+.quiz__block { display: grid; gap: var(--space-2); }
+.quiz__block[hidden] { display: none; }
+.quiz__block + .quiz__block { padding-top: var(--space-3); border-top: var(--hairline) solid var(--color-line); }
+.quiz__block-title { margin: 0; font-size: var(--text-l); font-weight: var(--weight-medium); line-height: var(--leading-l); letter-spacing: 0; }
+.quiz__tip { margin: 0; padding-left: var(--space-2); border-left: 2px solid var(--color-accent); }
+.quiz__row--2 .field { flex-basis: 16rem; }
+
+.input--file {
+  padding-block: 0.6rem;
+  cursor: pointer;
+
+  &::file-selector-button {
+    margin-right: var(--space-2);
+    padding: 0.35rem var(--space-2);
+    border: var(--hairline) solid var(--color-line-strong);
+    border-radius: var(--radius);
+    color: var(--color-ink);
+    background: var(--color-surface);
+    font: inherit;
+    font-size: var(--text-s);
+    cursor: pointer;
+  }
+}
+
+/* ================= A „Haus" ================= */
+.quiz-page__grid { display: grid; gap: var(--space-4); }
+
+@container (min-width: 64rem) {
+  .quiz-page__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--space-5); align-items: start; }
+  .quiz-page__grid > .quiz-page__intro,
+  .quiz-page__main { grid-column: 1; }
+  .quiz-page__aside { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--header-h) + var(--space-3)); }
+}
+
+/* phones / tablets: intro → small house → form */
+@container (max-width: 63.99rem) {
+  .quiz-page--house .quiz-page__grid { row-gap: var(--space-3); }
+  .quiz-page--house .quiz-page__intro { margin-bottom: 0; }
+  .quiz-page--house .quiz-page__main { order: 1; }
+  .qz-house { padding: var(--space-2); }
+  .qz-house__stage { max-width: 22rem; margin-inline: auto; }
+}
+
+.qz-house {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--color-surface);
+}
+
+.qz-house__stage { position: relative; }
+
+/* parts: hidden until chosen (only with the module — without JS the full system is shown) */
+.qz-house.is-live {
+  & [data-part],
+  & [data-duct],
+  & .ef-flow { opacity: 0; transition: opacity var(--dur-long) var(--ease), translate var(--dur-long) var(--ease); }
+  & [data-part] { translate: 0 -6px; }
+
+  &[data-has~="pv"] :is([data-part="pv"], [data-part="inverter"], [data-duct="pv"], [data-duct="home"], [data-duct="tray"], [data-duct="grid"], [data-flow="pv-home"]),
+  &[data-has~="battery"] :is([data-part="battery"], [data-part="inverter"], [data-duct="bat"], [data-duct="home"]),
+  &[data-has~="wallbox"] :is([data-part="wallbox"], [data-part="car"], [data-duct="wb"], [data-duct="tray"]),
+  &[data-has~="heatpump"] :is([data-part="heatpump"], [data-duct="hp"], [data-duct="tray"]) { opacity: 1; translate: 0 0; }
+
+  /* the flows run where both ends exist (solar power into the chosen part) */
+  &[data-has~="pv"][data-has~="battery"] [data-flow="pv-batt"],
+  &[data-has~="pv"][data-has~="wallbox"] [data-flow="pv-car"],
+  &[data-has~="pv"][data-has~="heatpump"] [data-flow="pv-hp"] { opacity: 1; }
+}
+
+.qz-house .cut { display: none; }
+
+/* services without a place on the house: a chip on the picture */
+.qz-house__chip {
+  position: absolute;
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-1);
+
+  & .icon { width: 0.75rem; height: 0.75rem; color: var(--color-accent-text); }
+}
+
+.qz-house__chip--ac { left: 4%; top: 6%; }
+.qz-house__chip--ems { left: 4%; top: 18%; }
+.qz-house[data-has~="ac"] .qz-house__chip--ac,
+.qz-house[data-has~="management"] .qz-house__chip--ems { display: inline-flex; animation: detail-in var(--dur) var(--ease) both; }
+
+.qz-house__sum {
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: var(--hairline) solid var(--color-line);
+  font-size: var(--text-s);
+}
+
+.qz-house__label { font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+.qz-house__empty { color: var(--color-muted); }
+
+.qz-house__list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-2); animation: detail-in var(--dur) var(--ease) both; }
+  & span { color: var(--color-muted); }
+}
+
+/* ================= B „Fokus" ================= */
+.quiz-page--focus { padding-block: var(--space-5) var(--section-space); }
+
+.quiz-page__col { max-width: calc(46rem + var(--gutter) * 2); }
+
+.quiz-page--focus {
+  & .quiz__form { gap: var(--space-4); }
+  & .quiz__q { font-size: var(--text-h2); font-weight: var(--weight-light); }
+  /* the tiles stay light „cards of light" on the dark stage — the isometric parts are drawn for light */
+  & .tile {
+    --color-bg: var(--color-on-dark);
+    --color-surface: var(--color-on-dark);
+    --color-ink: var(--color-graphite);
+    --color-muted: var(--color-steel);
+    --focus-color: var(--color-accent);
+
+    color: var(--color-ink);
+  }
+  /* product tiles: keep the quiet surface, so the white light of a chosen tile still shows on the dark stage */
+  & .tile--product { --color-surface: var(--color-surface-light); }
+  & .quiz__actions { border-top-color: var(--color-line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qz-house.is-live :is([data-part], [data-duct], .ef-flow) { transition: none; translate: none; }
+}
+
+/* B ends on the dark footer: no white strip between the two graphite areas */
+main:has(> .quiz-page--focus:last-child) + .site-footer.on-dark { margin-top: 0; border-top: var(--hairline) solid var(--color-line); }

@@ -1,0 +1,64 @@
+/*
+ * Accordion (FAQ) — native <details>/<summary>, no JS. One open at a time via a shared name attribute:
+ * <details class="accordion__item" name="faq">. Square „+" that becomes an orange „−" (a rotated square would read
+ * as a diamond). Answer fades in with detail-in.
+ */
+.accordion {
+  border-top: var(--hairline) solid var(--color-line);
+}
+
+.accordion__item {
+  border-bottom: var(--hairline) solid var(--color-line);
+
+  & > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    font-size: var(--text-l);
+    line-height: var(--leading-l);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  & > summary::-webkit-details-marker { display: none; }
+}
+
+.accordion__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-h-s);
+  height: var(--control-h-s);
+  border: var(--hairline) solid var(--color-line-strong);
+  color: var(--color-ink);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+
+  & .icon { grid-area: 1 / 1; }
+  & .icon:last-child { opacity: 0; }
+}
+
+.accordion__item > summary:hover .accordion__icon { border-color: var(--color-ink); }
+
+:is(.accordion__item, .benefits__fold)[open] > summary .accordion__icon {
+  border-color: var(--color-accent-strong);
+  color: var(--color-on-dark);
+  background: var(--color-accent-strong);
+
+  & .icon:first-child { opacity: 0; }
+  & .icon:last-child { opacity: 1; }
+}
+
+.accordion__body {
+  max-width: 44rem;
+  padding: 0 calc(var(--control-h-s) + var(--space-3)) var(--space-3) 0;
+  color: var(--color-muted);
+
+  & p { margin: 0 0 var(--space-2); }
+  & ul { margin: 0 0 var(--space-2); padding-left: 1.1em; }
+  & li { margin-bottom: 0.25rem; }
+  & li::marker { color: var(--color-accent); }
+}
+
+.accordion__item[open] .accordion__body { animation: detail-in var(--dur) var(--ease) both; }

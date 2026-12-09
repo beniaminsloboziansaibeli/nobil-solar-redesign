@@ -1,0 +1,274 @@
+/*
+ * Projekte (task 3.5). List /projects/: head + the region dot map with one „+" pin per project (the page's wow, reuses
+ * .region / .region-map / .region-card from Home) — A „Hell" or B „Dunkel" (graphite band); then all projects as
+ * „Raster" (spec cards) or „Reihen" (video, quote, spec sheet per row). Single /project/<slug>/: A „Video" (head with the
+ * customer video) or B „Galerie" (wide project photo on top, video on a graphite band). Quotes = .story__quote.
+ */
+
+/* ---------- list head ---------- */
+.proj-top {
+  container-type: inline-size;
+  padding-top: var(--space-4);
+
+  & .region { align-items: start; }
+}
+
+.proj-top--dark {
+  margin-block-start: 0;
+  padding-block: var(--space-4) var(--space-5);
+}
+
+.proj-top__text { gap: var(--space-3); justify-items: start; }
+.proj-top__title { margin: 0; }
+.proj-top .region__text .proj-top__lead { font-size: var(--text-l); line-height: var(--leading-l); }
+
+.proj-top__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+  font-size: var(--text-s);
+  color: var(--color-muted);
+  border-top: var(--hairline) solid var(--color-line);
+  justify-self: stretch;
+
+  & li { display: inline-flex; align-items: baseline; gap: var(--space-1); }
+  & b { font-size: var(--text-l); font-weight: var(--weight-medium); color: var(--color-ink); }
+}
+
+.proj-top__hint {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-muted);
+
+  & .icon { width: var(--icon-s); height: var(--icon-s); color: var(--color-accent-text); }
+}
+
+.region.is-enhanced .proj-top__hint { display: inline-flex; }
+
+/* ---------- list „Raster": a grid on every width (a list page shows everything — no swipe rail) ---------- */
+.proj-grid { --cols: 3; }
+
+@container (max-width: 47.99rem) {
+  .proj-grid {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-4) var(--space-2);
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
+
+/* video stills get a small play mark — they are customer videos, not project photos */
+.proj-grid__play {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: var(--control-h-s);
+  height: var(--control-h-s);
+  color: var(--color-on-dark);
+  background: var(--color-accent-strong);
+
+  & .icon { width: var(--icon-s); height: var(--icon-s); }
+}
+
+.card--project .card__media > img { object-position: 50% 30%; }
+
+/* ---------- list „Reihen" ---------- */
+.proj-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--hairline) solid var(--color-line);
+}
+
+.proj-row {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-bottom: var(--hairline) solid var(--color-line);
+
+  & .video { max-width: 22rem; }
+}
+
+@container (min-width: 48rem) {
+  .proj-row {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--space-5);
+    padding-block: var(--space-5);
+
+    & .video { max-width: none; }
+  }
+  /* every second row mirrors: video right */
+  .proj-row:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .proj-row:nth-child(even) .video { order: 2; }
+}
+
+.proj-row__body {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  justify-items: start;
+}
+
+.proj-row__title {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-h3);
+
+  & .link { text-decoration-color: transparent; }
+  & .link:hover { text-decoration-color: currentColor; }
+}
+
+.proj-quote footer { margin-top: var(--space-2); }
+
+/* spec sheet: label left, value right, hairlines (also used in the single page aside) */
+.proj-specs {
+  justify-self: stretch;
+  display: grid;
+  margin: 0;
+  font-size: var(--text-s);
+  border-top: var(--hairline) solid var(--color-line);
+
+  & > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    padding-block: var(--space-1);
+    border-bottom: var(--hairline) solid var(--color-line);
+  }
+  & dt { color: var(--color-muted); }
+  & dd { margin: 0; font-weight: var(--weight-medium); text-align: right; }
+}
+
+@container (min-width: 48rem) {
+  .proj-rows .proj-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); }
+}
+
+/* ---------- single: head ---------- */
+.proj-head {
+  container-type: inline-size;
+  padding-top: var(--space-4);
+}
+
+.proj-head__grid {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@container (min-width: 60rem) {
+  .proj-head__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-5); }
+}
+
+.proj-head__text {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  align-content: start;
+}
+
+.proj-head__title { max-width: 14ch; margin: 0; }
+.proj-head__lead { max-width: var(--measure); margin: 0; font-size: var(--text-l); line-height: var(--leading-l); color: var(--color-muted); }
+.proj-head__text .proj-quote { margin-top: var(--space-2); }
+
+.proj-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.proj-head__call { font-size: var(--text-s); color: var(--color-muted); }
+.proj-head__media .video { max-width: 26rem; }
+
+/* B „Galerie": the photo spans the container under the title */
+.proj-head__wide { margin-top: var(--space-4); }
+.proj-head--gallery .proj-head__text { gap: var(--space-2); }
+
+/* ---------- single: Das Projekt + Steckbrief ---------- */
+.proj-sheet { align-items: start; }
+.proj-sheet--top { margin-top: var(--space-4); }
+
+.proj-sheet__main {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+
+  & h2 { margin: 0; }
+}
+
+.proj-sheet__text { max-width: var(--measure); margin: 0; color: var(--color-muted); }
+
+.proj-sheet__aside {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+@container (min-width: 60rem) {
+  .proj-sheet__aside { position: sticky; top: calc(var(--header-h) + var(--space-3)); }
+}
+
+.proj-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & li:first-child { grid-column: 1 / -1; }
+}
+
+.proj-gallery--two li:first-child { grid-column: auto; }
+
+/* live, before description + photos exist (theme launch guard): only the spec sheet — data left, mini map right */
+@container (min-width: 48rem) {
+  .proj-sheet--solo .proj-sheet__aside { position: static; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 22rem); align-items: start; column-gap: var(--space-5); }
+  .proj-sheet--solo .proj-mini { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+
+/* mini map: where the project is, seen from the Augsburg sun */
+.proj-mini {
+  --sun: 0.75rem;
+
+  margin: var(--space-2) 0 0;
+
+  & .region-map__hq { box-shadow: 0 0 0 0.35rem var(--glow-sun); cursor: default; }
+  & .region-map__dots .lead { stroke-dasharray: none; }
+  & figcaption { margin-top: var(--space-1); font-size: var(--text-xs); color: var(--color-muted); }
+}
+
+/* B: the customer's voice on the graphite band */
+.proj-voice {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+
+  & .video { max-width: 24rem; }
+}
+
+@container (min-width: 48rem) {
+  .proj-voice { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-5); }
+}
+
+.proj-voice__text {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}

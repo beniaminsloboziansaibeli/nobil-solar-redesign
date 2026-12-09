@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Share image (Open Graph / Twitter, 1200×630) for the year-end offer page + Home during the offer (DRAFT offer-7-tage, 2026-11-27).
+     Built from the flyer front (variant D „Graphit + Tage"): only large text + the rising 7 days; the footnote stays readable in the image.
+     Render: tools/og/render.sh offer → src/assets/images/og/nobil-7-tage-share.jpg. Expires with the offer (SEO BACKLOG B-01). -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Geist; font-weight: 400; src: url(../../presentation/fonts/geist-400.woff2) format("woff2"); }
+  @font-face { font-family: Geist; font-weight: 500; src: url(../../presentation/fonts/geist-500.woff2) format("woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #1f2024; }
+  .card { position: relative; width: 1200px; height: 630px; color: #fff; font-family: Geist, sans-serif; padding: 56px 72px; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .logo { width: 150px; height: auto; }
+  .tag { font-size: 22px; letter-spacing: 0.12em; font-weight: 500; color: rgb(255 255 255 / 0.85); }
+  .eyebrow { margin-top: 44px; font-size: 26px; letter-spacing: 0.12em; font-weight: 500; color: #ef7830; }
+  h1 { margin-top: 14px; width: 760px; font-weight: 400; font-size: 84px; line-height: 1.02; letter-spacing: -0.03em; }
+  h1 sup { font-size: 0.45em; vertical-align: top; position: relative; top: 0.1em; }
+  .note { position: absolute; left: 72px; bottom: 48px; width: 640px; font-size: 22px; line-height: 1.3; color: rgb(255 255 255 / 0.78); }
+  .days { position: absolute; right: 72px; bottom: 48px; display: flex; align-items: flex-end; gap: 10px; }
+  .days i { display: block; width: 48px; background: #77787d; }
+  .days i:nth-child(1) { height: 50px; background: #4a4b50; } .days i:nth-child(2) { height: 80px; background: #5a5b60; }
+  .days i:nth-child(3) { height: 110px; background: #6a6b70; } .days i:nth-child(4) { height: 140px; background: #85868b; }
+  .days i:nth-child(5) { height: 170px; background: #a0a1a6; } .days i:nth-child(6) { height: 200px; background: #c4c5c9; }
+  .seven { position: relative; width: 92px; text-align: center; font-size: 120px; line-height: 0.9; }
+  .seven::before { content: ""; position: absolute; left: 50%; top: -78px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; background: #ef7830; box-shadow: 0 0 0 14px rgb(239 120 48 / 0.25), 0 0 0 30px rgb(239 120 48 / 0.1); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top"><img class="logo" src="../../src/assets/brand/logo-on-dark.svg" alt=""><span class="tag">PHOTOVOLTAIK · SPEICHER · NOTSTROM</span></div>
+    <p class="eyebrow">NOCH VOR JAHRESENDE</p>
+    <h1>In 7 Tagen zur fertigen Solaranlage<sup>*</sup></h1>
+    <p class="note">* Richtwert ab Vertragsabschluss – abhängig von Materialverfügbarkeit und den Gegebenheiten vor Ort.</p>
+    <div class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span class="seven">7</span></div>
+  </div>
+</body>
+</html>

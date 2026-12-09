@@ -1,0 +1,203 @@
+/*
+ * Home hero (approved: A „Video" + EKD-like panel). Full-bleed film with the headline on it (site header overlays it),
+ * then a white panel of surface tiles that overlaps the film's bottom edge. Film = V1, muted loop with poster; a pause
+ * button (WCAG 2.2.2, module herovideo); under reduced motion it stays on the poster.
+ */
+.hero {
+  --hero-overlap: 9rem;
+
+  container-type: inline-size;
+}
+
+.hero__film {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(96svh, 60rem);
+  overflow: hidden;
+  isolation: isolate;
+
+  /* the footage is bright (sky, white houses): shade the text side and the bottom so white type stays readable */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, var(--scrim), transparent 70%),
+      linear-gradient(transparent 50%, var(--scrim)),
+      linear-gradient(var(--scrim-soft), var(--scrim-soft));
+  }
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--color-graphite);
+}
+
+.hero__content {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding-block: calc(var(--header-h) + var(--space-5)) calc(var(--hero-overlap) + var(--space-4));
+}
+
+.hero__title { max-width: 14ch; margin: 0; }
+.hero__lead { max-width: var(--measure); margin: 0; color: var(--color-muted); }
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+
+
+/* ---------- panel ---------- */
+.hero-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2);
+  margin: calc(var(--hero-overlap) * -1) 0 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--color-bg);
+  box-shadow: var(--shadow-panel);
+}
+
+/* tablets: the two small tiles side by side, the key figure across */
+@container (min-width: 36rem) {
+  .hero-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+  .hero-tile--kost { grid-column: span 2; }
+}
+
+@container (min-width: 60rem) {
+  .hero-panel { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .hero-tile--komp,
+  .hero-tile--app { grid-column: span 3; }
+  .hero-tile--kost,
+  .hero-tile--trust,
+  .hero-tile--hand { grid-column: span 6; }
+}
+
+.hero-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  overflow: hidden;
+  background: var(--color-surface);
+
+  & p { margin: 0; max-width: 30rem; font-size: var(--text-s); color: var(--color-muted); }
+  & img { mix-blend-mode: multiply; }
+}
+
+@container (min-width: 48rem) {
+  .hero-tile { min-height: 15rem; }
+}
+
+.hero-tile .hero-tile__title { font-size: var(--text-l); line-height: var(--leading-l); color: var(--color-ink); }
+
+.hero-tile .hero-tile__big,
+.hero-tile__big {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+}
+
+.hero-tile__num {
+  font-size: var(--text-num);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-num);
+  letter-spacing: var(--tracking-tight);
+
+  & small { font-size: 0.32em; letter-spacing: 0; color: var(--color-muted); }
+}
+
+.hero-tile--komp {
+  padding-bottom: 0;
+
+  & picture { align-self: center; width: 70%; max-width: 6.5rem; margin-top: auto; }
+}
+
+.hero-tile--kost { justify-content: center; }
+
+.hero-tile--app {
+  align-items: center;
+  padding-bottom: 0;
+  text-align: center;
+}
+
+.hero-phone {
+  width: 78%;
+  max-width: 8.5rem;
+  margin-top: auto;
+  aspect-ratio: 9 / 11; /* cropped at the bottom like a phone peeking out */
+  padding: 0.5rem 0.5rem 0;
+  border: 3px solid var(--color-graphite);
+  border-bottom: 0;
+  border-radius: 1.6rem 1.6rem 0 0; /* a phone is round by nature */
+  background: var(--color-bg);
+
+  & svg { width: 100%; height: auto; }
+  & .ln { fill: none; stroke: var(--ill-right); stroke-width: 1.5; }
+  & .fl { fill: none; stroke: var(--color-accent); stroke-width: 1.5; stroke-dasharray: 3 3; animation: ill-flow var(--dur-flow) linear infinite; }
+  & .nd { fill: var(--color-surface); stroke: var(--ill-right); }
+  & .ic { fill: var(--color-ink); }
+  & .sn { fill: var(--color-accent); }
+}
+
+@container (min-width: 48rem) {
+  .hero-tile--komp picture { max-width: 9rem; }
+  .hero-phone { max-width: 11rem; }
+}
+
+.hero-tile--trust {
+  justify-content: space-between;
+  gap: var(--space-3);
+
+  & .hero-tile__rating { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-1); }
+  & .hero-tile__rating > span:last-child { flex-basis: 100%; }
+  & .rating__stars { display: inline-flex; gap: 0.1rem; color: var(--color-accent); }
+  & .rating__stars .icon { width: var(--icon-s); height: var(--icon-s); }
+}
+
+.hero-tile__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+
+  & img { width: auto; height: 2.75rem; }
+}
+
+.hero-tile--hand {
+  justify-content: space-between;
+
+  & .link-arrow { align-self: start; min-height: var(--target-min); }
+}
+
+/* phones: the two small tiles side by side, the rest across — the panel stays short (audit 2026-10-25: 5 stacked tiles
+   ≈ 1,200 px). After the base rules so it wins. */
+@container (max-width: 35.99rem) {
+  .hero-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--space-1); padding: var(--space-1); }
+  .hero-panel .hero-tile { padding: var(--space-2); }
+  .hero-panel :is(.hero-tile--komp, .hero-tile--app) { padding-bottom: 0; }
+  .hero-tile--kost,
+  .hero-tile--trust,
+  .hero-tile--hand { grid-column: span 2; }
+  .hero-panel :is(.hero-tile--komp, .hero-tile--app) .hero-tile__title { font-size: var(--text-m); line-height: var(--leading-s); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-phone .fl { animation: none; }
+}

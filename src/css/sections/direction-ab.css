@@ -1,0 +1,455 @@
+/*
+ * TEMPORARY — idea panel for the chosen base „A × B" (task 1.3, round 3).
+ * Near-white, airy, no frames/boxes: objects and type float freely on white (EKD principle).
+ * B's „volume" = depth (soft shadows, isometric objects, plinths). Dark only as a tiny accent; photos bring contrast.
+ * Builds on the .dir* rules in directions.css.
+ */
+
+[data-direction="ab"] {
+  --d-bg: var(--color-bg); /* 2.1: values now come from tokens.css */
+  --d-bg-soft: var(--color-surface);
+  --d-ink: var(--color-ink);
+  --d-muted: var(--color-muted);
+  --d-line: var(--color-line);
+  --d-accent-text: var(--color-accent-text);
+  --d-font-display: var(--font-sans);
+  --d-font-body: var(--font-sans);
+  --d-display-weight: var(--weight-light);
+  --d-heading-weight: var(--weight-regular);
+  --d-display-tracking: var(--tracking-tight);
+  --d-display-leading: var(--leading-display);
+  --d-radius-s: var(--radius);
+  --d-radius-m: var(--radius);
+  --d-chip-bg: var(--color-bg);
+  --d-chip-ink: var(--d-ink);
+  --d-num-accent: var(--d-accent);
+  --d-hero-bg: var(--d-bg);
+  --d-hero-ink: var(--d-ink);
+  --d-hero-muted: var(--d-muted);
+  --d-quote-bg: var(--d-bg);
+  --d-quote-ink: var(--d-ink);
+  --d-quote-muted: var(--d-muted);
+  --d-cta-bg: var(--d-ink);
+  --d-cta-ink: var(--color-on-dark);
+  --d-cta-bg-hover: var(--color-ink-hover);
+
+  --d-shadow-1: var(--shadow-1);
+  --d-shadow-obj: rgb(31 32 36 / 0.12);
+  --d-stone-front: #f0f0ee;
+  --d-stone-side: #dcdcd8;
+  --d-shadow-floor: rgb(31 32 36 / 0.07);
+  --d-stone-top: #ffffff;
+  --d-sun-glow: var(--glow-sun);
+
+  /* objects & house on white */
+  --d-part-top: var(--ill-top);
+  --d-part-left: var(--ill-left);
+  --d-part-right: var(--ill-right);
+  --d-part-dark: var(--ill-dark);
+  --d-part-line: var(--ill-line);
+  --d-ill-ground: #f3f3f1;
+  --d-ill-ground-side: #e3e3e0;
+  --d-ill-wall-l: #ffffff;
+  --d-ill-wall-r: #efefed;
+  --d-ill-roof: #3a3b42;
+  --d-ill-roof-back: #2b2c31;
+  --d-ill-panel: #1f2024;
+  --d-ill-grid: #686a70;
+  --d-ill-detail: #dadad6;
+  --d-ill-line: var(--d-accent);
+  --d-ill-halo: 0.18;
+
+  --d-dur: var(--dur);
+  --d-ease: var(--ease);
+  --d-flow-dur: 5s;
+  --d-plus: 2.5rem;
+  --d-node: 1rem;
+}
+
+[data-direction="ab"] {
+  & .dir__hero { padding-block: var(--d-space-5); }
+  & .dir__title { font-size: clamp(2.5rem, 1.3rem + 5vw, 5.25rem); max-width: 13ch; }
+  & .dir__btn::before { content: ""; width: 0.45em; height: 0.45em; border-radius: var(--d-pill); background: var(--d-accent); }
+  & .dir__quote { border: 0; padding-inline: 0; }
+  /* placeholders stand in for dark project photos — the photos bring the contrast */
+  & .media-ph { color: rgb(255 255 255 / 0.7); background: radial-gradient(30rem 20rem at 75% 15%, rgb(239 120 48 / 0.3), transparent 60%), linear-gradient(160deg, #3a3b42, #1f2024); border-radius: var(--d-radius-m); }
+}
+
+/* idea label */
+.idea {
+  padding-block: calc(var(--d-space-5) * 1.3) 0;
+
+  & > header { display: grid; gap: var(--d-space-1); max-width: 40rem; margin-bottom: var(--d-space-4); }
+  & .idea__tag { justify-self: start; font-size: var(--d-size-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--d-accent-text); }
+  & header p { margin: 0; color: var(--d-muted); font-size: var(--d-size-s); }
+  & .dir__h3 { margin: 0; }
+}
+
+.svc-link { color: inherit; text-decoration: none; }
+
+/* round orange „+" link (EKD-like), used across ideas */
+.plus-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--d-space-1);
+  color: var(--d-ink);
+  font-size: var(--d-size-s);
+  text-decoration: none;
+
+  &::after {
+    content: "+";
+    display: grid;
+    place-items: center;
+    width: var(--d-plus);
+    height: var(--d-plus);
+    border-radius: var(--d-radius-s);
+    color: #ffffff;
+    background: var(--d-accent);
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1;
+    transition: transform var(--d-dur) var(--d-ease);
+  }
+  &:hover::after { transform: rotate(90deg); }
+}
+
+/* shared detail panel (shown one at a time by the switcher module) */
+.detail {
+  display: grid;
+  gap: var(--d-space-1);
+  align-content: start;
+
+  & .detail__meta { font-size: var(--d-size-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--d-muted); }
+  & h4 { margin: 0; font-family: var(--d-font-display); font-size: var(--d-size-xl); font-weight: var(--d-display-weight); letter-spacing: var(--d-display-tracking); line-height: 1.05; }
+  & .detail__num { font-family: var(--d-font-display); font-size: var(--d-size-num); font-weight: var(--d-display-weight); letter-spacing: var(--d-display-tracking); line-height: 0.95; }
+  & .detail__num small { font-size: 0.32em; letter-spacing: 0; color: var(--d-muted); }
+  & .detail__kpi { font-size: var(--d-size-s); font-weight: 500; color: var(--d-accent-text); }
+  & p { margin: 0 0 var(--d-space-2); max-width: 30rem; color: var(--d-muted); }
+}
+
+.detail[hidden] { display: none; }
+.is-enhanced .detail:not([hidden]) { animation: detail-in var(--d-dur) var(--d-ease) both; }
+@keyframes detail-in { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
+
+/* ---------- Idea 1 „Sonnenbahn" — one day of solar power, the sun moves to what you click ---------- */
+.sunpath {
+  --x: 113.6;
+  --y: 208.2;
+}
+
+.sunpath__stage {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1000 / 300;
+  margin-bottom: var(--d-space-4);
+
+  & > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  & .arc { fill: none; stroke: var(--d-part-right); stroke-width: 1.5; stroke-dasharray: 2 6; stroke-linecap: round; }
+  & .horizon { stroke: var(--d-ink); stroke-width: 1; }
+}
+
+.sunpath__sun {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5.5cqi;
+  min-width: 3rem;
+  aspect-ratio: 1;
+  border-radius: var(--d-pill);
+  background: radial-gradient(circle, var(--d-accent) 0 28%, var(--d-sun-glow) 29% 55%, transparent 70%);
+  translate: -50% -50%;
+  transform: translate(calc(var(--x) * 0.1cqi), calc(var(--y) * 0.1cqi));
+  transition: transform calc(var(--d-dur) * 1.6) var(--d-ease);
+  pointer-events: none;
+}
+
+.sunpath__node {
+  position: absolute;
+  left: calc(var(--nx) * 0.1%);
+  top: calc(var(--ny) * 0.3333%);
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--d-ink);
+  font: inherit;
+  cursor: pointer;
+  translate: -50% calc(var(--d-node) / -2);
+
+  &::before {
+    content: "";
+    width: var(--d-node);
+    height: var(--d-node);
+    border: 1.5px solid var(--d-ink);
+    border-radius: var(--d-pill);
+    background: var(--d-bg);
+    transition: transform var(--d-dur) var(--d-ease), background-color var(--d-dur) var(--d-ease);
+  }
+  & .t { font-size: var(--d-size-xs); color: var(--d-muted); font-variant-numeric: tabular-nums; }
+  & .n { font-size: var(--d-size-s); white-space: nowrap; }
+  &:hover::before { transform: scale(1.3); }
+  &[aria-pressed="true"]::before { transform: scale(1.3); border-color: var(--d-accent); background: var(--d-accent); }
+  &:focus-visible { outline: var(--d-focus) solid var(--d-ink); outline-offset: 4px; border-radius: var(--d-radius-s); }
+}
+
+/* phones: only the dots on the arc — time and name are in the detail below */
+@media (max-width: 40rem) {
+  .sunpath__node :is(.t, .n) { display: none; }
+  .sunpath__stage { margin-block: var(--d-space-3); }
+}
+
+.sunpath__details { display: grid; justify-items: center; text-align: center; }
+.sunpath__details .detail { justify-items: center; }
+
+/* ---------- Idea 2 „Haus-Explorer" — click a point, the detail appears beside the house ---------- */
+.explorer {
+  display: grid;
+  gap: var(--d-space-4);
+  align-items: center;
+}
+
+@container (min-width: 60rem) {
+  .explorer { grid-template-columns: 1.5fr 1fr; }
+}
+
+.explorer__scene {
+  position: relative;
+  margin: 0;
+
+  & .house { width: 100%; filter: drop-shadow(0 30px 40px var(--d-shadow-obj)); }
+}
+
+.hs {
+  position: absolute;
+  left: var(--hx);
+  top: var(--hy);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--d-radius-s);
+  color: #ffffff;
+  background: var(--d-accent);
+  box-shadow: 0 6px 18px rgb(239 120 48 / 0.35);
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  translate: -50% -50%;
+  transition: transform var(--d-dur) var(--d-ease);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--d-accent);
+    animation: hs-pulse 2.6s var(--d-ease) infinite;
+  }
+  &:hover { transform: scale(1.1); }
+  &[aria-pressed="true"] { transform: rotate(45deg) scale(1.1); color: var(--d-accent); background: #ffffff; }
+  &[aria-pressed="true"]::before { animation: none; }
+  &:focus-visible { outline: var(--d-focus) solid var(--d-ink); outline-offset: 3px; }
+}
+
+@keyframes hs-pulse { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2); opacity: 0; } }
+
+.explorer__side { display: grid; gap: var(--d-space-3); }
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--d-space-2);
+  font-size: var(--d-size-xs);
+  color: var(--d-muted);
+
+  & button {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: var(--d-hairline) solid var(--d-line);
+    border-radius: var(--d-radius-s);
+    background: var(--d-bg);
+    color: var(--d-ink);
+    cursor: pointer;
+  }
+  & button:hover { border-color: var(--d-ink); }
+}
+
+/* ---------- Idea 3 „Objekte im Raum" — free, staggered objects on white ---------- */
+.objects {
+  display: grid;
+  gap: var(--d-space-5) var(--d-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 50rem) {
+  .objects { grid-template-columns: 1fr 1fr; padding-bottom: 8rem; }
+  .objects > li:nth-child(even) { translate: 0 8rem; }
+}
+
+.object {
+  position: relative;
+  display: grid;
+  gap: var(--d-space-1);
+
+  & .object__art { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; }
+  & .object__art::before { content: ""; position: absolute; inset: 10% 15%; border-radius: var(--d-pill); background: radial-gradient(closest-side, var(--d-sun-glow), transparent); opacity: 0; transition: opacity var(--d-dur) var(--d-ease); }
+  & .part-svg { position: relative; width: 70%; transition: transform var(--d-dur) var(--d-ease); }
+  & .object__num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--d-font-display);
+    font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+    font-weight: var(--d-display-weight);
+    letter-spacing: -0.05em;
+    line-height: 0.85;
+    color: var(--d-ink);
+  }
+  & .object__num small { font-size: 0.3em; letter-spacing: 0; color: var(--d-muted); }
+  & h4 { margin: 0; font-family: var(--d-font-display); font-size: var(--d-size-l); font-weight: var(--d-heading-weight); }
+  & .detail__kpi { font-size: var(--d-size-s); font-weight: 500; color: var(--d-accent-text); }
+  & p { margin: 0 0 var(--d-space-1); max-width: 28rem; color: var(--d-muted); font-size: var(--d-size-s); }
+  & .plus-link { justify-self: start; }
+
+  &:hover .part-svg { transform: translateY(-10px); }
+  &:hover .object__art::before { opacity: 1; }
+}
+
+/* isometric objects */
+.part-svg {
+  height: auto;
+  overflow: visible;
+
+  & .t { fill: var(--d-part-top); }
+  & .l { fill: var(--d-part-left); }
+  & .r { fill: var(--d-part-right); }
+  & .k { fill: var(--d-part-dark); }
+  & .g { fill: none; stroke: var(--d-part-line); stroke-width: 1; }
+  & .s { fill: none; stroke: var(--d-part-line); stroke-width: 1.5; stroke-linecap: round; }
+  & .o { fill: var(--d-accent); }
+  & .ol { fill: none; stroke: var(--d-accent); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 3 4; }
+  & .shadow { fill: var(--d-shadow-floor); }
+}
+
+/* ---------- Idea 4 „Großer Index" — big type list, live preview on the right (CSS :has) ---------- */
+.index {
+  display: grid;
+  gap: var(--d-space-4);
+  align-items: start;
+}
+
+@container (min-width: 56rem) {
+  .index { grid-template-columns: 1.4fr 1fr; }
+}
+
+.index__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li { border-bottom: var(--d-hairline) solid var(--d-line); }
+  & li:first-child { border-top: var(--d-hairline) solid var(--d-line); }
+  & a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--d-space-2);
+    padding-block: var(--d-space-2);
+    color: var(--d-ink);
+    text-decoration: none;
+  }
+  & .name {
+    font-family: var(--d-font-display);
+    font-size: clamp(2rem, 1rem + 3.4vw, 4rem);
+    font-weight: var(--d-display-weight);
+    letter-spacing: var(--d-display-tracking);
+    line-height: 1.05;
+    color: var(--d-muted);
+    hyphens: auto;
+    transition: color var(--d-dur) var(--d-ease), transform var(--d-dur) var(--d-ease);
+  }
+  & .detail__kpi { flex: none; font-size: var(--d-size-s); font-weight: 500; color: var(--d-accent-text); }
+  & a:hover .name,
+  & a:focus-visible .name { color: var(--d-ink); transform: translateX(0.5rem); }
+  & a:focus-visible { outline: var(--d-focus) solid var(--d-ink); outline-offset: 2px; }
+}
+
+.index__preview {
+  position: sticky;
+  top: var(--d-space-5);
+  display: none;
+  aspect-ratio: 1;
+
+  & .part-svg { position: absolute; inset: 15%; width: 70%; opacity: 0; transform: translateY(1rem); transition: opacity var(--d-dur) var(--d-ease), transform var(--d-dur) var(--d-ease); }
+  & .part-svg:first-of-type { opacity: 1; transform: none; }
+  &::before { content: ""; position: absolute; inset: 0; border-radius: var(--d-pill); background: radial-gradient(closest-side, var(--d-sun-glow), transparent); }
+}
+
+@container (min-width: 56rem) {
+  .index__preview { display: block; }
+}
+
+/* the hovered row picks its object; otherwise the first stays visible */
+.index:has(.index__list li:hover) .index__preview .part-svg:first-of-type { opacity: 0; transform: translateY(1rem); }
+.index:has(li:nth-child(1):hover) .part-svg:nth-of-type(1),
+.index:has(li:nth-child(2):hover) .part-svg:nth-of-type(2),
+.index:has(li:nth-child(3):hover) .part-svg:nth-of-type(3),
+.index:has(li:nth-child(4):hover) .part-svg:nth-of-type(4),
+.index:has(li:nth-child(5):hover) .part-svg:nth-of-type(5),
+.index:has(li:nth-child(6):hover) .part-svg:nth-of-type(6) { opacity: 1; transform: none; }
+
+/* ---------- Plinths integrated lightly: the trust numbers stand on low plinths ---------- */
+.trust-plinths {
+  display: grid;
+  gap: var(--d-space-4);
+  align-items: end;
+  margin: 0;
+  padding-top: var(--d-space-3);
+
+  & > div { display: flex; flex-direction: column; }
+  & dt { order: 3; margin-top: var(--d-space-2); font-size: var(--d-size-s); color: var(--d-muted); }
+  & dd { order: 1; margin: 0 0 var(--d-space-2); font-family: var(--d-font-display); font-size: var(--d-size-num); font-weight: var(--d-display-weight); letter-spacing: var(--d-display-tracking); line-height: 0.9; }
+  & dd span { color: var(--d-accent); }
+}
+
+@container (min-width: 44rem) {
+  .trust-plinths { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* scoped: the house illustrations have an SVG polygon .slab too (the old global rule animated it, even under reduced motion) */
+.trust-plinths .slab {
+  --depth: 1.25rem;
+  order: 2;
+  position: relative;
+  height: var(--h);
+  margin-top: var(--depth);
+  margin-right: var(--depth);
+  background: linear-gradient(180deg, var(--d-stone-front) 0%, var(--d-stone-side) 140%);
+
+  &::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--depth); background: var(--d-stone-top); box-shadow: inset 0 0 0 var(--d-hairline) var(--d-stone-side); transform: skewX(-45deg); transform-origin: bottom left; }
+  &::after { content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: var(--depth); background: var(--d-stone-side); transform: skewY(-45deg); transform-origin: top left; }
+}
+
+@keyframes slab-rise { from { transform: scaleY(0.2); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@supports (animation-timeline: view()) {
+  .trust-plinths .slab { transform-origin: bottom; animation: slab-rise linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-direction="ab"] *,
+  [data-direction="ab"] *::before,
+  [data-direction="ab"] *::after { animation: none !important; transition: none !important; }
+}

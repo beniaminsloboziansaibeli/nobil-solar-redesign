@@ -1,0 +1,128 @@
+/*
+ * Service page hero (task 3.2). Chosen: B „Foto" (.svc-hero--photo, user 2026-10-07) — the header overlays it like on Home.
+ * Kept: A „Hell": breadcrumb + text left, product photo (S1, 4:5) right, the
+ * four key facts under a hairline. Variant B „Foto" (.svc-hero--photo): full-bleed photo band with white type, facts below.
+ * The header is a solid bar on these pages (no overlay).
+ */
+.svc-hero {
+  container-type: inline-size;
+  padding-top: var(--space-4);
+}
+
+.svc-hero__grid {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+@container (min-width: 48rem) {
+  .svc-hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-5); }
+}
+
+.svc-hero__text {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  align-content: center;
+}
+
+.svc-hero__title { max-width: 12ch; margin: 0; }
+.svc-hero__lead { max-width: var(--measure); margin: 0; font-size: var(--text-l); line-height: var(--leading-l); color: var(--color-muted); }
+
+.svc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.svc-hero__call { font-size: var(--text-s); color: var(--color-muted); }
+
+/* key facts — one row on wide screens (3 or 4 facts), 2 per row on phones */
+.svc-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-2);
+  margin: var(--space-5) 0 0;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+  border-top: var(--hairline) solid var(--color-line);
+}
+
+@container (min-width: 48rem) {
+  .svc-facts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-4); }
+}
+
+.svc-facts__item { display: grid; gap: var(--space-1); align-content: start; }
+
+.svc-facts__num {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-num);
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+
+  & small { font-size: 0.45em; letter-spacing: 0; color: var(--color-muted); white-space: pre; }
+  & .rating__stars { display: inline-flex; margin-left: 0.3em; align-self: center; color: var(--color-accent); }
+  & .rating__stars .icon { width: var(--icon); height: var(--icon); }
+}
+
+.svc-facts__label { max-width: 16rem; font-size: var(--text-s); line-height: var(--leading-s); color: var(--color-muted); }
+
+/* ---------- B „Foto" ---------- */
+.svc-hero--photo { padding-top: 0; }
+
+.svc-hero__band {
+  position: relative;
+  display: grid;
+  min-height: min(80svh, 46rem);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--color-ink);
+
+  & > .media-ph {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    aspect-ratio: auto;
+
+    & .icon { display: none; } /* the placeholder pin would sit under the text */
+  }
+
+  /* real photo (S1–S6): cover the band; --pos keeps the subject in the narrow phone crop */
+  & > .svc-hero__img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    & img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50%) 50%; }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, var(--scrim), transparent 75%);
+  }
+
+  /* photos are brighter than the placeholder: same shade recipe as the Home hero film */
+  &:has(> .svc-hero__img)::after {
+    background:
+      linear-gradient(90deg, var(--scrim), transparent 70%),
+      linear-gradient(transparent 40%, var(--scrim)),
+      linear-gradient(var(--scrim-soft), var(--scrim-soft));
+  }
+
+  & .svc-hero__text { align-content: end; padding-block: calc(var(--header-h) + var(--space-5)) var(--space-5); }
+  & .breadcrumb ol, & .breadcrumb a, & .svc-hero__call { color: var(--color-on-dark-muted); }
+  & .breadcrumb a[aria-current="page"] { color: var(--color-on-dark); }
+}
+
+.svc-hero--photo .svc-facts { margin-top: var(--space-4); border-top: 0; }
+/* a dark section right below: the facts need their own breathing room (the light sections bring theirs) */
+.svc-hero--photo:has(+ .on-dark) { padding-bottom: var(--space-4); }

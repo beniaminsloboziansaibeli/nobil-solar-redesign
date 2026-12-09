@@ -1,0 +1,42 @@
+/*
+ * Section header: eyebrow + title (+ intro, + one action). Answers „what is this section for?" in one glance.
+ *   default   stacked, left
+ *   --split   from 60rem: title left, intro + action right (EKD / 1komma5)
+ *   --center  centred, for short single-purpose sections
+ */
+.section-head {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+
+  & :is(h2, h3) { margin: 0; max-width: 18ch; }
+  & p { margin: 0; max-width: var(--measure); color: var(--color-muted); }
+  & .section-head__intro { display: grid; gap: var(--space-3); justify-items: start; align-content: end; }
+}
+
+.section-head__title {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+@container (min-width: 60rem) {
+  .section-head--split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    column-gap: var(--space-5);
+  }
+  /* a long paragraph beside the heading: both start at the top line (otherwise the text floats above the heading) */
+  .section-head--top { align-items: start; }
+}
+
+.section-head--center {
+  justify-items: center;
+  text-align: center;
+
+  & .section-head__title,
+  & .section-head__intro { justify-items: center; }
+}
+
+/* long live headings (service „Gründe", task 3.10): a wider line so they don't stack into six lines */
+.section-head--wide :is(h2, h3) { max-width: 32ch; }

@@ -1,0 +1,31 @@
+/*
+ * „Ausführlich" (service page, before the FAQ; task 4.6): long explanatory text in the accordion — titles visible (h3 inside
+ * <summary>), body folded but in the HTML. Left: title + intro, sticky on wide screens.
+ */
+.detail-text__head {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+
+  & h2 { margin: 0; }
+}
+
+.detail-text__intro { margin: 0; max-width: 30rem; color: var(--color-muted); }
+
+@media (min-width: 60rem) {
+  .detail-text__head { position: sticky; top: calc(var(--space-5) + var(--space-2)); }
+  .split--list-aside:has(> .detail-text) { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+}
+
+.detail-text .accordion__title {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.detail-text .accordion__body h4 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-m);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+}

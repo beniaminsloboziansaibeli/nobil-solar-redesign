@@ -1,0 +1,48 @@
+/*
+ * FAQ & Kontakt (Home, approved; reused on service pages): accordion left (system .accordion), contact panel right —
+ * phone / WhatsApp / e-mail rows + short form on a quiet surface field (EKD). Form backend = CF7 (task 4.5).
+ */
+.faq__title { margin: 0 0 var(--space-3); }
+
+.faq__more {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-s);
+  color: var(--color-muted);
+
+  & .link { color: var(--color-ink); }
+}
+
+.contact-panel {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  background: var(--color-surface);
+
+  & h3 { margin: 0; font-weight: var(--weight-regular); }
+  & > p { margin: 0; color: var(--color-muted); }
+  & .form { gap: var(--space-2); margin-top: var(--space-2); }
+}
+
+.contact-panel__ways {
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & li { border-bottom: var(--hairline) solid var(--color-line-strong); }
+  & a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-2);
+    padding-block: var(--space-2);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color var(--dur) var(--ease);
+  }
+  & span { align-self: center; font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+  & a:hover { color: var(--color-accent-text); }
+}
+
+.contact-panel .contact-panel__hours { font-size: var(--text-s); }
+.contact-panel__submit { justify-self: start; }

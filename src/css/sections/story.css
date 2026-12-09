@@ -1,0 +1,191 @@
+/*
+ * Kundenstory (Home „Kundenstimmen", approved; reused on Projekte): one customer at a time — big picture (poster of
+ * the YouTube video, component .video), the quote large and thin beside it, line tabs with names + square arrows.
+ * Modules: switcher (slides) + ytfacade (video after click). Without JS all stories are listed one after another.
+ */
+.story__rating { align-self: end; margin: 0; }
+@container (min-width: 60rem) { .story__rating { justify-self: end; } } /* review 2026-11-19: flush with the right edge */
+
+.story__slide {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.story__slide[hidden] { display: none; }
+.story:not(.is-enhanced) .story__slide + .story__slide { margin-top: var(--space-5); }
+
+/* enhanced: all stories share one grid cell, so the section keeps the height of the longest one — nothing below jumps
+   when the next customer plays in (quotes differ in length on phones/tablets) */
+.story.is-enhanced {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  & > .section-head { grid-row: 1; }
+  & > .story__slide { grid-row: 2; grid-column: 1; }
+  & > .story__nav { grid-row: 3; }
+  & > .story__foot { grid-row: 4; }
+  & > .story__slide[hidden] { display: grid; visibility: hidden; }
+  /* the media box keeps its ratio; a lazy poster is only fetched once its story shows (switcher preloads the next) */
+  & > .story__slide[hidden] img { display: none; }
+}
+
+@container (min-width: 60rem) {
+  .story__slide { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(2.5rem, 6vw, 6rem); }
+}
+
+/* phones: the picture runs edge to edge */
+.story__media {
+  margin-inline: calc(var(--gutter) * -1);
+
+  & img { object-position: 50% 35%; }
+  /* playing: the vertical Short stands centred in the frame, a 16:9 video fills its width */
+  & > iframe[data-ratio="9:16"] { left: 50%; right: auto; width: auto; height: 100%; aspect-ratio: 9 / 16; translate: -50% 0; }
+  & > iframe[data-ratio="16:9"] { top: 50%; bottom: auto; height: auto; aspect-ratio: 16 / 9; translate: 0 -50%; }
+}
+
+@container (min-width: 60rem) {
+  .story__media { margin-inline: 0; }
+}
+
+.story__text {
+  display: grid;
+  align-content: start; /* phones: the quote follows the picture; the reserved height (all stories share one cell) stays below */
+  gap: var(--space-3);
+}
+
+@container (min-width: 60rem) {
+  .story__text { align-content: space-between; }
+}
+
+.story__count {
+  font-size: var(--text-l);
+  font-weight: var(--weight-light);
+  font-variant-numeric: tabular-nums;
+
+  & span { color: var(--color-muted); }
+}
+
+.story__quote {
+  margin: 0;
+
+  & p {
+    max-width: 22ch;
+    margin: 0;
+    font-size: var(--text-quote);
+    font-weight: var(--weight-light);
+    line-height: var(--leading-quote);
+    letter-spacing: var(--tracking-quote);
+    text-indent: -0.4em; /* hang the opening quote mark */
+  }
+  &.story__quote--long p { max-width: var(--measure-quote); font-size: var(--text-quote-long); line-height: var(--leading-quote-long); }
+
+  & footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-2);
+    margin-top: var(--space-4);
+    font-size: var(--text-s);
+    color: var(--color-muted);
+  }
+  & footer::before { content: ""; width: 2rem; height: var(--hairline); background: var(--color-ink); }
+  & strong { color: var(--color-ink); }
+}
+
+.story.is-enhanced .story__slide:not([hidden]) {
+  & img { animation: story-photo var(--dur-long) var(--ease) both; }
+  & .story__text { animation: detail-in var(--dur) var(--ease) both; }
+}
+
+@keyframes story-photo { from { opacity: 0; transform: scale(1.05); } }
+
+/* ---------- navigation: line tabs with names + square arrows ---------- */
+.story__nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.story:not(.is-enhanced) .story__nav { display: none; }
+
+.story__tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & button {
+    display: grid;
+    align-content: start;
+    gap: 0.15rem;
+    width: 100%;
+    min-height: var(--control-h);
+    padding: var(--space-2) var(--space-1) 0 0;
+    border: 0;
+    border-top: var(--line-active) solid var(--color-line);
+    background: none;
+    color: var(--color-ink);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--dur) var(--ease);
+  }
+  & button:hover { border-top-color: var(--color-ink); }
+  & button[aria-pressed="true"] { border-top-color: var(--color-accent); }
+}
+
+/* autoplay: the active tab's line fills up in orange over the interval (the clock), then the next customer follows */
+.story.is-autoplaying .story__tabs {
+  & button { position: relative; }
+  & button[aria-pressed="true"] { border-top-color: var(--color-line); }
+  & button[aria-pressed="true"]::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--line-active)) 0 auto;
+    height: var(--line-active);
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+.story.is-autoplaying.is-tick .story__tabs button[aria-pressed="true"]::before { animation: story-clock var(--autoplay, 8s) linear both; }
+
+@keyframes story-clock { to { transform: scaleX(1); } }
+
+.story__name { font-size: var(--text-s); line-height: var(--leading-l); }
+.story__ort { font-size: var(--text-xs); color: var(--color-muted); }
+
+.story__arrows { display: flex; gap: var(--space-1); }
+
+/* phones: the tabs become plain line segments (names stay readable for screen readers); no arrows — the customer is
+   swiped (switcher [data-swipe], user 2026-10-27) */
+@container (max-width: 36rem) {
+  .story__tabs :is(.story__name, .story__ort) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .story__tabs button { padding: 0; }
+  .story__nav { grid-template-columns: minmax(0, 1fr); }
+  .story__arrows { display: none; }
+  /* compact, so picture + quote + name + tabs fit one phone screen (user 2026-10-27): a lower picture, no counter
+     (the tabs show the position), the name closer to the quote */
+  .story__media { aspect-ratio: 5 / 4; }
+  .story__media img { object-position: 50% 40%; } /* keeps every poster's faces in the lower frame */
+  .story__count { display: none; }
+  .story__quote p { font-size: var(--text-quote-phone); }
+  .story__quote.story__quote--long p { font-size: var(--text-quote-long-phone); }
+  .story__quote footer { margin-top: var(--space-2); }
+  .story__nav { margin-top: var(--space-3); }
+}
+
+.story__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+
+  & .video__note { margin: 0; }
+}

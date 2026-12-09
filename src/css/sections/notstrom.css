@@ -1,0 +1,273 @@
+/*
+ * Notstrom (2026-11-13) — the power cut is the page's wow. Three variants on the graphite band (.ef--dark), all driven by
+ * module energyflow ([data-grid-off], [data-sun], [data-flows] on .ef):
+ *   .ef--street  A „Straße": a row of houses; on the cut the neighbours flicker off, your house keeps its light (scroll)
+ *   .ef--switch  B „Schalter": grid, sun and battery around the gateway; the visitor cuts the grid (buttons)
+ *   .ef--timer   C „Stoppuhr": a usual backup vs. the gateway — one lamp goes dark for seconds, the other stays (buttons)
+ * Plus the photo-led „Durchdacht bis ins Detail" row. Only opacity / transform animate; reduced motion = instant states.
+ */
+
+/* ================= A „Straße" ================= */
+/* the stage is sticky on phones — give it the band's colour so the stops scroll *under* it, not through it */
+.ef--street .ef__stage { background: var(--color-graphite); }
+
+.st-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.st-scene {
+  display: block;
+  width: 100%;
+  overflow: visible;
+
+  & .st-sun { fill: var(--color-accent); transition: opacity var(--dur-long) var(--ease), transform var(--dur-long) var(--ease); }
+  & .st-wire { fill: none; stroke: var(--color-on-dark-muted); stroke-width: 1; transition: opacity var(--dur) var(--ease); }
+  & .st-pole { fill: none; stroke: var(--color-on-dark-muted); stroke-width: 1.5; stroke-linecap: round; transition: opacity var(--dur) var(--ease); }
+  & .st-ground { fill: none; stroke: var(--color-line-on-dark); stroke-width: 1; }
+  & .st-wall { fill: var(--st-wall); }
+  & .st-roof { fill: var(--st-roof); }
+  & .st-wall--mine { fill: var(--st-wall-mine); }
+  & .st-roof--mine { fill: var(--color-on-dark-muted); }
+  & .st-pv { fill: var(--color-graphite); stroke: var(--color-on-dark-muted); stroke-width: 0.75; }
+  & .st-box { fill: var(--color-on-dark); }
+  & .st-gw { fill: var(--color-accent); }
+  & .st-win { fill: var(--ill-window-lit); transition: opacity var(--dur) var(--ease); }
+  & .st-glow { color: var(--st-glow); opacity: 0; transition: opacity var(--dur-long) var(--ease); }
+  & .st-cut { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity var(--dur) var(--ease); }
+}
+
+.st-label {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-on-dark-muted);
+}
+
+/* the big „0 ms" — appears when the grid goes */
+.st-ms {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15em;
+  margin: 0;
+  font-size: var(--text-num);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-num);
+  letter-spacing: var(--tracking-tight);
+  opacity: 0.18;
+  transition: opacity var(--dur) var(--ease);
+
+  & small { font-size: 0.4em; color: var(--color-accent); }
+}
+
+.st-ms__label {
+  margin-left: var(--space-1);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-on-dark-muted);
+}
+
+.st-state { text-align: center; }
+
+.ef--street[data-grid-off] {
+  & .st-wire, & .st-pole { opacity: 0.25; }
+  & .st-cut, & .st-glow, & .st-ms { opacity: 1; }
+  /* the neighbours: lights flicker and go out one after the other */
+  & .st-house .st-win { opacity: 0.08; animation: st-flicker 900ms var(--ease) calc(var(--i) * 140ms) both; }
+}
+
+.ef--street[data-sun="down"] {
+  & .st-sun { opacity: 0; transform: translateY(1.5rem); }
+  & .st-house { opacity: 0.6; }
+}
+
+@keyframes st-flicker {
+  0% { opacity: 1; }
+  25% { opacity: 0.15; }
+  40% { opacity: 0.75; }
+  60% { opacity: 0.12; }
+  100% { opacity: 0.08; }
+}
+
+/* ================= B „Schalter" ================= */
+.gw-stage {
+  max-width: 32rem;
+  aspect-ratio: 400 / 240;
+  margin-block: var(--space-4) var(--space-5);
+}
+
+.gw-stage__core { width: 24%; }
+
+.gw-cut { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity var(--dur) var(--ease); }
+
+.gw-stage__ms {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--space-3));
+  translate: -50% 0;
+  font-size: var(--text-h3);
+  white-space: nowrap;
+}
+
+.ef--switch[data-flows~="pv-gw"] .gw-stage__node--pv i,
+.ef--switch[data-flows~="batt-gw"] .gw-stage__node--batt i,
+.ef--switch[data-flows~="grid-gw"] .gw-stage__node--grid i,
+.ef--switch[data-flows~="gw-home"] .gw-stage__node--home i { background: var(--color-accent); box-shadow: 0 0 0.6rem var(--glow-pin); }
+
+.ef--switch[data-grid-off] {
+  & .gw-stage__node--grid { opacity: 0.4; text-decoration: line-through; text-decoration-color: var(--color-accent); }
+  & .gw-cut, & .gw-stage__ms { opacity: 1; }
+}
+
+.ef--switch .hub-stage__state { bottom: auto; top: -2rem; }
+
+/* the buttons read as a switch on this page: bigger, the pressed one filled */
+.ef--switch.is-enhanced .ef__picks,
+.ef--timer.is-enhanced .ef__picks { gap: var(--space-1); border-bottom: 0; }
+
+.ef--switch .ef__pick,
+.ef--timer .ef__pick {
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: var(--hairline) solid var(--color-line-strong);
+  color: var(--color-ink);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+
+  &:hover { border-color: var(--color-ink); }
+  &[aria-pressed="true"] { color: var(--color-graphite); background: var(--color-on-dark); border-color: var(--color-on-dark); }
+}
+
+/* ================= C „Stoppuhr" ================= */
+.tm-stage {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 36rem;
+  margin-inline: auto;
+  padding-block: var(--space-3);
+}
+
+.tm-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+
+.tm-row__lamp {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: var(--radius-round);
+  box-shadow: 0 0 1.5rem 0.2rem var(--glow-pin);
+  background: var(--glow-sun);
+
+  & .tm-lamp { width: 1.75rem; height: 1.75rem; fill: var(--color-accent); stroke: var(--color-on-dark); stroke-width: 1.2; stroke-linejoin: round; }
+}
+
+.tm-row__name {
+  display: grid;
+  font-size: var(--text-l);
+  line-height: var(--leading-l);
+
+  & small { font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-on-dark-muted); }
+}
+
+/* the bar = how long the house sits in the dark */
+.tm-row__bar {
+  grid-column: 2;
+  position: relative;
+  height: var(--bar);
+  background: var(--color-line-on-dark);
+
+  & i { position: absolute; inset: 0; background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; }
+}
+
+.tm-row__out {
+  grid-column: 2;
+  font-size: var(--text-s);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+
+  & b { font-weight: var(--weight-medium); }
+}
+
+.tm-row--usual .tm-row__out { color: var(--color-accent); }
+
+.ef--timer[data-grid-off] {
+  & .tm-row--usual .tm-row__lamp { animation: tm-dark 3s linear both; }
+  & .tm-row--usual .tm-row__bar i { transform: scaleX(0.7); transition: transform 2.4s linear; }
+  & .tm-row__out { opacity: 1; transition-delay: 1.2s; }
+  & .tm-row--sigen .tm-row__out { transition-delay: 0s; }
+}
+
+@keyframes tm-dark {
+  0% { opacity: 1; }
+  4% { opacity: 0.1; }
+  10% { opacity: 0.5; }
+  14%, 80% { opacity: 0.1; }
+  100% { opacity: 1; }
+}
+
+.tm-state { text-align: center; }
+
+/* ================= Durchdacht bis ins Detail ================= */
+.feature-row {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .feature-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+}
+
+.feature-row__item {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+
+  & p { margin: 0; }
+  & .prod-name { margin: var(--space-2) 0 0; font-size: var(--text-l); font-weight: var(--weight-regular); line-height: var(--leading-l); letter-spacing: 0; }
+}
+
+.feature-row__img {
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--color-surface);
+
+  & img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-long) var(--ease); }
+  /* review 2026-11-19: the manufacturer pictures come with rounded corners baked in — a slight overscan keeps the
+     frame square (house rule: no radius); `scale` composes with the hover `transform` */
+  & img { scale: 1.06; }
+}
+
+.feature-row__item:hover .feature-row__img img { transform: scale(var(--zoom)); }
+
+/* two products in the line-up: two wide columns instead of two of three */
+@media (min-width: 48rem) {
+  .prod-lineup:has(> li:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    & .prod-stage { aspect-ratio: 4 / 3; }
+  }
+}
+
+/* the model table is open (not folded) on this page */
+.brand-compare--open { margin-top: var(--space-4); padding-top: var(--space-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ef--street[data-grid-off] .st-house .st-win,
+  .ef--timer[data-grid-off] .tm-row--usual .tm-row__lamp { animation: none; }
+  .ef--timer[data-grid-off] .tm-row--usual .tm-row__lamp { opacity: 0.1; }
+  .ef--timer .tm-row__bar i, .tm-row__out, .st-scene *, .st-ms, .gw-cut { transition: none !important; }
+  .feature-row__item:hover .feature-row__img img { transform: none; }
+}

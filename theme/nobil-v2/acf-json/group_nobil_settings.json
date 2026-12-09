@@ -1,0 +1,883 @@
+{
+    "position": "normal",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0,
+    "key": "group_nobil_settings",
+    "title": "Nobil – Einstellungen",
+    "description": "Kontaktdaten und gemeinsame Inhalte (Header, Menü, Footer, Abschnitte).",
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "nobil-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "fields": [
+        {
+            "key": "field_nobil_tab_1",
+            "label": "Firma & Adresse",
+            "name": "",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_nobil_company",
+            "label": "Firmenname (Impressum, Footer)",
+            "name": "company",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_street",
+            "label": "Straße",
+            "name": "street",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_city",
+            "label": "PLZ & Ort",
+            "name": "city",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_maps_url",
+            "label": "Google-Maps-Link",
+            "name": "maps_url",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "url"
+        },
+        {
+            "key": "field_nobil_tab_2",
+            "label": "Kontakt",
+            "name": "",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_nobil_phone",
+            "label": "Telefon",
+            "name": "phone",
+            "aria-label": "",
+            "instructions": "Schreibweise wie angezeigt, z. B. 0821 0000000 – der Link wird daraus erzeugt.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_whatsapp",
+            "label": "WhatsApp-Nummer",
+            "name": "whatsapp",
+            "aria-label": "",
+            "instructions": "z. B. 0160 0000000",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_email",
+            "label": "E-Mail",
+            "name": "email",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "34",
+                "class": "",
+                "id": ""
+            },
+            "type": "email"
+        },
+        {
+            "key": "field_nobil_hours",
+            "label": "Öffnungszeiten (kurz)",
+            "name": "hours",
+            "aria-label": "",
+            "instructions": "z. B. Mo–Sa 07:30–18:00 Uhr",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_hours_long",
+            "label": "Öffnungszeiten (ausführlich)",
+            "name": "hours_long",
+            "aria-label": "",
+            "instructions": "Kontaktseite",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_rating",
+            "label": "Google-Bewertung",
+            "name": "rating",
+            "aria-label": "",
+            "instructions": "z. B. 4,9 (von 5) — nur Ersatz: gezeigt wird der Wert aus „Google-Bewertungen“, solange das Plugin Daten hat",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_offer_time",
+            "label": "Zeit bis zum Angebot",
+            "name": "offer_time",
+            "aria-label": "",
+            "instructions": "nach „Angebot innerhalb von …“, z. B. 1–2 Werktagen",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_tab_3",
+            "label": "Social Media",
+            "name": "",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_nobil_facebook",
+            "label": "Facebook",
+            "name": "facebook",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "url"
+        },
+        {
+            "key": "field_nobil_instagram",
+            "label": "Instagram",
+            "name": "instagram",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "url"
+        },
+        {
+            "key": "field_nobil_youtube",
+            "label": "YouTube",
+            "name": "youtube",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "url"
+        },
+        {
+            "key": "field_nobil_tab_4",
+            "label": "Tracking",
+            "name": "",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_nobil_ads_id",
+            "label": "Google Ads – Conversion-ID",
+            "name": "ads_id",
+            "aria-label": "",
+            "instructions": "z. B. AW-123456789 (Google Ads → Ziele → Conversions → Google-Tag). Leer = kein Google Ads und keine Kategorie „Marketing“ im Cookie-Banner. Erst eintragen, wenn die Datenschutzerklärung den Abschnitt Google Ads enthält.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_ads_label_quiz",
+            "label": "Label Systemberechnung",
+            "name": "ads_label_quiz",
+            "aria-label": "",
+            "instructions": "Conversion-Label (Teil nach dem „/“)",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_ads_label_kontakt",
+            "label": "Label Kontaktformular",
+            "name": "ads_label_kontakt",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_ads_label_tel",
+            "label": "Label Klick auf Telefon",
+            "name": "ads_label_tel",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_ads_label_whatsapp",
+            "label": "Label Klick auf WhatsApp",
+            "name": "ads_label_whatsapp",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_ads_label_mail",
+            "label": "Label Klick auf E-Mail",
+            "name": "ads_label_mail",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nobil_tab_5",
+            "label": "Leistungen",
+            "name": "",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_nobil_services",
+            "label": "Leistungen",
+            "name": "services",
+            "aria-label": "",
+            "instructions": "Eine Quelle für Menü „Leistungen“, mobiles Menü, Footer, Haus-Explorer (Startseite) und die Liste in „Über uns“. Leer = Standard aus dem Theme.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Eintrag hinzufügen",
+            "sub_fields": [
+                {
+                    "key": "field_nobil_services__title",
+                    "label": "Name",
+                    "name": "title",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text"
+                },
+                {
+                    "key": "field_nobil_services__page",
+                    "label": "Seite",
+                    "name": "page",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "post_object",
+                    "post_type": [
+                        "product",
+                        "page"
+                    ],
+                    "return_format": "id",
+                    "allow_null": 1,
+                    "ui": 1
+                },
+                {
+                    "key": "field_nobil_services__part",
+                    "label": "Bauteil im Haus",
+                    "name": "part",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "select",
+                    "choices": {
+                        "pv": "Solarmodule",
+                        "wp": "Wärmepumpe",
+                        "kl": "Klimaanlage",
+                        "wb": "Wallbox",
+                        "sp": "Stromspeicher",
+                        "ems": "Energiemanagement",
+                        "ns": "Notstrom (nicht im Haus)"
+                    },
+                    "default_value": "pv",
+                    "return_format": "value",
+                    "ui": 0,
+                    "allow_null": 0
+                },
+                {
+                    "key": "field_nobil_services__image",
+                    "label": "Produktbild (Menü)",
+                    "name": "image",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "image",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_nobil_services__pre",
+                    "label": "Vorsatz",
+                    "name": "pre",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "15",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text",
+                    "placeholder": "bis zu"
+                },
+                {
+                    "key": "field_nobil_services__num",
+                    "label": "Zahl (%)",
+                    "name": "num",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "15",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text",
+                    "placeholder": "70"
+                },
+                {
+                    "key": "field_nobil_services__label",
+                    "label": "Kennzahl",
+                    "name": "label",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text",
+                    "placeholder": "Eigenstrom"
+                },
+                {
+                    "key": "field_nobil_services__desc",
+                    "label": "Kurzbeschreibung (Haus-Explorer)",
+                    "name": "desc",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text"
+                },
+                {
+                    "key": "field_nobil_services__photo",
+                    "label": "Foto (Haus-Explorer)",
+                    "name": "photo",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "70",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "image",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_nobil_services__photo_pos",
+                    "label": "Bildausschnitt",
+                    "name": "photo_pos",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text",
+                    "placeholder": "72%"
+                }
+            ],
+            "max": 8,
+            "collapsed": "field_nobil_services__title"
+        },
+        {
+            "key": "field_nobil_tab_6",
+            "label": "Gemeinsame Inhalte",
+            "name": "",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_nobil_benefits",
+            "label": "Vorteile „Darauf können Sie sich verlassen“",
+            "name": "benefits",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "group",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_nobil_benefits__title",
+                    "label": "Überschrift",
+                    "name": "title",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text"
+                },
+                {
+                    "key": "field_nobil_benefits__groups",
+                    "label": "Gruppen",
+                    "name": "groups",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "repeater",
+                    "layout": "table",
+                    "button_label": "Eintrag hinzufügen",
+                    "sub_fields": [
+                        {
+                            "key": "field_nobil_benefits__groups__title",
+                            "label": "Titel",
+                            "name": "title",
+                            "aria-label": "",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "type": "text"
+                        },
+                        {
+                            "key": "field_nobil_benefits__groups__items",
+                            "label": "Punkte",
+                            "name": "items",
+                            "aria-label": "",
+                            "instructions": "Ein Punkt pro Zeile",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "type": "textarea",
+                            "rows": 5,
+                            "new_lines": ""
+                        }
+                    ],
+                    "max": 4
+                }
+            ]
+        },
+        {
+            "key": "field_nobil_step_note",
+            "label": "Hinweis unter „So arbeiten wir“",
+            "name": "step_note",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_nobil_models_note",
+            "label": "Hinweis unter den Produkten",
+            "name": "models_note",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_nobil_tab_7",
+            "label": "Logos",
+            "name": "",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_nobil_badges",
+            "label": "Mitgliedschaften & Siegel",
+            "name": "badges",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Eintrag hinzufügen",
+            "sub_fields": [
+                {
+                    "key": "field_nobil_badges__image",
+                    "label": "Logo",
+                    "name": "image",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "image",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_nobil_badges__name",
+                    "label": "Name (Alt-Text)",
+                    "name": "name",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "60",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text"
+                }
+            ]
+        },
+        {
+            "key": "field_nobil_partners",
+            "label": "Partner / Hersteller",
+            "name": "partners",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Eintrag hinzufügen",
+            "sub_fields": [
+                {
+                    "key": "field_nobil_partners__image",
+                    "label": "Logo",
+                    "name": "image",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "image",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_nobil_partners__name",
+                    "label": "Name",
+                    "name": "name",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text"
+                },
+                {
+                    "key": "field_nobil_partners__scale",
+                    "label": "Vergrößerung",
+                    "name": "scale",
+                    "aria-label": "",
+                    "instructions": "nur bei kleinen Wortmarken, z. B. 1,5",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text"
+                }
+            ]
+        }
+    ],
+    "modified": 1796378669
+}

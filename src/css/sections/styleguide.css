@@ -1,0 +1,291 @@
+/* prototype/styleguide.html — shows the design system (task 2.1 foundations; components follow in 2.2–2.6). Tokens only. */
+
+.sg-head {
+  display: grid;
+  gap: var(--space-2);
+
+  & h1 { margin: 0; }
+  & p { margin: 0; color: var(--color-muted); }
+}
+
+/* sticky table of contents — one scrollable row */
+.sg-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  margin-top: var(--space-4);
+  background: var(--color-bg);
+  border-block: var(--hairline) solid var(--color-line);
+}
+
+.sg-toc {
+  display: flex;
+  gap: var(--space-3);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+  font-size: var(--text-s);
+  white-space: nowrap;
+
+  & a { display: inline-flex; align-items: center; min-height: var(--control-h); color: var(--color-muted); text-decoration: none; }
+  & a:hover { color: var(--color-ink); }
+}
+
+/* sections land below the sticky nav */
+:root:has(.sg-nav) { scroll-padding-top: calc(var(--control-h) + var(--space-2)); }
+
+/* ---------- Shape, depth, focus, motion (2.6) ---------- */
+.sg-shapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-4) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li { display: grid; gap: var(--space-1); align-content: start; font-size: var(--text-s); }
+  & b { font-weight: var(--weight-medium); }
+}
+
+.sg-shape {
+  display: block;
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--space-1);
+  background: var(--color-surface);
+}
+
+.sg-shape--round { width: 4rem; aspect-ratio: 1; border-radius: var(--radius-round); background: var(--color-accent); box-shadow: 0 0 0 0.6rem var(--glow-sun); margin: 0.6rem 0 1.1rem 0.6rem; }
+.sg-shape--lines { background: linear-gradient(var(--color-line), var(--color-line)) 0 35% / 100% var(--hairline) no-repeat, linear-gradient(var(--color-accent), var(--color-accent)) 0 65% / 60% var(--line-active) no-repeat; }
+.sg-shape--shadow { background: var(--color-bg); box-shadow: var(--shadow-1); }
+.sg-shape--obj { width: 60%; margin-inline: auto; background: var(--ill-left); box-shadow: var(--shadow-obj); }
+.sg-shape--glow { background: radial-gradient(circle, var(--color-accent) 0 0.5rem, var(--glow-sun) 0.55rem 2.2rem, transparent 2.3rem), var(--color-surface); }
+.sg-shape--focus { background: var(--color-bg); box-shadow: inset 0 0 0 var(--hairline) var(--color-line-strong); outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset); }
+.sg-shape--motion { background: var(--color-ink); transition: transform var(--dur) var(--ease); }
+.sg-shape--motion:hover { transform: translateY(var(--lift)); }
+
+/* ---------- Placeholders (2.6) ---------- */
+.sg-ph {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  align-items: end;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li { display: grid; gap: var(--space-1); }
+}
+
+.sg-title {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+
+  & h2 { margin: 0; }
+  & p { margin: 0; color: var(--color-muted); font-size: var(--text-s); }
+}
+
+.sg-label {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.sg-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  color: var(--color-muted);
+}
+
+/* ---------- Colour swatches ---------- */
+.sg-swatches {
+  display: grid;
+  gap: var(--space-3) var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.sg-swatch {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+
+  & b { font-weight: var(--weight-medium); }
+  & span { color: var(--color-muted); }
+}
+
+.sg-swatch__chip {
+  aspect-ratio: 3 / 2;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 var(--hairline) var(--color-line);
+}
+
+.sg-swatch__chip--round {
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: var(--radius-round);
+}
+
+/* ---------- Type scale ---------- */
+.sg-type {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--hairline) solid var(--color-line);
+
+  & li {
+    display: grid;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-3);
+    border-bottom: var(--hairline) solid var(--color-line);
+  }
+
+  & li > :last-child { margin: 0; max-width: 52rem; }
+}
+
+@container (min-width: 48rem) {
+  .sg-type li { grid-template-columns: 12rem minmax(0, 1fr); align-items: baseline; }
+}
+
+/* ---------- Spacing ---------- */
+.sg-space {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: center; gap: var(--space-2); }
+}
+
+.sg-space__bar {
+  width: var(--sp);
+  height: var(--space-2);
+  background: var(--color-accent);
+}
+
+/* ---------- Layout demo ---------- */
+.sg-box {
+  display: grid;
+  place-items: center;
+  min-height: 7rem;
+  padding: var(--space-2);
+  background: var(--color-surface);
+  font-size: var(--text-s);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.sg-demo {
+  display: grid;
+  gap: var(--space-3);
+
+  & + .sg-demo { margin-top: var(--space-4); }
+}
+
+.sg-container-demo {
+  outline: var(--hairline) dashed var(--color-line-strong);
+}
+
+/* ---------- Dark band demo ---------- */
+.sg-dark {
+  display: grid;
+  gap: var(--space-3);
+
+  & h2,
+  & p { margin: 0; }
+  & p { color: var(--color-muted); max-width: var(--measure); }
+}
+
+.sg-dots {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+
+  & span { width: 0.75rem; aspect-ratio: 1; border-radius: var(--radius-round); background: var(--sw); }
+}
+
+/* ---------- Component demos (2.2) ---------- */
+.sg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
+
+  & p { margin: 0; }
+}
+
+.sg-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li { display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-3) var(--space-1); background: var(--color-surface); }
+  & .icon { width: 1.5rem; height: 1.5rem; }
+}
+
+.sg-rows { max-width: 40rem; }
+
+.sg-frame {
+  margin-bottom: 0;
+  padding-block: var(--space-3);
+  border-top: var(--hairline) solid var(--color-line);
+}
+
+.sg-demo .sg-label { display: block; }
+
+/* ---------- Interactive demos (2.4) ---------- */
+.sg-narrow { max-width: 52rem; }
+.sg-video { max-width: 24rem; }
+.sg-tiles { align-self: start; }
+
+.sg-quote blockquote {
+  display: grid;
+  gap: var(--space-2);
+  height: 100%;
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: var(--hairline) solid var(--color-line);
+
+  & p { margin: 0; font-size: var(--text-l); font-weight: var(--weight-light); line-height: var(--leading-l); }
+  & footer { font-size: var(--text-s); color: var(--color-muted); }
+  & strong { color: var(--color-ink); }
+}
+
+/* form variants demo: the same form inside a quiet contact box (like FAQ & Kontakt) */
+.sg-form-aside {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  outline: var(--hairline) dashed var(--color-line);
+}
+
+.sg-form-aside--surface { background: var(--color-surface); outline: 0; }
+.sg-form-compact .form__row { grid-template-columns: minmax(0, 1fr); }
+.sg-tiles-wrap { margin-top: var(--space-5); }
+.sg-dis { max-width: 24rem; margin-top: var(--space-4); }
+
+/* motion demo (2.5): a frame that crops a slightly taller picture for the parallax */
+.sg-parallax {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--color-graphite);
+
+  & img { width: 100%; height: 130%; margin-top: -15%; object-fit: cover; }
+}

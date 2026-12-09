@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Logo + social icons for the e-mail signature, rendered to PNG by render.sh (`?i=<name>`). Square, graphite, 2×. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; }
+  html, body { background: transparent; overflow: hidden; }
+  svg, img { display: block; }
+</style>
+</head>
+<body>
+<script>
+  const name = new URLSearchParams(location.search).get('i');
+  const sq = (path) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" fill="#1f2024"/>${path}</svg>`;
+  const icons = {
+    facebook: sq('<path fill="#fff" d="M13.2 19v-6.2h2.1l.3-2.4h-2.4V8.8c0-.7.2-1.2 1.2-1.2h1.3V5.5c-.2 0-1-.1-1.9-.1-1.9 0-3.1 1.1-3.1 3.2v1.8H8.6v2.4h2.1V19h2.5z"/>'),
+    instagram: sq('<rect x="6" y="6" width="12" height="12" rx="3.4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.4" cy="8.6" r="0.9" fill="#fff"/>'),
+    youtube: sq('<rect x="5" y="7.5" width="14" height="9" rx="2.4" fill="#fff"/><path fill="#1f2024" d="M10.6 9.9v4.2l3.6-2.1z"/>'),
+  };
+  if (name === 'logo') {
+    document.body.innerHTML = '<img src="../../src/assets/brand/logo.svg" width="122" height="36" alt="">';
+  } else {
+    document.body.innerHTML = icons[name] || '';
+  }
+</script>
+</body>
+</html>

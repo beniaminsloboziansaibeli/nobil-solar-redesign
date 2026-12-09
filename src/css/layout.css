@@ -1,0 +1,78 @@
+/*
+ * Page layout (DESIGN §5): container, section rhythm, the dark band, the proven two-column splits.
+ * No global 12-col grid — sections compose freely; .split covers the ratios Home proved.
+ */
+
+/* Centred content column: max 76rem incl. gutters. Full bleed = simply leave it out. */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Every page section: vertical rhythm + query container for its children (layouts react to the section, not the viewport). */
+.section {
+  container-type: inline-size;
+  padding-block: var(--section-space) 0;
+}
+
+.section--end {
+  padding-block-end: var(--section-space);
+}
+
+/* a quiet surface band (review 2026-11-19): separates two look-alike sections, e.g. „Ausführlich" before the FAQ */
+.section--tint {
+  margin-block-start: var(--section-space);
+  padding-block: var(--space-5);
+  background: var(--color-surface);
+}
+
+/*
+ * The dark band (max one per page). Remaps the semantic colour tokens, so components inside
+ * adapt without dark variants of their own. .on-dark = the same remap without section spacing.
+ */
+.section--dark,
+.on-dark,
+:root[data-footer="dark"] .site-footer /* configurator (2.3) */ {
+  --color-bg: var(--color-graphite);
+  --color-surface: var(--color-ink-hover);
+  --color-ink: var(--color-on-dark);
+  --color-muted: var(--color-on-dark-muted);
+  --color-line: var(--color-line-on-dark);
+  --color-accent-text: var(--color-accent); /* 5.7 : 1 on graphite */
+  --color-dot-1: var(--color-dot-1-on-dark);
+  --color-dot-2: var(--color-dot-2-on-dark);
+  --focus-color: var(--color-on-dark);
+
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+
+.section--dark {
+  padding-block: var(--space-5);
+  margin-block-start: var(--section-space);
+}
+
+/* Readable line length for body copy */
+.measure {
+  max-width: var(--measure);
+}
+
+/*
+ * Two columns from lg (60rem) on, stacked below. Ratio via modifier:
+ *   --text-media   4 | 8   (Region, Quiz)
+ *   --media-text   5 | 6   (Kundenstory)
+ *   --list-aside   7 | 4   (FAQ & Kontakt)
+ */
+.split {
+  display: grid;
+  gap: var(--space-4) var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 60rem) {
+  .split--text-media { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .split--media-text { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .split--list-aside { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+}

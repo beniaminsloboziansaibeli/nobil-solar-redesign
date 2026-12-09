@@ -1,0 +1,93 @@
+[
+ {
+  "page": "wallbox",
+  "q": "Welche Vorteile bietet eine Wallbox gegenüber einer herkömmlichen Steckdose?",
+  "a": [
+   "Eine Wallbox ermöglicht ein schnelles, sicheres und effizientes Laden Ihres Elektrofahrzeugs. Im Vergleich zur Haushaltssteckdose bietet sie:",
+   "- deutlich höhere Ladeleistung (typisch 11 kW statt 2,3 kW)",
+   "- bis zu 5-mal schnelleres Laden gegenüber einer Haushaltssteckdose",
+   "- integrierte Sicherheitsmechanismen wie Fehlerstromschutz",
+   "- optimiertes Energiemanagement",
+   "- schont Hausinstallation und Steckdosen, da sie für Dauerlast ausgelegt ist",
+   "- auf Wunsch smarte Funktionen wie App-Steuerung, Lastmanagement oder Nutzerverwaltung",
+   "Damit ist eine Wallbox die empfohlene und langfristig sicherste Lösung für das tägliche Laden zuhause."
+  ]
+ },
+ {
+  "page": "wallbox",
+  "q": "Welche technischen Voraussetzungen und Genehmigungen sind für die Installation einer Wallbox erforderlich?",
+  "a": [
+   "Für die Installation einer Wallbox benötigen Sie:",
+   "- einen geeigneten Elektroanschluss (in der Regel 400 V Drehstrom)",
+   "- ausreichend Leistungsreserven im Hausanschluss",
+   "- eine fachgerechte Installation durch einen Elektrofachbetrieb",
+   "- die Anmeldung beim Netzbetreiber (für 11-kW-Wallboxen Pflicht)",
+   "- bei 22-kW-Wallboxen zusätzlich eine Genehmigung durch den Netzbetreiber",
+   "Unsere Fachkräfte prüfen vorab die technischen Gegebenheiten vor Ort und übernehmen sämtliche notwendigen Schritte – von der Anmeldung über die fachgerechte Absicherung bis hin zur vollständigen Installation."
+  ]
+ },
+ {
+  "page": "wallbox",
+  "q": "Wie wähle ich die passende Ladeleistung und das richtige Modell für mein Elektroauto?",
+  "a": [
+   "Die passende Ladeleistung hängt vor allem ab von:",
+   "- den Fahrgewohnheiten (tägliche Strecke)",
+   "- der Verfügbarkeit des Elektroautos (über Nacht, tagsüber)",
+   "- der Bordladeleistung des Fahrzeugs",
+   "- der elektrischen Hausinstallation",
+   "Für die meisten Haushalte ist eine 11-kW-Wallbox ideal, da sie schnell lädt, sicher betrieben werden kann und ohne Genehmigung anmeldbar ist. 22-kW-Wallboxen lohnen sich, wenn das Fahrzeug diese Leistung unterstützt und die Netzkapazität vorhanden ist.",
+   "Bei der Modellauswahl spielen zusätzliche Kriterien eine Rolle:",
+   "- Kabel oder Steckdose (Typ 2)",
+   "- App-Funktionen und Smart-Features",
+   "- PV-Einbindung",
+   "- Lastmanagement",
+   "- Robustheit/Outdoor-Einsatz",
+   "Wir beraten Sie gerne bei der Auswahl der optimalen Wallbox für Ihr Fahrzeug und Ihr Zuhause."
+  ]
+ },
+ {
+  "page": "wallbox",
+  "q": "Welche Förderprogramme und Zuschüsse gibt es für Wallboxen?",
+  "a": [
+   "Förderprogramme für Wallboxen ändern sich regelmäßig. Häufig gefördert werden:",
+   "- private Ladepunkte (z. B. KfW-Förderprogramme, wenn aktiv)",
+   "- PV-gekoppelte Ladeinfrastruktur",
+   "- gewerbliche Ladepunkte",
+   "- Ladelösungen für Miet- und Mehrfamilienhäuser",
+   "Viele Bundesländer und Gemeinden bieten zusätzliche Zuschüsse an. Wir informieren Sie gerne über aktuelle Fördermöglichkeiten und unterstützen Sie auf Wunsch bei der Antragstellung."
+  ]
+ },
+ {
+  "page": "wallbox",
+  "q": "Was kostet die Anschaffung und Installation einer Wallbox, und welche laufenden Kosten entstehen?",
+  "a": [
+   "Die Gesamtkosten setzen sich aus mehreren Komponenten zusammen:",
+   "### Anschaffungskosten",
+   "Je nach Modell und Ausstattung liegen die Kosten für eine Wallbox meist zwischen 600 und 1.500 Euro.",
+   "### Installationskosten",
+   "Die Installation durch einen Elektrofachbetrieb kostet in der Regel zwischen 800 und 2.000 Euro, abhängig von:",
+   "- Leitungsweg",
+   "- baulichen Gegebenheiten",
+   "- gewünschter Ladeleistung",
+   "- notwendiger Absicherung",
+   "### Laufende Kosten",
+   "- Stromkosten entsprechend Ihrem Tarif",
+   "- ggf. geringe Wartungskosten",
+   "- optionale Service- oder Cloud-Gebühren bei smarten Wallboxen",
+   "Nach einer Prüfung vor Ort erstellen wir Ihnen gerne ein individuelles Angebot."
+  ]
+ },
+ {
+  "page": "wallbox",
+  "q": "Kann ich eine Wallbox mit meiner Photovoltaikanlage kombinieren?",
+  "a": [
+   "Ja. Eine Wallbox lässt sich hervorragend mit einer Photovoltaikanlage kombinieren. Vorteile:",
+   "- Laden mit eigenem Solarstrom",
+   "- maximale Kosteneinsparung",
+   "- auf Wunsch Überschussladen, bei dem ausschließlich überschüssige PV-Energie zum Laden verwendet wird",
+   "- geringere Abhängigkeit vom Stromnetz",
+   "- optimale Nutzung der eigenen Energieerzeugung",
+   "Viele Wallbox-Modelle bieten eine intelligente PV-Anbindung und passen die Ladeleistung automatisch an den aktuellen Solarstrom an."
+  ]
+ }
+]

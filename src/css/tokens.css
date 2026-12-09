@@ -1,0 +1,230 @@
+/*
+ * Design tokens — the only place for raw values (colours, type, spacing, radii, shadows, durations).
+ * Source: docs/DESIGN.md §3–§7 (approved 2026-10-07). New value needed → add it here + note it in DESIGN.md.
+ * Breakpoints cannot be custom properties (not allowed in @media / @container) — see the comment at the end.
+ */
+:root {
+  /* ---------- Colour (DESIGN §3) — measured WCAG ratios live in DESIGN.md ---------- */
+  --color-bg: #ffffff; /* page background */
+  --color-surface-light: #f6f6f5; /* raw value — for light islands inside a dark stage */
+  --color-surface: var(--color-surface-light); /* quiet fields: panels, tiles, contact box */
+  --color-graphite: #1f2024; /* raw graphite — the dark band background (ink is remapped inside it) */
+  --color-ink: var(--color-graphite); /* text, primary button */
+  --color-ink-hover: #3a3b42; /* hover of ink-filled controls */
+  --color-steel: #686a70; /* raw muted grey — kept for light islands inside the dark band (photo card) */
+  --color-muted: var(--color-steel); /* secondary text, labels, captions (AA on bg + surface) */
+  --color-line: #ececea; /* decorative hairlines only */
+  --color-line-strong: #8a8c92; /* field / checkbox / chip borders (≥ 3 : 1) */
+  /* raw light values for a light island inside the dark band (form on the graphite closing, 2026-11-19) */
+  --color-paper-light: #ffffff;
+  --color-line-light: #ececea;
+  --color-line-strong-light: #8a8c92;
+  --color-accent: #ef7830; /* the sun — decorative only, never text or a control's only boundary */
+  --color-accent-strong: #e26a22; /* filled UI with a white icon (≥ 3 : 1) */
+  --color-accent-text: #b04a12; /* orange text: eyebrows, KPI labels, errors (AA) */
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: rgb(255 255 255 / 0.68);
+  --color-line-on-dark: rgb(255 255 255 / 0.14);
+  --color-dot-1: #dededb; /* map dots Baden-Württemberg */
+  --color-dot-2: #cfcfcb; /* map dots Bayern */
+  --color-dot-1-on-dark: rgb(255 255 255 / 0.13);
+  --color-dot-2-on-dark: rgb(255 255 255 / 0.22);
+  --color-logo-ink: #27282e; /* logo wordmark only (kept from the original logo) */
+
+  /* illustration set — isometric objects + house (+ accent for details) */
+  /* Klimaanlage (task 3.10): the room's climate per stop — cross-faded layers on the energy-flow stage */
+  --climate-cool: #dfe9f1;
+  --climate-cool-deep: #bcd0e0;
+  --climate-warm: #f7e3d3;
+  --climate-warm-deep: #f0c7a6;
+  --climate-fresh: #e4efe6;
+  --climate-dry: #ecebe6;
+  --climate-solar: #fbecd9;
+  --climate-stream-cool: #6f93b3;
+  --climate-stream-warm: var(--color-accent);
+  --heat-air: #7fa3c2; /* Wärmepumpe: ambient-air blocks on the dark stage (≥ 3 : 1 on graphite) */
+  --ill-top: #ffffff;
+  --ill-left: #efefed;
+  --ill-right: #dadad6;
+  --ill-dark: #2b2c31;
+  --ill-line: #8a8c92;
+  --ill-ground: #f3f3f1; /* house: ground plate */
+  --ill-ground-side: #e3e3e0;
+  --ill-roof: #3a3b42;
+  --ill-panel: var(--color-graphite); /* solar modules */
+  --ill-grid: var(--color-steel); /* module grid lines */
+  --ill-stone-front: #f0f0ee; /* plinths under the key figures */
+  --ill-stone-side: #dcdcd8;
+  --ill-window-lit: #f7d9bf; /* windows in the evening scene (energy flow) */
+  /* house v2 (task 3.2) — neutral, one cool tone for glass, one muted green for plants */
+  --ill-wall-shade: #e7e7e3; /* gable wall, turned away from the sun */
+  --ill-plinth-side: #c9c9c4;
+  --ill-paving: #e8e8e4; /* driveway, path slabs */
+  --ill-frame-side: #c4c4bf;
+  --ill-glass: #cdd6da;
+  --ill-glass-shade: #b7c2c7;
+  --ill-module-frame: #5b5d64;
+  --ill-dark-top: #45474e; /* top faces of dark objects (battery) */
+  --ill-cable: #b3b3ae;
+  --ill-green: #a7b398;
+  --ill-green-dark: #8c997e;
+  --ill-green-light: #c4ccb7;
+  --ef-sky-top: #fbeee4; /* energy-flow stage v2: warm sky at the top … */
+  --ef-sky-night-top: #1b1c21;
+  /* light SVG house (twin of the 3D house: warm cream walls, grey platform, graphite ducts) */
+  --ill2-wall: #f4eee5;
+  --ill2-wall-side: #e8dfd2;
+  --ill2-timber: #d4c7b5;
+  --ill2-roof: #4d4844;
+  --ill2-plate: #d9d8d5;
+  --ill2-plate-front: #c9c8c4;
+  --ill2-plate-side: #bdbcb8;
+  --ill2-drive: #cfcecb;
+  --ill2-duct: #45474c;
+  --ill-night-top: #9b9da4; /* evening: the house and plot dim so the lit windows glow */
+  --ill-night-left: #8b8d94;
+  --ill-night-right: #787a81;
+  --ill-night-shade: #85878e;
+  --ill-night-plinth: #6f7178;
+  --ill-night-ground: #80828a;
+  --ill-night-ground-side: #6b6d74;
+  --ill-night-paving: #777980;
+  --ill-night-green: #6f7867;
+  --ill-night-green-dark: #5d6656;
+  --ill-night-green-light: #838c79;
+  --ef-sky-day: var(--color-surface); /* energy-flow stage by day */
+  --ef-sky-night: #2b2d34; /* … in the evening / power cut */
+  /* Notstrom (2026-11-13): the street of houses on the dark band — neighbours, your house, windows without power */
+  --st-wall: rgb(255 255 255 / 0.1);
+  --st-roof: rgb(255 255 255 / 0.18);
+  --st-wall-mine: rgb(255 255 255 / 0.16);
+  --st-win-off: rgb(255 255 255 / 0.07);
+  --st-glow: rgb(247 217 191 / 0.3); /* the warm halo around your lit house (= --ill-window-lit) */
+
+  /* ---------- Typography (DESIGN §4) — Geist only, 300 / 400 / 500, no italics ---------- */
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* styleguide / code only, never site copy */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  --text-display: clamp(2.5rem, 1.3rem + 5vw, 5.25rem); /* hero headline, one per page */
+  --text-h2: clamp(2rem, 1.4rem + 2vw, 2.75rem); /* section titles */
+  --text-h3: clamp(1.75rem, 1.2rem + 1.6vw, 2.25rem); /* sub-heads, quiz question, detail titles — one step below h2 on desktop (review 2026-11-19) */
+  --text-quote: clamp(1.625rem, 1rem + 2.2vw, 3rem);
+  --text-quote-long: clamp(1.375rem, 1rem + 1.4vw, 2.125rem);
+  --text-quote-phone: 1.375rem; /* Kundenstory on phones: one story fits one screen (user 2026-10-27) */
+  --text-quote-long-phone: 1.1875rem;
+  --text-num: clamp(3rem, 2rem + 4.5vw, 5.5rem); /* key figures */
+  --text-mega: clamp(4.5rem, 1.5rem + 11vw, 11rem); /* Ratgeber C: one giant key figure per article */
+  --text-l: clamp(1.25rem, 1rem + 1vw, 1.5rem); /* lead, FAQ questions, card titles */
+  --text-article-h2: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); /* section heads inside a Ratgeber article (many per page) */
+  --text-m: 1.0625rem; /* body, 17 px */
+  --text-s: 0.9375rem; /* UI text, buttons, labels, 15 px */
+  --text-xs: 0.8125rem; /* eyebrows, meta, captions, 13 px */
+
+  --leading-display: 1.02;
+  --leading-h2: 1.05;
+  --leading-h3: 1.1;
+  --leading-quote: 1.15;
+  --leading-quote-long: 1.25;
+  --leading-num: 0.9;
+  --leading-l: 1.3;
+  --leading-body: 1.6;
+  --leading-s: 1.5;
+  --leading-xs: 1.4;
+
+  --tracking-tight: -0.035em; /* display, h2, h3, num */
+  --tracking-quote: -0.025em;
+  --tracking-caps: 0.08em; /* uppercase eyebrows / meta */
+
+  --measure: 36rem; /* body copy line length */
+  --measure-article: 42rem; /* Ratgeber reading column (17 px ≈ 75 characters) */
+  --measure-quote: 30ch;
+
+  /* ---------- Layout (DESIGN §5) ---------- */
+  --container: clamp(76rem, 75vw, 100rem); /* 1216 px up to 1620 px wide viewports, 1440 px @1920; above 1920 the root grows
+                                            (base.css html) → 1920 px @2560 and wider, centred */
+  --root-max: 133.333%; /* wide-screen scaling stops at 2560 px (21.3 px rem) */
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: clamp(3rem, 7vw, 6rem);
+  --section-space: calc(var(--space-5) * 1.3); /* section top padding */
+
+  /* site header + stacking */
+  --header-h: 4rem;
+  --drawer-w-s: 21rem; /* compact mobile menu panel (variants D–F, 2026-11-19) */
+  --z-header: 50;
+  --z-overlay: 100;
+  --backdrop: rgb(31 32 36 / 0.32); /* behind the mega menu / drawer */
+
+  /* ---------- Shape & elevation (DESIGN §6) ---------- */
+  --radius: 0; /* square corners everywhere */
+  --radius-round: 999px; /* only what is round by nature: sun, dots, path nodes */
+  --hairline: 1px;
+  --line-active: 2px; /* active tab, progress */
+  --shadow-1: 0 1px 2px rgb(31 32 36 / 0.04), 0 10px 30px rgb(31 32 36 / 0.06); /* things lying on something */
+  --shadow-obj: 0 30px 40px rgb(31 32 36 / 0.12); /* drop shadow under isometric objects */
+  --shadow-obj-color: rgb(31 32 36 / 0.12); /* same, for filter: drop-shadow() */
+  --shadow-floor: rgb(31 32 36 / 0.07); /* ellipse under the isometric parts */
+  --shadow-float: 0 2px 6px rgb(31 32 36 / 0.16), 0 10px 24px rgb(31 32 36 / 0.24); /* floating buttons over the page (WhatsApp) */
+  --shadow-panel: 0 2px 4px rgb(31 32 36 / 0.04), 0 30px 80px rgb(31 32 36 / 0.12); /* hero panel lying over the film */
+  --shadow-sheet: 0 0 0 1px rgb(31 32 36 / 0.06), 0 -4px 12px rgb(31 32 36 / 0.08), 0 -16px 48px rgb(31 32 36 / 0.16); /* bottom sheet over a white page (promo, phones): the shadow rises */
+  --shadow-card-float: 0 0 0 1px rgb(31 32 36 / 0.06), 0 4px 12px rgb(31 32 36 / 0.08), 0 24px 64px rgb(31 32 36 / 0.22); /* floating card over a white page (promo, tablets +) */
+  --glow-sun: rgb(239 120 48 / 0.18);
+  --glow-pin: rgb(239 120 48 / 0.35);
+  --glow-faint: rgb(239 120 48 / 0.07); /* outer ring of the HQ sun on the map */
+  --scrim: rgb(31 32 36 / 0.62); /* dark gradient under white text on pictures */
+  --scrim-soft: rgb(31 32 36 / 0.4); /* side / top shade on bright footage (hero film) */
+
+  /* controls (DESIGN §7b) */
+  --control-h: 3rem; /* buttons, inputs, square arrows — also the touch target */
+  --control-h-s: 2.5rem; /* compact: header CTA, „+" on cards */
+  --control-h-xs: 1.75rem; /* hotspots on the dense house illustration on phones (≥ 24 px target, WCAG 2.2) */
+  --icon: 1.25rem;
+  --check: 1.25rem; /* checkbox / tile check box */
+  --target-min: 2rem; /* minimum height of small text links (WCAG 2.5.8 ≥ 24px) */
+  --logo-h: 1.75rem; /* „nobil." in header, drawer, footer (≈ 95px wide ≥ 80px minimum) */
+  --dot: 0.5rem; /* the sun dot before eyebrows, quotes */
+  --bar: 0.375rem; /* thickness of the small figure bars (Zahlen „Sichtbar") */
+  --dot-figure: 0.75rem; /* one Fachberater dot (Zahlen „Sichtbar") */
+  --sun: 1.5rem; /* Augsburg HQ on the dot map */
+  --logo-cell: 2.5rem; /* max height of a partner / badge logo (Über uns) */
+  --icon-s: 1rem;
+
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --focus-color: var(--color-ink);
+
+  /* ---------- Motion (DESIGN §7) ---------- */
+  --dur: 800ms; /* UI + reveals */
+  --dur-long: 1200ms; /* photos, sun */
+  --dur-flow: 5s; /* one loop of the dashed energy-flow lines */
+  --dur-pulse: 2.6s; /* hotspot pulse ring until first use */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lift: -0.25rem; /* hover lift of objects / buttons */
+  --dur-quick: 450ms; /* small confirmations: a check drawing in */
+  --dur-step: 90ms; /* stagger between items of one sequence (promo: the 7 days fill one by one) */
+  --ease-fill: cubic-bezier(0.65, 0, 0.35, 1); /* even in-out: a fill you can watch spread (chosen product tile) */
+  /* soft spring (one small overshoot) — browsers without linear() fall back to ease */
+  --ease-spring: linear(0, 0.18 7%, 0.6 18%, 0.92 30%, 1.05 42%, 1.07 50%, 1.03 64%, 0.995 80%, 1);
+  --pick-lift: -0.6rem; /* chosen product tile: the product rises … */
+  --pick-scale: 1.06; /* … and comes a little closer */
+  --nudge: 0.35rem; /* hover nudge of arrows */
+  --zoom: 1.03; /* hover scale of photos */
+  --reveal-y: 1.5rem; /* scroll reveal rise */
+  --stagger: 90ms; /* delay between items of a [data-reveal-stagger] group */
+}
+
+@media (min-width: 60rem) {
+  :root { --header-h: 4.5rem; }
+}
+
+/*
+ * Breakpoints (mobile-first, used in @container queries on sections; @media only for page-level things):
+ *   sm 36rem — tiles 3-up · md 48rem · lg 60rem — two-column splits · container max 76rem
+ * Check every page at 375 / 768 / 1280 / 1440 / 1920.
+ */

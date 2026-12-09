@@ -1,0 +1,38 @@
+/*
+ * Quote card — a customer voice that stands out from the white page: graphite card, white light quote, name + Ort.
+ * Used in the auto slider (Kundenstimmen). Text only from real customers (CONTENT.md / Kundenstory).
+ * Landscape: from 36rem the name sits beside the quote, so the card stays wider than tall.
+ */
+.quote-card {
+  --color-ink: var(--color-on-dark);
+  --color-muted: var(--color-on-dark-muted);
+  --focus-color: var(--color-on-dark);
+
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-2);
+  height: 100%;
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--color-ink);
+  background: var(--color-graphite);
+
+  /* the sun as an opening mark */
+  &::before {
+    content: "";
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: var(--radius-round);
+    background: var(--color-accent);
+  }
+
+  & p { margin: 0; font-size: var(--text-m); font-weight: var(--weight-light); line-height: var(--leading-s); }
+  & footer { display: grid; gap: 0.1rem; padding-top: var(--space-2); border-top: var(--hairline) solid var(--color-line-on-dark); font-size: var(--text-s); }
+  & strong { font-weight: var(--weight-medium); }
+  & footer span { color: var(--color-muted); }
+}
+
+@container (min-width: 36rem) {
+  .quote-card { padding: var(--space-4); }
+  .quote-card p { font-size: var(--text-l); line-height: var(--leading-l); }
+}

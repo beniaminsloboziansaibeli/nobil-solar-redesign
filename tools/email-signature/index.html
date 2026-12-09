@@ -1,0 +1,171 @@
+<!doctype html>
+<!-- E-Mail-Signatur-Generator (Outlook). Open in a browser (or http://localhost:5173/… is NOT needed — works as a file).
+     Fill in the fields → „Signatur kopieren“ → paste in Outlook (Einstellungen → Signaturen). Or „.htm herunterladen“ for classic Outlook.
+     The copied signature loads its images from the live theme: https://<site>/wp-content/themes/nobil-v2/assets/email/
+     (src/assets/email/, rendered by render.sh — reaches the live site with the next theme release). -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Mail-Signatur</title>
+<style>
+  :root { --ink: #1f2024; --muted: #5b5d63; --line: #ececea; --line-strong: #8a8c92; --bg: #f6f6f5; --paper: #fff; --accent: #e26a22; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 960px) { main { grid-template-columns: 340px minmax(0, 1fr); align-items: start; } }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; grid-column: 1 / -1; }
+  .lead { margin: 0; color: var(--muted); grid-column: 1 / -1; }
+  form, .out { background: var(--paper); border: 1px solid var(--line); padding: 20px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 4px; }
+  label:first-child { margin-top: 0; }
+  input[type=text], input[type=email], select { width: 100%; padding: 9px 10px; font: inherit; border: 1px solid var(--line-strong); border-radius: 0; background: #fff; }
+  .check { display: flex; gap: 8px; align-items: center; font-weight: 400; font-size: 14px; }
+  .hint { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  button { font: inherit; font-weight: 600; padding: 10px 16px; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; border-radius: 0; }
+  button.ghost { background: #fff; color: var(--ink); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .status { min-height: 1.5em; font-size: 13px; margin: 10px 0 0; }
+  .out h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 16px; }
+  .preview { overflow-x: auto; padding: 16px 0; border-top: 1px solid var(--line); }
+  details { margin-top: 20px; font-size: 14px; }
+  details li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>E-Mail-Signatur · Nobil Solar</h1>
+  <p class="lead">Felder ausfüllen, „Signatur kopieren“ klicken und in Outlook einfügen.</p>
+
+  <form id="f" autocomplete="off">
+    <label for="name">Name</label>
+    <input type="text" id="name" value="Max Mustermann">
+    <label for="role">Funktion</label>
+    <input type="text" id="role" value="Projektleitung" placeholder="z. B. Team Montagekoordination">
+    <label for="mobile">Mobil (optional)</label>
+    <input type="text" id="mobile" value="" placeholder="z. B. 0170 1234567">
+    <label for="email">E-Mail</label>
+    <input type="email" id="email" value="info@example.com">
+    <label for="banner">Banner</label>
+    <select id="banner">
+      <option value="banner.jpg">Dunkel (Graphit)</option>
+      <option value="banner-light.jpg">Hell</option>
+      <option value="">Ohne Banner</option>
+    </select>
+    <label class="check"><input type="checkbox" id="greeting" checked> „Mit freundlichen Grüßen“ voranstellen</label>
+    <div class="actions">
+      <button type="button" id="copy">Signatur kopieren</button>
+      <button type="button" class="ghost" id="download">.htm herunterladen</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </form>
+
+  <section class="out" aria-labelledby="pv">
+    <h2 id="pv">Vorschau</h2>
+    <div class="preview" id="preview"></div>
+    <details>
+      <summary>So fügen Sie die Signatur in Outlook ein</summary>
+      <ol>
+        <li><b>Neues Outlook / Outlook im Web:</b> Einstellungen → Konten → Signaturen → „+ Neue Signatur“ → Namen eingeben → ins Feld klicken → <kbd>Strg</kbd>+<kbd>V</kbd> → Speichern. Darunter als Standard für neue Nachrichten und Antworten auswählen.</li>
+        <li><b>Klassisches Outlook (Windows):</b> Datei → Optionen → E-Mail → Signaturen… → Neu → ins Feld klicken → <kbd>Strg</kbd>+<kbd>V</kbd> → OK. Rechts „Neue Nachrichten“ und „Antworten/Weiterleitungen“ wählen.</li>
+        <li><b>Outlook für Mac:</b> Outlook → Einstellungen → Signaturen → „+“ → <kbd>⌘</kbd>+<kbd>V</kbd> → speichern → Standardsignatur festlegen.</li>
+      </ol>
+    </details>
+  </section>
+</main>
+
+<script>
+  // Live image base — what recipients load. The preview uses the local copies next to the repo.
+  // Public case study: all contact data in this file is FICTIONAL. In production LIVE points to the theme's assets/email/ on the live site.
+  const LIVE = 'https://example.com/wp-content/themes/nobil-v2/assets/email/';
+  const LOCAL = '../../src/assets/email/';
+  const SOCIAL = [
+    ['facebook', 'Facebook', 'https://www.facebook.com/'],
+    ['instagram', 'Instagram', 'https://www.instagram.com/'],
+    ['youtube', 'YouTube', 'https://www.youtube.com/'],
+  ];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const tel = (s) => '+49' + s.replace(/\D/g, '').replace(/^0/, '');
+
+  // Outlook-safe markup: tables, inline styles, Arial, explicit image sizes, no CSS classes.
+  function signature(base) {
+    const name = esc($('name').value.trim());
+    const role = esc($('role').value.trim());
+    const mobile = $('mobile').value.trim();
+    const email = esc($('email').value.trim());
+    const banner = $('banner').value;
+    const F = 'font-family:Arial,Helvetica,sans-serif;';
+    const T = F + 'font-size:13px;line-height:19px;color:#1f2024;';
+    const L = F + 'font-size:13px;line-height:19px;color:#686a70;padding:0 16px 0 0;white-space:nowrap;vertical-align:top;';
+    const A = 'color:#1f2024;text-decoration:none;';
+    const row = (label, value) => `<tr><td style="${L}">${label}</td><td style="${T}">${value}</td></tr>`;
+    const rows = [
+      row('Adresse', 'Musterstraße 1 | 86150 Augsburg'),
+      row('Telefon', `<a href="tel:+498210000000" style="${A}">0821 0000000</a>`),
+      mobile ? row('Mobil', `<a href="tel:${tel(mobile)}" style="${A}">${esc(mobile)}</a>`) : '',
+      row('WhatsApp', `<a href="https://wa.me/491600000000" style="${A}">0160 0000000</a>`),
+      email ? row('E-Mail', `<a href="mailto:${email}" style="color:#b04a12;text-decoration:underline;">${email}</a>`) : '',
+      row('Website', `<a href="https://example.com" style="color:#b04a12;text-decoration:underline;">www.example.com</a>`),
+    ].join('');
+    const social = SOCIAL.map(([k, label, url]) =>
+      `<td style="padding:0 6px 0 0;"><a href="${url}"><img src="${base}${k}.png" width="24" height="24" alt="${label}" style="display:block;border:0;"></a></td>`).join('');
+    return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;width:600px;max-width:100%;">
+${$('greeting').checked ? `<tr><td style="${T}padding:0 0 14px;">Mit freundlichen Grüßen</td></tr>` : ''}
+<tr><td style="${F}font-size:15px;line-height:21px;font-weight:bold;color:#1f2024;">${name}</td></tr>
+${role ? `<tr><td style="${T}color:#686a70;padding:0 0 16px;">${role}</td></tr>` : '<tr><td style="padding:0 0 16px;"></td></tr>'}
+<tr><td style="padding:0 0 14px;"><a href="https://nobil-solar.de"><img src="${base}logo.png" width="122" height="36" alt="Nobil Solar" style="display:block;border:0;"></a></td></tr>
+<tr><td style="padding:0 0 16px;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">${rows}</table></td></tr>
+${banner ? `<tr><td style="padding:0 0 12px;"><a href="https://nobil-solar.de"><img src="${base}${banner}" width="600" height="170" alt="Solaranlage, Speicher &amp; Wärmepumpe – Planung und Montage aus einer Hand." style="display:block;border:0;width:600px;max-width:100%;height:auto;"></a></td></tr>` : ''}
+<tr><td style="padding:0 0 14px;"><table cellpadding="0" cellspacing="0" border="0" role="presentation"><tr>${social}</tr></table></td></tr>
+<tr><td style="${F}font-size:11px;line-height:16px;color:#686a70;">Musterfirma GmbH · Musterstraße 1 · 86150 Augsburg<br>Registergericht: Amtsgericht Augsburg | HRB 00000 · USt-IdNr.: DE000000000<br>Geschäftsführer: Max Mustermann</td></tr>
+</table>`;
+  }
+
+  function render() { $('preview').innerHTML = signature(LOCAL); }
+  $('f').addEventListener('input', render);
+  render();
+
+  // PNG export mode (render.sh png): `?shot=<banner file or none>` shows only the signature on white; data-h = its height.
+  const shot = new URLSearchParams(location.search).get('shot');
+  if (shot !== null) {
+    $('banner').value = shot === 'none' ? '' : shot;
+    render();
+    const p = $('preview');
+    document.body.replaceChildren(p);
+    document.body.style.background = '#fff';
+    p.style.cssText = 'padding:24px;border:0;width:648px;overflow:visible;';
+    document.body.dataset.h = Math.ceil(p.getBoundingClientRect().height);
+  }
+
+  const say = (t) => { $('status').textContent = t; };
+  $('copy').addEventListener('click', async () => {
+    const html = signature(LIVE);
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([$('preview').innerText], { type: 'text/plain' }),
+      })]);
+      say('Kopiert. Jetzt in Outlook in das Signaturfeld einfügen.');
+    } catch {
+      // Fallback: select the rendered preview (with live image URLs) and use execCommand.
+      const box = document.createElement('div');
+      box.innerHTML = html; box.style.position = 'fixed'; box.style.left = '-9999px';
+      document.body.append(box);
+      const r = document.createRange(); r.selectNodeContents(box);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      const ok = document.execCommand('copy'); s.removeAllRanges(); box.remove();
+      say(ok ? 'Kopiert. Jetzt in Outlook einfügen.' : 'Kopieren nicht möglich – bitte die Vorschau markieren und Strg+C drücken.');
+    }
+  });
+  $('download').addEventListener('click', () => {
+    const doc = `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Nobil Solar</title></head><body>${signature(LIVE)}</body></html>`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([doc], { type: 'text/html' }));
+    a.download = 'Nobil Solar.htm'; a.click(); URL.revokeObjectURL(a.href);
+    say('Datei gespeichert. Klassisches Outlook: nach %APPDATA%\\Microsoft\\Signatures kopieren.');
+  });
+</script>
+</body>
+</html>

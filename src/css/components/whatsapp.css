@@ -1,0 +1,27 @@
+/*
+ * Click-to-Chat floating WhatsApp button (plugin, WordPress only; kept — user 2026-10-26). The plugin writes inline styles and
+ * unlayered CSS, hence !important. Phones: smaller (48 px, still ≥ 44 px touch target), in the corner with the page gutter, and gone while
+ * the consent banner is open (it covered its buttons; the menu drawer is a modal <dialog> and lies above it anyway).
+ * Every viewport: a clear floating shadow (user 2026-10-27; replaces the plugin's flat grey halo); not over the first section — it fades in once the visitor scrolls past the hero (.is-at-hero, module header;
+ * without JS the class never appears and the button simply shows).
+ */
+#ht-ctc-chat { transition: opacity var(--dur-quick) var(--ease), visibility var(--dur-quick) var(--ease) !important; }
+#ht-ctc-chat .ht_ctc_padding { box-shadow: var(--shadow-float) !important; }
+
+.is-at-hero #ht-ctc-chat {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 47.99rem) {
+  #ht-ctc-chat {
+    right: var(--space-2) !important;
+    bottom: var(--space-2) !important;
+
+    & .ht_ctc_padding { padding: 0.625rem !important; }
+    & svg { width: 1.75rem !important; height: 1.75rem !important; }
+  }
+}
+
+body:has(#consent:not([hidden])) #ht-ctc-chat { display: none !important; }

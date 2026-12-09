@@ -1,0 +1,45 @@
+/*
+ * Line tabs (module tabs.js — ARIA tablist, arrow keys, Home/End). A 2 px top line per tab, the active one orange.
+ * Without JS the tab list is hidden and every panel is shown, one after the other.
+ *   .tabs--compact  phones show only the lines (labels stay for screen readers) — for many short items
+ */
+.tabs__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.tabs:not(.is-enhanced) .tabs__list { display: none; }
+
+.tabs__tab {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  width: 100%;
+  min-height: var(--control-h);
+  padding: var(--space-2) var(--space-1) 0 0;
+  border: 0;
+  border-top: var(--line-active) solid var(--color-line);
+  color: var(--color-ink);
+  background: none;
+  text-align: left;
+  transition: border-color var(--dur) var(--ease);
+
+  & .tabs__name { font-size: var(--text-s); line-height: var(--leading-l); }
+  & .tabs__meta { font-size: var(--text-xs); color: var(--color-muted); }
+  &:hover { border-top-color: var(--color-ink); }
+  &[aria-selected="true"] { border-top-color: var(--color-accent); }
+}
+
+.tabs__panel[hidden] { display: none; }
+.tabs.is-enhanced .tabs__panel:not([hidden]) { animation: detail-in var(--dur) var(--ease) both; }
+.tabs:not(.is-enhanced) .tabs__panel + .tabs__panel { margin-top: var(--space-4); }
+
+@media (max-width: 47.99rem) {
+  .tabs--compact .tabs__tab { padding: 0; }
+  .tabs--compact :is(.tabs__name, .tabs__meta) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

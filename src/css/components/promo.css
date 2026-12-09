@@ -1,0 +1,388 @@
+/*
+ * Year-end promo window (module promo, tools/proto/promo.mjs, 2026-11-26). Same language as the consent banner: light, square
+ * corners, the hero panel's shadow, the orange line on top. Products as cut-outs on the quiet surface field.
+ *   .promo--card   non-blocking: phones across the bottom (compact: small product strip, no list), from tablets a card bottom right
+ *   .promo--modal  centred window over a backdrop; from tablets products left, text right
+ * Card styles (2026-11-26, to choose): .promo--dark „Sieben" (graphite via .on-dark, huge 7 + sun dot) · .promo--days „Tage"
+ * (the 7 days rise like a bar chart, day 7 = the sun) · .promo--stage „Bühne" (products large on white, soft floor shadow).
+ * The 7-day bar fills day by day on open (transform only). Reduced motion → everything shown at once, no movement.
+ */
+.promo {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: var(--line-active) solid var(--color-accent);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-panel);
+
+  /* a slow, soft entrance (user 2026-11-26: „te sperie“): rises and fades in over --dur-long */
+  &[open] { display: grid; animation: promo-in var(--dur-long) var(--ease) both; }
+  &::backdrop { background: var(--backdrop); }
+}
+
+@keyframes promo-in {
+  from { opacity: 0; transform: translateY(var(--space-4)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo[open] { animation: none; }
+}
+
+/* ---------- products: three cut-outs side by side ---------- */
+.promo__media {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr 1fr;
+  align-items: end;
+  gap: var(--space-2);
+  padding: var(--space-3) calc(var(--control-h-s) + var(--space-2)) var(--space-2) var(--space-3); /* right: room for the close button */
+  background: var(--color-surface);
+
+  & picture { display: block; }
+  & img { display: block; width: 100%; height: 100%; max-height: 9rem; object-fit: contain; mix-blend-mode: multiply; }
+}
+
+.promo__body { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-3); }
+
+.promo__title {
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-l);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.promo__text,
+.promo__note { margin: 0; font-size: var(--text-s); line-height: var(--leading-s); color: var(--color-muted); }
+.promo__note { font-size: var(--text-xs); }
+
+.promo__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+  color: var(--color-muted);
+
+  & li { display: flex; gap: var(--space-1); align-items: start; }
+  & .icon { flex: none; width: var(--icon-s); height: var(--icon-s); margin-top: 0.15em; color: var(--color-accent-strong); }
+  & li > span { color: var(--color-ink); }
+  & small { display: block; font-size: var(--text-xs); color: var(--color-muted); }
+}
+
+.promo__actions {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+
+  & .btn .icon { transition: transform var(--dur) var(--ease); }
+  & .btn:hover .icon { transform: translateX(0.2em); }
+}
+
+/* the phone stays reachable, but quietly — the header carries it too */
+.promo__call {
+  margin: 0;
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+  color: var(--color-muted);
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: var(--target-min);
+    color: var(--color-ink);
+    font-weight: var(--weight-medium);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  & .icon { width: var(--icon-s); height: var(--icon-s); }
+}
+
+/* trust row: approved site claims only */
+.promo__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: var(--space-2) 0 0;
+  list-style: none;
+  border-top: var(--hairline) solid var(--color-line);
+  font-size: var(--text-xs);
+  line-height: var(--leading-s);
+  color: var(--color-muted);
+
+  & li { display: inline-flex; align-items: center; gap: 0.3em; }
+  & strong { font-weight: var(--weight-medium); color: var(--color-ink); }
+  & .icon { width: var(--icon-s); height: var(--icon-s); color: var(--color-accent-strong); }
+}
+
+.promo__close {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  background: var(--color-bg);
+}
+
+
+/* ---------- key figure „7 Tage" (dark) ---------- */
+.promo__head { display: grid; gap: var(--space-2); }
+.promo__num { display: none; }
+
+/* ---------- the 7-day bar ---------- */
+.promo__days { display: grid; gap: var(--space-1); }
+
+.promo__bar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--hairline);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li { position: relative; height: var(--space-1); overflow: hidden; background: var(--color-line); }
+  & li::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+    transform-origin: left;
+    animation: promo-day var(--dur-quick) var(--ease) both;
+    animation-delay: calc(var(--dur-long) * 0.6 + var(--dur-step) * var(--i)); /* after the card has settled */
+  }
+  & li:last-child::after { background: var(--color-accent); }
+}
+
+@keyframes promo-day {
+  from { transform: scaleX(0); }
+}
+
+.promo__ends {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: var(--leading-s);
+  color: var(--color-muted);
+
+  & span:last-child { color: var(--color-ink); font-weight: var(--weight-medium); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo__bar li::after { animation: none; }
+}
+
+/* ---------- card: phones across the bottom, the page stays usable ---------- */
+.promo--card {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-overlay);
+  width: 100%;
+  box-shadow: var(--shadow-sheet); /* user 2026-11-27: white card on a white page needs a visible edge */
+  max-height: 80svh;
+  overflow-y: auto;
+
+  & .promo__list,
+  & .promo__text { display: none; } /* phones: short — products, title, 7-day bar, button and trust carry it */
+}
+
+@media (min-width: 48rem) {
+  .promo--card {
+    inset: auto var(--space-3) var(--space-3) auto; /* right: on the left it covered the hero headline (review 2026-11-26) */
+    box-shadow: var(--shadow-card-float);
+    width: 26rem;
+    max-height: calc(100svh - var(--space-3) * 2);
+
+    & .promo__media { display: grid; }
+    & .promo__list { display: grid; }
+    & .promo__text { display: block; }
+    & .promo__media img { max-height: 9rem; }
+  }
+}
+
+/* ---------- modal: centred window ---------- */
+.promo--modal {
+  width: min(100% - var(--gutter) * 2, 54rem);
+  max-height: calc(100svh - var(--space-4));
+  margin: auto;
+  overflow-y: auto;
+}
+
+@media (min-width: 48rem) {
+  .promo--modal {
+    grid-template-columns: 2fr 3fr;
+
+    & .promo__media { grid-template-columns: 1fr 1fr; align-content: center; padding: var(--space-4) var(--space-3); }
+    & .promo__media img { max-height: 13rem; }
+    & .promo__media picture:first-child { grid-row: span 2; }
+    & .promo__body { padding: var(--space-4); }
+    & .promo__title { font-size: var(--text-h3); line-height: var(--leading-h3); }
+  }
+}
+
+/* ---------- style A „Sieben": graphite card, the 7 as the picture ---------- */
+.promo--dark {
+  border-top-color: var(--color-accent);
+
+  & .promo__media {
+    /* a light island: the cut-outs have white edges that would show on graphite */
+    background: radial-gradient(75% 110% at 50% 100%, var(--glow-pin), transparent 70%), var(--color-surface-light);
+  }
+  & .promo__head { grid-template-columns: auto 1fr; align-items: end; gap: var(--space-3); }
+  & .promo__num {
+    display: grid;
+    margin: 0;
+    font-size: var(--text-num);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-num);
+    letter-spacing: -0.04em;
+  }
+  & .promo__unit {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: var(--text-s);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0;
+    line-height: var(--leading-s);
+
+    &::before { content: ""; width: 0.5em; height: 0.5em; border-radius: var(--radius-round); background: var(--color-accent); }
+  }
+  & .promo__bar li:not(:last-child)::after { background: var(--color-ink); }
+}
+
+/* ---------- style B „Tage": the days rise like a bar chart, the 7th is the sun ---------- */
+.promo--days {
+  & .promo__bar {
+    align-items: end;
+    gap: var(--space-1);
+    height: calc(var(--space-4) * 1.6);
+
+    & li {
+      height: calc(28% + var(--i) * 10%);
+      overflow: visible;
+      background: none;
+    }
+    & li::after {
+      transform-origin: bottom;
+      animation-name: promo-rise;
+    }
+    & li:last-child::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + var(--space-1));
+      width: var(--space-2);
+      height: var(--space-2);
+      border-radius: var(--radius-round);
+      background: var(--color-accent);
+      box-shadow: 0 0 0 var(--space-1) var(--glow-sun);
+      transform: translateX(-50%);
+      animation: promo-sun var(--dur) var(--ease) both;
+      animation-delay: calc(var(--dur) * 0.4 + var(--dur-step) * 8);
+    }
+  }
+  & .promo__media { padding-block: var(--space-2); }
+  & .promo__media img { max-height: 4.5rem; }
+}
+
+@keyframes promo-rise {
+  from { transform: scaleY(0); }
+}
+
+@keyframes promo-sun {
+  from { opacity: 0; transform: translate(-50%, 50%) scale(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo--days .promo__bar li:last-child::before { animation: none; }
+}
+
+/* ---------- style C „Bühne": the products large on white ---------- */
+.promo--stage {
+  /* white field (user 2026-11-26: less orange): the products carry the picture, a soft floor shadow grounds them */
+  & .promo__media {
+    position: relative;
+    align-items: end;
+    padding-top: var(--space-4);
+    background: radial-gradient(70% 14% at 50% 88%, var(--shadow-floor), transparent 72%), var(--color-bg);
+    border-bottom: var(--hairline) solid var(--color-line);
+  }
+  & .promo__media { grid-template-columns: 1fr 1fr 1fr; justify-items: center; }
+  & .promo__media img { max-height: 7rem; }
+  & .promo__media picture:first-child img { mix-blend-mode: multiply; } /* AIKO: opaque white background */
+  /* Sigenergy: transparent cut-outs — a soft shadow gives the white devices an edge on white */
+  & .promo__media picture:not(:first-child) img { mix-blend-mode: normal; filter: drop-shadow(0 var(--space-1) var(--space-2) var(--shadow-obj-color)); }
+  & .promo__title { font-size: var(--text-h3); line-height: var(--leading-h3); }
+}
+
+@media (min-width: 48rem) {
+  .promo--card.promo--stage { width: 32rem; }
+  .promo--stage .promo__body { padding: var(--space-3) var(--space-4); }
+  .promo--card.promo--stage .promo__text { display: none; } /* the benefit list says it — keeps the card below the header */
+  .promo--stage .promo__media { padding-top: var(--space-3); }
+  .promo--stage .promo__media img { max-height: 10rem; }
+  .promo--dark .promo__media img { max-height: 8rem; }
+}
+
+/* tablets: the vertical card without the list stays below the header */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .promo--card.promo--stage .promo__list { display: none; }
+}
+
+/* wide screens: products left, text right — the tall card reached above the header (review 2026-11-26) */
+@media (min-width: 64rem) {
+  .promo--card.promo--stage {
+    grid-template-columns: 17rem 1fr;
+    width: 50rem;
+
+    & .promo__media {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      align-content: center;
+      align-items: end;
+      justify-items: center;
+      gap: var(--space-3) var(--space-2);
+      padding: var(--space-4) var(--space-3);
+      background: radial-gradient(80% 8% at 50% 84%, var(--shadow-floor), transparent 72%), var(--color-bg);
+      border-bottom: 0;
+      border-right: var(--hairline) solid var(--color-line);
+    }
+    /* the module large on top, Gateway and SigenStor side by side below it */
+    & .promo__media picture:nth-child(1) { grid-column: 1 / -1; }
+    & .promo__media img { max-height: 10rem; }
+    & .promo__media picture:first-child img { max-height: 15rem; }
+    & .promo__body { gap: var(--space-2); padding: var(--space-3) calc(var(--control-h-s) + var(--space-3)) var(--space-3) var(--space-4); }
+    & .promo__list { grid-template-columns: 1fr 1fr; gap: var(--space-2) var(--space-3); } /* 2 × 2 benefits: half the height */
+  }
+}
+
+/* phones: everything a size smaller so the products fit too (user 2026-11-26). At the end + .promo.promo--card so it beats the
+   style rules above (the „Bühne“ title and picture sizes). */
+@media (max-width: 47.99rem) {
+  .promo.promo--card {
+    & .promo__media { gap: var(--space-1); padding: var(--space-2) calc(var(--control-h-s) + var(--space-2)) var(--space-1) var(--space-3); }
+    & .promo__media img { max-height: 4.5rem; }
+    & .promo__body { gap: var(--space-1); padding: var(--space-2) var(--space-3) var(--space-3); }
+    & .promo__title { font-size: var(--text-m); line-height: var(--leading-s); }
+    & .promo__days { gap: 0.25rem; padding-block: 0.25rem; }
+    & .promo__bar li { height: 0.375rem; }
+    & .promo__actions { justify-items: stretch; gap: 0; padding-top: 0.25rem; }
+    & .promo__actions .btn { min-height: var(--control-h-s); }
+    & .promo__call { font-size: var(--text-xs); text-align: center; }
+    & .promo__trust { gap: 0.25rem var(--space-2); padding-top: var(--space-1); }
+  }
+}
+
+/* product sets: only one is shown (prototype carries both, ?set= switches) — beats every layout rule above */
+.promo.promo [data-set][hidden] { display: none; }
+
+/* the floating WhatsApp button would sit on the card (bottom right on every viewport) */
+body:has(#promo[open]) #ht-ctc-chat { display: none !important; }

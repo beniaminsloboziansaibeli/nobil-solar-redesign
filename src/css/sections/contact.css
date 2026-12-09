@@ -1,0 +1,278 @@
+/*
+ * Kontakt + Vielen Dank (task 3.4). Kontakt top: A „Zweispaltig" (ways as rows left, form panel right) or B „Wege zuerst"
+ * (three big ways, form below). „So finden Sie uns": two addresses + the region dot map with the Augsburg sun (no embed).
+ * The form itself is the shared .form from the contact panel (home.mjs contactForm).
+ */
+.contact-top {
+  container-type: inline-size;
+  padding-top: var(--space-4);
+}
+
+.contact-top__text {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  justify-items: start;
+}
+
+.contact-top__title { margin: 0; }
+.contact-top__lead { max-width: var(--measure); margin: 0; font-size: var(--text-l); line-height: var(--leading-l); color: var(--color-muted); }
+
+.contact-top__hours {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--text-s);
+  color: var(--color-muted);
+
+  & .icon { flex: none; width: var(--icon-s); height: var(--icon-s); }
+}
+
+.contact-top__form {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+
+  & h2 { margin: 0; font-size: var(--text-h3); font-weight: var(--weight-regular); }
+  & > p { margin: 0; max-width: var(--measure); color: var(--color-muted); }
+  & .form { margin-top: var(--space-1); }
+}
+
+/* ---------- A „Zweispaltig" ---------- */
+.contact-top__grid {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@container (min-width: 60rem) {
+  .contact-top__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+}
+
+.contact-ways {
+  justify-self: stretch;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--hairline) solid var(--color-line-strong);
+
+  & li { border-bottom: var(--hairline) solid var(--color-line-strong); }
+}
+
+.contact-ways__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-3);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+
+  &:hover { color: var(--color-accent-text); }
+}
+
+.contact-ways__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-muted);
+
+  & .icon { width: var(--icon-s); height: var(--icon-s); }
+}
+
+.contact-ways__value {
+  font-size: var(--text-l);
+  line-height: var(--leading-l);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- B „Wege zuerst" ---------- */
+.contact-big {
+  display: grid;
+  gap: 0 var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 48rem) { .contact-big { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.contact-big__item {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-top: var(--hairline) solid var(--color-line-strong);
+  color: var(--color-ink);
+  text-decoration: none;
+
+  & .icon-btn { margin-bottom: var(--space-1); }
+  &:hover .contact-big__value { color: var(--color-accent-text); }
+}
+
+.contact-big__label { font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+
+.contact-big__value {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-num);
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease);
+
+  & span { white-space: nowrap; } /* the e-mail breaks after „@" only, never at the hyphen */
+}
+
+.contact-big__note { font-size: var(--text-s); color: var(--color-muted); }
+
+.contact-top__below { margin-top: var(--space-5); align-items: start; }
+.contact-top--b .contact-top__hours { align-self: start; padding-top: var(--space-2); }
+
+/* ---------- So finden Sie uns ---------- */
+.standorte { align-items: center; }
+
+.standorte__text {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+
+  & h2 { margin: 0; }
+  & > p { margin: 0; color: var(--color-muted); }
+}
+
+.standorte__address {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--color-line);
+  font-style: normal;
+  color: var(--color-muted);
+
+  & strong { font-weight: var(--weight-medium); color: var(--color-ink); }
+}
+
+.standorte__meta { font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.standorte__text .standorte__note { font-size: var(--text-xs); }
+
+/* the HQ sun is a plain marker here (no panel to open) */
+.standorte .region-map__hq { cursor: default; }
+
+/* ---------- Vielen Dank ---------- */
+.thanks__head {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding-bottom: var(--space-5);
+}
+
+/* the logo dot as the sun, with a check — round like every sun on the site */
+.thanks__sun {
+  display: grid;
+  place-items: center;
+  width: calc(var(--sun) * 2);
+  height: calc(var(--sun) * 2);
+  border-radius: var(--radius-round);
+  color: var(--color-on-dark);
+  background: var(--color-accent-strong);
+  box-shadow: 0 0 0 0.6rem var(--glow-sun);
+
+  & .icon { width: var(--icon); height: var(--icon); }
+}
+
+.thanks__title { max-width: 16ch; margin: 0; }
+.thanks__lead { max-width: var(--measure); margin: 0; font-size: var(--text-l); line-height: var(--leading-l); color: var(--color-muted); }
+
+.thanks__body {
+  display: grid;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--hairline) solid var(--color-line);
+}
+
+@container (min-width: 60rem) {
+  .thanks__body { grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); column-gap: var(--space-5); }
+}
+
+.thanks__h2 { margin: 0 0 var(--space-3); font-size: var(--text-l); line-height: var(--leading-l); letter-spacing: 0; font-weight: var(--weight-medium); }
+
+.thanks__steps {
+  & p { margin: 0; font-size: var(--text-s); line-height: var(--leading-s); color: var(--color-muted); }
+}
+
+@container (min-width: 40rem) { .thanks__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.thanks__call {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  justify-items: start;
+
+  & .thanks__h2 { margin: 0; }
+  & p { margin: 0; color: var(--color-muted); }
+}
+
+.thanks__more {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 36rem;
+  margin-top: var(--space-5);
+
+  & .eyebrow { margin: 0; }
+}
+
+/* ---------- C „Dunkel + Panel": the text cell is the graphite band (painted full-bleed), the panel hangs over it ---------- */
+.contact-top--c { padding-top: 0; }
+
+.contact-c__grid { display: grid; align-items: start; }
+
+.contact-c__band {
+  padding-block: var(--space-5) calc(var(--space-5) + var(--space-4));
+  border-image: conic-gradient(var(--color-graphite) 0 0) fill 0 / / 0 100vw; /* full-bleed band, no scroll overflow */
+}
+
+.contact-c__panel {
+  position: relative;
+  margin-top: calc(var(--space-4) * -1);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-panel);
+}
+
+@container (min-width: 60rem) {
+  .contact-c__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--space-5); }
+  .contact-c__band { padding-block: var(--space-5); }
+  .contact-c__panel { grid-column: 2; grid-row: 1; margin-top: var(--space-5); }
+}
+
+/* ---------- D „Karte dunkel": graphite band with intro, ways and the glowing map; form + addresses on white below ---------- */
+.contact-top--d { padding-top: 0; }
+.contact-d__band { padding-block: var(--space-5); }
+
+.contact-d__grid {
+  display: grid;
+  gap: var(--space-4) var(--space-5);
+  align-items: center;
+}
+
+@container (min-width: 60rem) {
+  .contact-d__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+.contact-d__band .region-map__hq { box-shadow: 0 0 0 0.6rem var(--glow-pin), 0 0 0 1.6rem var(--glow-sun), 0 0 4rem 2rem var(--glow-sun); }
+.contact-d__h { margin: 0; font-size: var(--text-h3); font-weight: var(--weight-regular); }
+.contact-d__below { align-items: start; }
+
+/* ---------- Vielen Dank B „Dunkel": the head on a graphite band, the sun glows ---------- */
+.thanks--dark { padding-top: 0; }
+.thanks__band { padding-block: var(--space-5); }
+.thanks--dark .thanks__head { padding-bottom: 0; }
+.thanks--dark .thanks__body { margin-top: var(--section-space); padding-top: 0; border-top: 0; }
+.thanks__band .thanks__sun { box-shadow: 0 0 0 0.6rem var(--glow-pin), 0 0 0 1.6rem var(--glow-sun), 0 0 4rem 2rem var(--glow-sun); }

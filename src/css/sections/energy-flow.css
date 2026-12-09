@@ -1,0 +1,630 @@
+/*
+ * Energy flow — the service pages' wow (DESIGN §7c, idea bank #1 + #2): the Home house through one day. Each stop
+ * (Mittags, Nachmittags, Abends, Stromausfall) switches which flows run, where the sun stands, the evening light and
+ * the grid. Module energyflow sets [data-sun] / [data-grid-off] on .ef and .is-on on the flow paths.
+ *   .ef--scroll  A: the stage stays (sticky) while the stops scroll past — the stop in the middle is active
+ *   .ef--tabs    B: four time-of-day buttons, one stop visible
+ * Without JS: stage shows stop 1, every stop is listed. Reduced motion: no transitions, no dash animation.
+ */
+.ef { container-type: inline-size; }
+
+.ef__body {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@container (min-width: 60rem) {
+  .ef__body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-5); }
+}
+
+/* ---------- stage ---------- */
+.ef__stage {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  background: var(--ef-sky-day);
+  transition: background-color var(--dur-long) var(--ease);
+}
+
+.ef__art { position: relative; max-width: 34rem; margin-inline: auto; }
+
+.ef-scene {
+  display: block;
+
+  & .ef-sun { transform: translate(112px, 18px); transition: transform var(--dur-long) var(--ease), opacity var(--dur-long) var(--ease); }
+  & .ef-sun__core { fill: var(--color-accent); }
+  & .ef-sun__halo { fill: var(--glow-sun); }
+  & .ef-mast { fill: none; stroke: var(--ill-line); stroke-width: 2; stroke-linecap: round; transition: opacity var(--dur) var(--ease); }
+  & .ef-cut { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity var(--dur) var(--ease); }
+  & .ef-led { fill: var(--color-accent); }
+  & .dt { transition: fill var(--dur-long) var(--ease); }
+}
+
+.ef-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  white-space: nowrap;
+  color: var(--color-muted);
+  pointer-events: none;
+  transition: color var(--dur-long) var(--ease);
+}
+
+.ef-clock {
+  position: absolute;
+  inset: var(--space-2) auto auto var(--space-3);
+  margin: 0;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-muted);
+  z-index: 1;
+  transition: color var(--dur-long) var(--ease);
+
+  & span:not(.is-active) { display: none; }
+}
+
+/* flows: only the ones of the active stop run (both houses) */
+.ef .ef-flow { opacity: 0; transition: opacity var(--dur) var(--ease); }
+.ef .ef-flow.is-on { opacity: 1; }
+.ef .ef-flow:not(.is-on) { animation-play-state: paused; } /* hidden dashes: no repaint per frame (3c.3, phones) */
+
+/* sun positions: afternoon low on the right, evening below the horizon */
+.ef[data-sun="low"] .ef-sun { transform: translate(350px, 70px); }
+.ef[data-sun="down"] .ef-sun { transform: translate(390px, 150px); opacity: 0; }
+
+/* evening light: dark sky, windows lit, labels light */
+.ef[data-sun="down"] {
+  & .ef__stage:not(.ef__stage--v2) { background: var(--ef-sky-night); }
+  & .ef-scene .dt { fill: var(--ill-window-lit); }
+  & :is(.ef-label, .ef-clock) { color: var(--color-on-dark-muted); }
+}
+
+/* power cut: the mast fades, a cross on the line */
+.ef[data-grid-off] {
+  & .ef-mast { opacity: 0.35; }
+  & .ef-cut { opacity: 1; }
+}
+
+/* ---------- stops ---------- */
+.ef__stops {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ef-stop {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  align-content: center;
+  & h3 { margin: 0; transition: color var(--dur) var(--ease); }
+  & p { margin: 0; max-width: var(--measure); color: var(--color-muted); }
+}
+
+.ef-stop[hidden] { display: none; } /* tabs: one stop at a time (display: grid above would override [hidden]) */
+
+.ef-stop__meta { font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-accent-text); transition: color var(--dur) var(--ease); }
+.ef-stop__n { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+.ef-stop__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+  color: var(--color-muted);
+
+  & li::marker { color: var(--color-accent); }
+}
+
+/* ---------- A „Scroll": sticky stage, tall stops, the active one in full ink ---------- */
+.ef--scroll.is-enhanced {
+  & .ef__stage { position: sticky; top: var(--header-h); }
+  & .ef__stops { gap: 0; }
+  & .ef-stop { min-height: 55svh; padding-block: var(--space-4); }
+  /* inactive stops stay readable (audit 2026-10-25: 30 % opacity failed contrast) — only the heading and the eyebrow step
+     back to the muted colour, the active stop is in full ink + orange */
+  & .ef-stop:not(.is-active) :is(h3, .ef-stop__meta) { color: var(--color-muted); }
+}
+
+/* phones: a compact stage pinned under the header, the text scrolls below it */
+@container (max-width: 59.99rem) {
+  .ef--scroll.is-enhanced {
+    & .ef__body { gap: 0; }
+    & .ef__stage { padding: var(--space-3) var(--space-2) var(--space-2); margin-inline: calc(var(--gutter) * -1); }
+    & .ef__art { max-width: min(100%, 22rem, 40svh * 400 / 350); }
+    & .ef-stop { min-height: 45svh; }
+  }
+}
+
+@container (min-width: 60rem) {
+  .ef--scroll.is-enhanced .ef__stage { top: calc(var(--header-h) + var(--space-4)); }
+  .ef--scroll.is-enhanced .ef-stop { min-height: 70svh; }
+}
+
+/* ---------- B „Tageszeiten": four buttons, one stop ---------- */
+.ef__picks { display: none; }
+
+.ef--tabs.is-enhanced {
+  & .ef__side { display: grid; gap: var(--space-4); align-content: start; }
+  & .ef__picks {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: var(--hairline) solid var(--color-line);
+  }
+}
+
+.ef__pick {
+  min-height: var(--control-h);
+  margin-bottom: calc(var(--hairline) * -1);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-bottom: var(--line-active) solid transparent;
+  font: inherit;
+  font-size: var(--text-s);
+  color: var(--color-muted);
+  background: none;
+  cursor: pointer;
+
+  &:hover { color: var(--color-ink); }
+  &[aria-pressed="true"] { color: var(--color-ink); border-bottom-color: var(--color-ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ef :is(.ef__stage, .ef-sun, .ef-mast, .ef-cut, .dt, .ef-flow, .ef-label, .ef-clock, .ef-stop) { transition: none; }
+}
+
+/* ---------- house v2: warm sky, the logo dot as a soft sun, evening = the house lights up ---------- */
+.ef__stage--v2 {
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(var(--ef-sky-top), var(--ef-sky-day) 70%);
+  padding-top: var(--space-5);
+}
+
+.ef__sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  /* night layer fades in over the day gradient (gradients themselves cannot transition) */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--ef-sky-night-top), var(--ef-sky-night) 70%);
+    opacity: 0;
+    transition: opacity var(--dur-long) var(--ease);
+  }
+}
+
+.ef__sun {
+  position: absolute;
+  left: 18%;
+  top: 4%;
+  width: clamp(5rem, 14cqi, 9rem);
+  aspect-ratio: 1;
+  border-radius: var(--radius-round);
+  background: radial-gradient(circle, var(--color-accent) 0 28%, var(--glow-pin) 42%, var(--glow-sun) 58%, transparent 72%);
+  transition: transform var(--dur-long) var(--ease), opacity var(--dur-long) var(--ease);
+}
+
+.ef[data-sun="low"] .ef__sun { transform: translate(250%, 60%) scale(0.85); }
+.ef[data-sun="down"] .ef__sun { transform: translate(330%, 180%) scale(0.7); opacity: 0; }
+
+.ef[data-sun="down"] {
+  & .ef__sky::before { opacity: 1; }
+  & :is(.glass, .glass-side) { fill: var(--ill-window-lit); }
+  & .ill2 :is(.glass, .glass-side) { filter: drop-shadow(0 0 4px var(--glow-pin)); }
+
+  /* the illustration's own tokens switch to the evening set (fills transition, see below) */
+  & .ill2 {
+    --ill-top: var(--ill-night-top);
+    --ill-left: var(--ill-night-left);
+    --ill-right: var(--ill-night-right);
+    --ill-wall-shade: var(--ill-night-shade);
+    --ill-plinth-side: var(--ill-night-plinth);
+    --ill-ground: var(--ill-night-ground);
+    --ill-ground-side: var(--ill-night-ground-side);
+    --ill-paving: var(--ill-night-paving);
+    --ill-green: var(--ill-night-green);
+    --ill-green-dark: var(--ill-night-green-dark);
+    --ill-green-light: var(--ill-night-green-light);
+    --ill2-wall: var(--ill-night-top);
+    --ill2-wall-side: var(--ill-night-shade);
+    --ill2-timber: var(--ill-night-right);
+    --ill2-plate: var(--ill-night-ground);
+    --ill2-plate-front: var(--ill-night-ground-side);
+    --ill2-plate-side: var(--ill-night-ground-side);
+    --ill2-drive: var(--ill-night-paving);
+  }
+}
+
+.ef[data-grid-off] .ill2 .cut { opacity: 1; }
+.ef[data-grid-off] .ill2 .duct-grid { opacity: 0.3; }
+
+.ill2 :is(polygon, circle, ellipse) { transition: fill var(--dur-long) var(--ease), opacity var(--dur) var(--ease); }
+.ill2 .cut { transition: opacity var(--dur) var(--ease); }
+
+/* 3D house (module house3d): the canvas covers the stage; the SVG house stays underneath as poster until it is ready */
+.ef__3d {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--dur-long) var(--ease);
+
+  & canvas { display: block; width: 100%; height: 100%; }
+}
+
+.ef__stage.is-3d {
+  & .ef__3d { opacity: 1; }
+  & .ef__art { visibility: hidden; } /* keeps its size → no layout shift */
+}
+
+/* labels on the 3D house — module house3d moves each .ef3d-label to its point every frame (and sets --dx/--dy for C).
+   Only the components that carry energy in the active stop are shown. Three looks to choose from (user, 2026-10-10):
+     B „Nummern" (default)     bold numbered markers on the objects + a legend strip at the bottom
+     A „Adnotation"            dot on the object, hairline to a text column on the right (kept)
+     C „Kärtchen"              white cards with an angled leader line (first version, kept for comparison) */
+.ef3d-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+
+  &.is-active { opacity: 1; }
+  & > span { position: absolute; white-space: nowrap; }
+}
+
+.ef3d-legend { display: none; }
+
+/* ---------- A „Adnotation": callouts in a column on the right (layout in house-scene.js: --tx/--ty, --len/--ang) ---------- */
+:root[data-labels="annot"] .ef3d-label {
+  /* hairline from the point to the text */
+  &::before {
+    content: "";
+    position: absolute;
+    width: var(--len, 0);
+    height: var(--hairline);
+    background: var(--color-ink);
+    opacity: 0.5;
+    transform-origin: 0 50%;
+    transform: rotate(var(--ang, 0));
+  }
+
+  /* the point: a small sun dot with a light ring */
+  &::after {
+    content: "";
+    position: absolute;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: var(--radius-round);
+    background: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-bg);
+    transform: translate(-50%, -50%);
+  }
+
+  & > span {
+    transform: translate(var(--tx, 0px), calc(var(--ty, 0px) - 50%));
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-xs);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-ink);
+    text-shadow: 0 0 0.5rem var(--color-bg), 0 0 0.2rem var(--color-bg); /* halo instead of a box */
+    transition: color var(--dur-long) var(--ease);
+  }
+}
+
+:root[data-labels="annot"] .ef[data-sun="down"] .ef3d-label {
+  &::before { background: var(--color-on-dark); }
+  &::after { box-shadow: 0 0 0 2px var(--color-graphite); }
+  & > span { color: var(--color-on-dark); text-shadow: 0 0 0.5rem var(--color-graphite), 0 0 0.2rem var(--color-graphite); }
+}
+
+/* ---------- B „Nummern" (round 2, user 2026-10-10 „more visible"): bold numbered markers on the objects + a
+   legend strip along the bottom of the stage; a marker pulses once when its part becomes active ---------- */
+:root:not([data-labels="annot"], [data-labels="chip"]) {
+  & .ef3d-label {
+    &::after {
+      content: attr(data-n);
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: var(--radius-round);
+      font-size: var(--text-s);
+      font-weight: var(--weight-medium);
+      line-height: 1;
+      color: var(--color-on-dark);
+      background: var(--color-graphite);
+      box-shadow: 0 0 0 2px var(--color-bg), var(--shadow-1);
+      transform: translate(-50%, -50%);
+    }
+
+    /* one orange pulse when the part becomes active */
+    &::before {
+      content: "";
+      position: absolute;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: var(--radius-round);
+      box-shadow: 0 0 0 2px var(--color-accent);
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+    }
+    &.is-active::before { animation: ef3d-pulse 1.4s var(--ease) 0.2s 2; }
+
+    & > span { display: none; }
+  }
+
+  & .ef3d-legend {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-3);
+    width: max-content;
+    max-width: calc(100% - var(--space-3) * 2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-s);
+    line-height: var(--leading-s);
+    color: var(--color-ink);
+    transform: translateX(-50%);
+    transition: color var(--dur-long) var(--ease);
+
+    & li { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+    & li span {
+      display: grid;
+      place-items: center;
+      width: 1.375rem;
+      height: 1.375rem;
+      border-radius: var(--radius-round);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      color: var(--color-on-dark);
+      background: var(--color-graphite);
+    }
+  }
+
+  /* the legend is a plain list under the picture (overlaid, it hid the tech parts): the stage reserves room for two
+     rows, the 3D canvas ends above it */
+  & .ef .ef__stage--v2 { padding-bottom: calc(var(--space-2) * 2 + 3rem); }
+  & .ef__stage--v2 .ef__3d { bottom: calc(var(--space-2) + 3rem); }
+
+  /* evening: light markers, light legend text on the dark stage */
+  & .ef[data-sun="down"] .ef3d-label::after { color: var(--color-ink); background: var(--color-bg); box-shadow: 0 0 0 2px var(--color-graphite); }
+  & .ef[data-sun="down"] .ef3d-legend {
+    color: var(--color-on-dark);
+
+    & li span { color: var(--color-ink); background: var(--color-bg); }
+  }
+}
+
+/* phones/tablets: a compact two-column legend (three rows) */
+@container (max-width: 59.99rem) {
+  :root:not([data-labels="annot"], [data-labels="chip"]) {
+    & .ef .ef__stage--v2 { padding-bottom: calc(var(--space-2) * 2 + 3.75rem); }
+    & .ef__stage--v2 .ef__3d { bottom: calc(var(--space-2) + 3.75rem); }
+    & .ef3d-legend {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      justify-content: center;
+      gap: 0.25rem var(--space-3);
+      font-size: var(--text-xs);
+      line-height: var(--leading-xs);
+
+      & li { gap: 0.375rem; }
+      & li span { width: 1.125rem; height: 1.125rem; }
+    }
+    /* smaller markers: the tech parts sit close together at this size */
+    & .ef3d-label::before, & .ef3d-label::after { width: 1.5rem; height: 1.5rem; }
+    & .ef3d-label::after { font-size: var(--text-xs); }
+  }
+
+  .ef .ef2-marker { width: 1.5rem; height: 1.5rem; font-size: var(--text-xs); }
+}
+
+/* with JS only the parts of the active stop are listed / marked (without JS: all of them) */
+.ef.is-enhanced .ef3d-legend li:not(.is-active) { display: none; }
+
+/* numbered markers on the light SVG house (same look as the 3D markers) */
+.ef2-marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-round);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  color: var(--color-on-dark);
+  background: var(--color-graphite);
+  box-shadow: 0 0 0 2px var(--color-bg), var(--shadow-1);
+  transform: translate(-50%, -50%);
+  transition: opacity var(--dur) var(--ease);
+  pointer-events: none;
+
+  &::after { content: attr(data-n); }
+}
+
+.ef.is-enhanced .ef2-marker:not(.is-active) { opacity: 0; }
+.ef[data-sun="down"] .ef2-marker { color: var(--color-ink); background: var(--color-bg); box-shadow: 0 0 0 2px var(--color-graphite); }
+
+@keyframes ef3d-pulse {
+  from { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-labels="annot"], [data-labels="chip"]) .ef3d-label.is-active::before { animation: none; }
+}
+
+/* ---------- C „Kärtchen" (first version) ---------- */
+:root[data-labels="chip"] .ef3d-label {
+  &::before {
+    content: "";
+    position: absolute;
+    width: var(--len, 0);
+    height: var(--hairline);
+    background: var(--color-ink);
+    opacity: 0.45;
+    transform-origin: 0 50%;
+    transform: rotate(var(--ang, 0));
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: var(--radius-round);
+    background: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--glow-pin);
+    transform: translate(-50%, -50%);
+  }
+
+  & > span {
+    padding: 0.2em 0.6em;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--color-ink);
+    background: var(--color-bg);
+    box-shadow: var(--shadow-1);
+    transform: translate(calc(var(--dx, 0px) - 50%), calc(var(--dy, 0px) - 50%));
+  }
+}
+
+:root[data-labels="chip"] .ef[data-sun="down"] .ef3d-label > span { color: var(--color-on-dark); background: var(--color-graphite); }
+
+/* v2 labels: small chips so they stay readable on the house and in the evening */
+.ef__art--v2 .ef-label {
+  padding: 0.15em 0.55em;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-1);
+  transition: color var(--dur-long) var(--ease), background-color var(--dur-long) var(--ease);
+}
+
+.ef[data-sun="down"] .ef__art--v2 .ef-label { color: var(--color-on-dark); background: var(--color-graphite); }
+
+/* kombi: every view of the light house is in the DOM — <html data-hview> picks one (default: the first) */
+.ef__art--v2[data-view] + .ef__art--v2[data-view],
+:root[data-hview] .ef__art--v2[data-view] { display: none; }
+:is(:root[data-hview="low"] [data-view="low"], :root[data-hview="mid"] [data-view="mid"], :root[data-hview="iso"] [data-view="iso"]).ef__art--v2 { display: block; }
+
+@container (max-width: 59.99rem) {
+  .ef--scroll.is-enhanced .ef__art--v2 { max-width: min(100%, 36rem, 46svh * 1.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ef :is(.ef__sun, .ef__sky::before) { transition: none; }
+  .ill2 :is(polygon, circle, ellipse, .cut) { transition: none; }
+}
+
+/* ---------- Klimaanlage (task 3.10): the room's climate instead of the energy flow ----------
+ * One air layer per mood (cool | warm | fresh | dry | solar = data-sun of the active stop), cross-faded (opacity only);
+ * the indoor unit in the middle, three air streams below it in the mood's colour, the mood's name as a chip. */
+.ef--climate .ef__stage { padding: 0; background: var(--color-surface); overflow: hidden; }
+
+.ef-climate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
+  isolation: isolate;
+}
+
+.ef-climate__air {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--dur-long) var(--ease);
+}
+
+.ef-climate__air--cool { background: radial-gradient(80% 70% at 50% 30%, var(--climate-cool), var(--climate-cool-deep)); }
+.ef-climate__air--warm { background: radial-gradient(80% 70% at 50% 30%, var(--climate-warm), var(--climate-warm-deep)); }
+.ef-climate__air--fresh { background: radial-gradient(80% 70% at 50% 30%, var(--color-bg), var(--climate-fresh)); }
+.ef-climate__air--dry { background: radial-gradient(80% 70% at 50% 30%, var(--color-bg), var(--climate-dry)); }
+.ef-climate__air--solar { background: radial-gradient(60% 50% at 85% 10%, var(--glow-sun), transparent 70%), radial-gradient(80% 70% at 50% 30%, var(--color-bg), var(--climate-solar)); }
+
+.ef--climate:is(:not([data-sun]), [data-sun="cool"]) .ef-climate__air--cool,
+.ef--climate[data-sun="warm"] .ef-climate__air--warm,
+.ef--climate[data-sun="fresh"] .ef-climate__air--fresh,
+.ef--climate[data-sun="dry"] .ef-climate__air--dry,
+.ef--climate[data-sun="solar"] .ef-climate__air--solar { opacity: 1; }
+
+.ef-climate__unit {
+  width: 72%;
+  margin: 0 0 18%;
+  filter: drop-shadow(0 24px 24px var(--shadow-obj-color));
+
+  & img { width: 100%; height: auto; mix-blend-mode: multiply; }
+}
+
+.ef-climate__streams {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 10%;
+  overflow: visible;
+
+  & path {
+    fill: none;
+    stroke: var(--climate-stream-cool);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 6 10;
+    opacity: 0.8;
+    transition: stroke var(--dur-long) var(--ease), opacity var(--dur-long) var(--ease);
+    animation: ill-flow var(--dur-flow) linear infinite;
+  }
+}
+
+.ef--climate:is([data-sun="warm"], [data-sun="solar"]) .ef-climate__streams path { stroke: var(--climate-stream-warm); }
+.ef--climate:is([data-sun="fresh"], [data-sun="dry"]) .ef-climate__streams path { stroke: var(--color-line-strong); }
+
+.ef-climate__mode {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-3);
+  padding: 0.3rem 0.7rem;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-1);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.ef--climate:is(:not([data-sun]), [data-sun="cool"]) [data-mode="cool"],
+.ef--climate[data-sun="warm"] [data-mode="warm"],
+.ef--climate[data-sun="fresh"] [data-mode="fresh"],
+.ef--climate[data-sun="dry"] [data-mode="dry"],
+.ef--climate[data-sun="solar"] [data-mode="solar"] { opacity: 1; }
+
+.ef--climate .ef-clock { display: none; } /* the season is in the stop and in the chip */
+
+@media (prefers-reduced-motion: reduce) {
+  .ef-climate__streams path { animation: none; }
+  .ef-climate :is(.ef-climate__air, .ef-climate__mode) { transition: none; }
+}

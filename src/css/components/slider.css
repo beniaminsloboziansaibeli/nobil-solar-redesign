@@ -1,0 +1,120 @@
+/*
+ * Slider = a horizontal scroll-snap track (works by touch, trackpad, keyboard, without JS) + square arrows
+ * (module rail.js: scroll by one item, disabled at either end). Items are whatever goes inside (cards, quotes, photos).
+ *   --size  item width (default: 80 % on phones, a third from 48rem)
+ */
+.slider {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.slider__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--size, min(80%, 22rem));
+  gap: var(--space-2);
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 0 var(--gutter) var(--space-1);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  list-style: none;
+
+  &::-webkit-scrollbar { display: none; }
+  & > * { scroll-snap-align: start; }
+  &:focus-visible { outline-offset: calc(var(--focus-width) * -1); }
+}
+
+@container (min-width: 48rem) {
+  .slider__track {
+    grid-auto-columns: var(--size, calc((100% - 2 * var(--space-3)) / 3));
+    gap: var(--space-3);
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+
+.slider__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.slider__arrows { display: flex; gap: var(--space-1); }
+.slider__count { font-size: var(--text-s); font-variant-numeric: tabular-nums; color: var(--color-muted); }
+
+/* ---------- autoplay ---------- */
+.slider__progress {
+  position: relative;
+  flex: 1;
+  max-width: 12rem;
+  height: var(--line-active);
+  overflow: hidden;
+  background: var(--color-line);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+.slider.is-autoplaying.is-tick .slider__progress::after { animation: slider-progress var(--autoplay, 6s) linear infinite; }
+.slider:not(.is-autoplaying) .slider__progress { visibility: hidden; }
+
+@keyframes slider-progress {
+  to { transform: scaleX(1); }
+}
+
+.slider__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+/* pause / play: one icon visible at a time */
+[data-rail-toggle] {
+  & .icon:last-child { display: none; }
+  &[aria-pressed="true"] .icon:first-child { display: none; }
+  &[aria-pressed="true"] .icon:last-child { display: block; }
+}
+
+/* --peek: wide, landscape cards close together; the next one is cut at the edge — shows there is more */
+.slider--peek .slider__track {
+  grid-auto-columns: var(--size, 88%);
+  gap: var(--space-1);
+}
+
+@container (min-width: 48rem) {
+  .slider--peek .slider__track {
+    grid-auto-columns: var(--size, calc((100% - var(--space-2)) / 1.75));
+    gap: var(--space-2);
+  }
+}
+
+/* position dots (indicator, built by rail.js): small grey, the current one larger and orange */
+.slider__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: var(--space-3);
+
+  & span {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--radius-round);
+    background: var(--ill-right);
+    transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+
+  & span.is-active { background: var(--color-accent); transform: scale(1.5); }
+}

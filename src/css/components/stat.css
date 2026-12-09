@@ -1,0 +1,45 @@
+/*
+ * Key figures: big thin number + short label. <p class="stat"><span class="stat__value"><span data-count>600</span>+</span>
+ * <span class="stat__label">…</span></p>. The real number is in the HTML; module counter.js counts up once when it
+ * scrolls into view (skipped under prefers-reduced-motion).
+ */
+.stats {
+  display: grid;
+  gap: var(--space-4) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 36rem) {
+  .stats { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: var(--hairline) solid var(--color-line);
+}
+
+.stat__value {
+  font-size: var(--text-num);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-num);
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+
+  & small { font-size: 0.4em; letter-spacing: 0; color: var(--color-muted); }
+}
+
+.stat__label {
+  max-width: 22rem;
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+  color: var(--color-muted);
+}
+
+/* the counter reserves its final width (set by counter.js) so nothing moves while counting */
+.stat [data-count] { display: inline-block; }

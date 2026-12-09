@@ -1,0 +1,81 @@
+[
+ {
+  "page": "stromspeicher",
+  "q": "Welche Vorteile bietet ein Stromspeicher in Kombination mit einer Photovoltaikanlage?",
+  "a": [
+   "Mit einem Stromspeicher erhöhen Sie Ihren Anteil an selbstgenutztem Solarstrom deutlich und werden unabhängiger vom öffentlichen Stromnetz. Ihre Vorteile:",
+   "- bis zu 85 % Eigenverbrauch statt Einspeisung",
+   "- geringere Energiekosten durch Nutzung des eigenen PV-Stroms auch am Abend und in der Nacht",
+   "- Strompreis-Unabhängigkeit und Schutz vor steigenden Tarifen",
+   "- Notstrom-Optionen bei bestimmten Modellen",
+   "- optimierte Nutzung der PV-Anlage und höhere Rendite",
+   "- Beitrag zur nachhaltigen Energieversorgung",
+   "Ein Stromspeicher macht Ihre PV-Anlage effizienter und steigert langfristig Ihren finanziellen Vorteil."
+  ]
+ },
+ {
+  "page": "stromspeicher",
+  "q": "Wie finde ich die optimale Größe für meinen Stromspeicher?",
+  "a": [
+   "Die passende Speichergröße hängt von mehreren Faktoren ab:",
+   "- dem jährlichen Stromverbrauch",
+   "- der Leistung und Größe der PV-Anlage",
+   "- Ihrem Nutzungsverhalten und täglichen Energiebedarf",
+   "- der gewünschten Autarkiequote",
+   "Als Orientierung gilt:",
+   "- 3–6 kWh für kleine Haushalte",
+   "- 6–10 kWh für Familien oder Einfamilienhäuser",
+   "- >10 kWh für große Haushalte, Wärmepumpen oder E-Autos",
+   "Wir analysieren Ihre Verbrauchsdaten und ermitteln anschließend die wirtschaftlich optimale Speicherkapazität für Ihren Haushalt."
+  ]
+ },
+ {
+  "page": "stromspeicher",
+  "q": "Welche Förderungen und steuerlichen Vorteile gibt es für Stromspeicher?",
+  "a": [
+   "Für Stromspeicher gibt es je nach Wohnort verschiedene Förderungen und steuerliche Vorteile. Dazu zählen:",
+   "- 0 % Umsatzsteuer für PV-Anlagen inkl. Speicher auf oder an Wohngebäuden",
+   "- zinsgünstige Kredite der KfW (Programm 270) für PV-Anlagen und Speicher",
+   "- mögliche Programme von Ländern und Kommunen",
+   "Wir informieren Sie über aktuelle Förderangebote und unterstützen bei der Antragstellung."
+  ]
+ },
+ {
+  "page": "stromspeicher",
+  "q": "Ist der nachträgliche Einbau eines Stromspeichers bei einer bestehenden PV-Anlage möglich und sinnvoll?",
+  "a": [
+   "Ja, in den meisten Fällen kann ein Stromspeicher problemlos nachgerüstet werden. Das ist besonders sinnvoll, wenn:",
+   "- Sie Ihren Eigenverbrauch erhöhen möchten",
+   "- die Strompreise gestiegen sind",
+   "- Ihre PV-Anlage mehr Strom erzeugt, als Sie tagsüber verbrauchen",
+   "- zusätzliche Verbraucher wie E-Auto oder Wärmepumpe hinzukommen",
+   "Die Nachrüstung erfolgt entweder über einen AC-gekoppelten Speicher oder durch den Austausch des Wechselrichters gegen ein Hybridmodell. Wir prüfen Ihre bestehende Anlage und empfehlen die beste Nachrüstlösung."
+  ]
+ },
+ {
+  "page": "stromspeicher",
+  "q": "Wie lange hält ein moderner Stromspeicher und wann rechnet sich die Investition?",
+  "a": [
+   "Moderne Lithium-Ionen-Speicher haben eine Lebensdauer von 10 bis 15 Jahren und rund 6.000–10.000 Ladezyklen. Die meisten Hersteller bieten 10 Jahre Garantie.",
+   "Wirtschaftlich lohnt sich ein Speicher besonders dann, wenn:",
+   "- die PV-Anlage ausreichend Leistung erzeugt",
+   "- hohe Strompreise bestehen",
+   "- der Eigenverbrauch deutlich steigt",
+   "- Förderungen genutzt werden",
+   "Je nach Nutzung amortisiert sich ein Stromspeicher typischerweise innerhalb von 8 bis 12 Jahren."
+  ]
+ },
+ {
+  "page": "stromspeicher",
+  "q": "Welche Voraussetzungen und Anschlussbedingungen müssen für die Installation erfüllt sein?",
+  "a": [
+   "Für die Installation eines Stromspeichers sollten folgende Bedingungen erfüllt sein:",
+   "- ausreichend Platz im Hauswirtschaftsraum oder Keller",
+   "- passende PV-Anlage bzw. kompatibler Wechselrichter",
+   "- stabiler elektrischer Anschluss",
+   "- bei Nachrüstung ggf. Anpassung des Zählerschranks",
+   "- Einhaltung der Netzbetreiber-Vorgaben",
+   "Wir prüfen alle relevanten Punkte und sorgen für eine fachgerechte, sichere und normkonforme Installation."
+  ]
+ }
+]

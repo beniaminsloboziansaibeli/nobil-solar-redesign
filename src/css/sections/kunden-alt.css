@@ -1,0 +1,177 @@
+/*
+ * TEMPORARY — Kundenstimmen round 1 („Reel-Leiste" + „Bühne"), rejected by the user on 2026-10-07 but kept on
+ * richtung-ab.html as alternatives until the page is finally approved. Dark placeholder posters, square corners.
+ */
+
+[data-direction="ab"] {
+  --kd-poster: radial-gradient(18rem 14rem at 70% 12%, rgb(239 120 48 / 0.32), transparent 60%), linear-gradient(165deg, #3a3b42, #1f2024);
+  --kd-on-dark-muted: rgb(255 255 255 / 0.72);
+  --kd-reel: min(68vw, 16.5rem);
+}
+
+.kd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--d-space-2) var(--d-space-4);
+  margin-bottom: var(--d-space-4);
+}
+
+.kd-title {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-family: var(--d-font-display);
+  font-size: var(--d-size-xl);
+  font-weight: var(--d-heading-weight);
+  letter-spacing: var(--d-display-tracking);
+  line-height: 1.05;
+}
+
+.kd-rating {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--d-space-1);
+  margin: 0;
+  font-size: var(--d-size-xs);
+  color: var(--d-muted);
+
+  & .big { font-family: var(--d-font-display); font-size: var(--d-size-l); color: var(--d-ink); }
+  & .stars { letter-spacing: 0.1em; color: var(--d-accent); }
+}
+
+.kd-arrows {
+  display: flex;
+  gap: var(--d-space-1);
+
+  & button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: var(--d-hairline) solid var(--d-line);
+    border-radius: var(--d-radius-s);
+    background: var(--d-bg);
+    color: var(--d-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  & button:hover:not(:disabled) { border-color: var(--d-ink); }
+  & button:disabled { opacity: 0.35; cursor: default; }
+  & button:focus-visible { outline: var(--d-focus) solid var(--d-ink); outline-offset: 2px; }
+}
+
+/* placeholder poster facade */
+.yt--ph {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  color: var(--ks-on-photo);
+  background: var(--d-ink);
+  text-decoration: none;
+
+  &:focus-visible { outline: var(--d-focus) solid var(--d-ink); outline-offset: 3px; }
+}
+
+.yt__poster { position: absolute; inset: 0; background: var(--kd-poster); transition: transform calc(var(--d-dur) * 1.5) var(--d-ease); }
+.yt__proto { position: absolute; top: var(--d-space-2); left: var(--d-space-2); font-size: var(--d-size-xs); color: var(--kd-on-dark-muted); }
+.yt--ph:hover .yt__poster { transform: scale(1.04); }
+.yt--ph:hover .yt__play svg { fill: var(--d-accent); background: var(--ks-on-photo); }
+:is(.reel, .stage__item) .yt--playing { width: 100%; height: auto; aspect-ratio: 9 / 16; border: 0; }
+
+/* Reel-Leiste */
+.reels__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--kd-reel);
+  gap: var(--d-space-3);
+  margin: 0 calc(var(--gutter) * -1) 0 0;
+  padding: 0 var(--gutter) var(--d-space-1) 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.reel {
+  display: grid;
+  align-content: start;
+  gap: var(--d-space-2);
+  scroll-snap-align: start;
+
+  & blockquote { margin: 0; }
+  & blockquote p { margin: 0; font-size: var(--d-size-s); line-height: 1.5; }
+  & footer { display: grid; margin-top: var(--d-space-1); font-size: var(--d-size-s); }
+  & footer span { font-size: var(--d-size-xs); color: var(--d-muted); }
+  & strong { font-weight: 500; }
+}
+
+/* Bühne */
+.stage__item {
+  display: grid;
+  gap: var(--d-space-3) var(--d-space-5);
+  align-items: center;
+
+  & .yt--ph,
+  & .yt--playing { width: min(56%, 14rem); }
+  & blockquote { margin: 0; }
+  & blockquote p { margin: 0; max-width: 30ch; font-family: var(--d-font-display); font-size: clamp(1.375rem, 1rem + 1.6vw, 2.25rem); font-weight: var(--d-display-weight); letter-spacing: -0.02em; line-height: 1.25; }
+  & footer { display: flex; flex-wrap: wrap; gap: 0 var(--d-space-1); margin-top: var(--d-space-3); font-size: var(--d-size-s); color: var(--d-muted); }
+  & strong { font-weight: 500; color: var(--d-ink); }
+}
+
+.stage__item[hidden] { display: none; }
+.stage.is-enhanced .stage__item:not([hidden]) { animation: detail-in var(--d-dur) var(--d-ease) both; }
+.stage:not(.is-enhanced) .stage__item + .stage__item { margin-top: var(--d-space-5); }
+
+@container (min-width: 48rem) {
+  .stage__item { grid-template-columns: minmax(14rem, 20rem) 1fr; }
+  .stage__item :is(.yt--ph, .yt--playing) { width: 100%; }
+}
+
+.stage__people {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(9.5rem, 1fr);
+  margin: var(--d-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--d-hairline) solid var(--d-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  & button {
+    display: grid;
+    gap: 0.2rem;
+    width: 100%;
+    height: 100%;
+    margin-top: calc(var(--d-hairline) * -1);
+    padding: var(--d-space-2) var(--d-space-2) var(--d-space-1) 0;
+    border: 0;
+    border-top: 2px solid transparent;
+    background: none;
+    color: var(--d-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  & .n { font-size: var(--d-size-xs); color: var(--d-muted); }
+  & .name { font-size: var(--d-size-s); line-height: 1.3; }
+  & .ort { font-size: var(--d-size-xs); color: var(--d-muted); }
+  & button:hover { border-top-color: var(--d-ink); }
+  & button[aria-pressed="true"] { border-top-color: var(--d-accent); }
+  & button:focus-visible { outline: var(--d-focus) solid var(--d-ink); outline-offset: -3px; }
+}
+
+.stage:not(.is-enhanced) .stage__people { display: none; }
+
+@media (max-width: 40rem) {
+  .kd-arrows { display: none; }
+}

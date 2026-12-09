@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Geist; font-weight: 300; src: url("../../src/assets/fonts/geist-300.woff2"); }
+@font-face { font-family: Geist; font-weight: 400; src: url("../../src/assets/fonts/geist-400.woff2"); }
+@font-face { font-family: Geist; font-weight: 500; src: url("../../src/assets/fonts/geist-500.woff2"); }
+:root { --g: #1f2024; --g2: #2a2b31; --line: rgb(255 255 255 / .12); --mut: rgb(255 255 255 / .62); --acc: #ef7830; }
+* { box-sizing: border-box; margin: 0; }
+html, body { position: relative; width: 390px; height: 847px; overflow: hidden; background: var(--g); color: #fff; font-family: Geist, sans-serif; }
+.status { display: flex; justify-content: space-between; padding: 18px 30px 0 34px; font: 500 16px Geist; }
+.status i { display: inline-block; width: 26px; height: 12px; border: 1.5px solid #fff; border-radius: 4px; position: relative; }
+.status i::after { content: ""; position: absolute; inset: 1.5px 6px 1.5px 1.5px; background: #fff; border-radius: 1.5px; }
+.app { padding: 34px 24px 0; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.hello { font: 400 14px Geist; color: var(--mut); }
+h1 { font: 400 28px/1.1 Geist; letter-spacing: -.02em; margin-top: 4px; }
+.live { display: flex; align-items: center; gap: 7px; font: 500 13px Geist; padding: 7px 12px; border: 1px solid var(--line); border-radius: 99px; }
+.live b { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 4px rgb(239 120 48 / .25); }
+.kpi { margin-top: 26px; display: flex; align-items: baseline; gap: 8px; }
+.kpi strong { font: 300 64px/1 Geist; letter-spacing: -.04em; }
+.kpi span { font: 400 20px Geist; color: var(--mut); }
+.kpi-l { font: 400 14px Geist; color: var(--mut); margin-top: 6px; }
+.hub { position: relative; height: 330px; margin-top: 18px; }
+.hub svg { position: absolute; inset: 0; }
+.node { position: absolute; width: 104px; padding: 12px 12px 11px; background: var(--g2); border: 1px solid var(--line); border-radius: 16px; transform: translate(-50%, -50%); }
+.node small { display: block; font: 400 12px Geist; color: var(--mut); }
+.node b { display: block; font: 500 19px/1.2 Geist; margin-top: 3px; }
+.node b em { font-style: normal; font-weight: 400; font-size: 13px; color: var(--mut); }
+.node.sun { border-color: rgb(239 120 48 / .7); }
+.core { position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: var(--g); display: grid; place-content: center; text-align: center; box-shadow: 0 0 0 10px rgb(255 255 255 / .06); }
+.core small { font: 400 12px Geist; color: #686a70; }
+.core b { font: 500 22px Geist; letter-spacing: -.02em; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.card { padding: 14px; border-radius: 16px; background: var(--g2); border: 1px solid var(--line); }
+.card small { font: 400 12px Geist; color: var(--mut); }
+.card b { display: block; font: 400 26px Geist; letter-spacing: -.02em; margin-top: 4px; }
+.bar { height: 5px; border-radius: 3px; background: rgb(255 255 255 / .1); margin-top: 10px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--acc); }
+.tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; display: flex; justify-content: space-around; padding-top: 12px; border-top: 1px solid var(--line); background: #1b1c20; font: 500 11px Geist; color: var(--mut); }
+.tabs div { display: grid; justify-items: center; gap: 5px; }
+.tabs div.on { color: #fff; }
+.tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+</style></head>
+<body>
+  <div class="status"><span>9:41</span><i></i></div>
+  <div class="app">
+    <div class="top">
+      <div><p class="hello">Guten Tag</p><h1>Energiefluss</h1></div>
+      <p class="live"><b></b>Live</p>
+    </div>
+    <div class="kpi"><strong>6,4</strong><span>kW</span></div>
+    <p class="kpi-l">Solarstrom gerade erzeugt</p>
+    <div class="hub">
+      <svg viewBox="0 0 342 330" aria-hidden="true">
+        <g stroke="rgb(255 255 255 / .18)" stroke-width="2" fill="none">
+          <path d="M171 165 L60 52"/><path d="M171 165 L282 52"/><path d="M171 165 L60 278"/><path d="M171 165 L282 278"/>
+        </g>
+        <g stroke="#ef7830" stroke-width="2.5" stroke-dasharray="5 7" stroke-linecap="round" fill="none">
+          <path d="M60 52 L171 165"/><path d="M171 165 L282 52"/><path d="M171 165 L282 278"/>
+        </g>
+      </svg>
+      <div class="node sun" style="left:52px;top:52px"><small>Photovoltaik</small><b>6,4 <em>kW</em></b></div>
+      <div class="node" style="left:290px;top:52px"><small>Speicher</small><b>82 <em>%</em></b></div>
+      <div class="node" style="left:52px;top:278px"><small>Netz</small><b>0,0 <em>kW</em></b></div>
+      <div class="node" style="left:290px;top:278px"><small>Wallbox</small><b>3,2 <em>kW</em></b></div>
+      <div class="core"><small>Haus</small><b>1,4 kW</b></div>
+    </div>
+    <div class="cards">
+      <div class="card"><small>Autarkie heute</small><b>94 %</b><div class="bar"><i style="width:94%"></i></div></div>
+      <div class="card"><small>Eigenverbrauch</small><b>81 %</b><div class="bar"><i style="width:81%"></i></div></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <div class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Übersicht</div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Verlauf</div>
+    <div><svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>Geräte</div>
+
+  </nav>
+</body></html>

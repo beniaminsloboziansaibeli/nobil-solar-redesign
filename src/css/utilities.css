@@ -1,0 +1,59 @@
+/* Single-purpose helper classes (e.g. .visually-hidden). Highest layer: they win over components. */
+
+/* readable for screen readers, invisible on screen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* „Zum Inhalt springen" — first focusable element on every page */
+.skip-link {
+  position: fixed;
+  inset: var(--space-1) auto auto var(--space-1);
+  z-index: calc(var(--z-overlay) + 1);
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-bg);
+  background: var(--color-ink);
+  font-size: var(--text-s);
+  transform: translateY(-200%);
+
+  &:focus-visible { transform: none; }
+}
+
+/* Type scale as classes — when the look must differ from the heading level (DESIGN §4) */
+.text-display { font-size: var(--text-display); font-weight: var(--weight-light); line-height: var(--leading-display); letter-spacing: var(--tracking-tight); }
+.text-h2 { font-size: var(--text-h2); font-weight: var(--weight-light); line-height: var(--leading-h2); letter-spacing: var(--tracking-tight); }
+.text-h3 { font-size: var(--text-h3); font-weight: var(--weight-light); line-height: var(--leading-h3); letter-spacing: var(--tracking-tight); }
+.text-quote { font-size: var(--text-quote); font-weight: var(--weight-light); line-height: var(--leading-quote); letter-spacing: var(--tracking-quote); }
+.text-num { font-size: var(--text-num); font-weight: var(--weight-light); line-height: var(--leading-num); letter-spacing: var(--tracking-tight); font-variant-numeric: tabular-nums; }
+.text-l { font-size: var(--text-l); font-weight: var(--weight-regular); line-height: var(--leading-l); letter-spacing: 0; }
+.text-m { font-size: var(--text-m); line-height: var(--leading-body); letter-spacing: 0; }
+.text-s { font-size: var(--text-s); line-height: var(--leading-s); letter-spacing: 0; }
+.text-xs { font-size: var(--text-xs); line-height: var(--leading-xs); letter-spacing: 0; }
+.text-caps { font-size: var(--text-xs); line-height: var(--leading-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.text-muted { color: var(--color-muted); }
+
+/* ---------- Scroll reveals (motion/reveal.js) — hidden state only with JS + motion allowed (html.has-reveal) ---------- */
+.has-reveal [data-reveal] {
+  transition:
+    opacity var(--dur-long) var(--ease) calc(var(--i, 0) * var(--stagger)),
+    transform var(--dur-long) var(--ease) calc(var(--i, 0) * var(--stagger));
+}
+
+.has-reveal [data-reveal]:not(.is-revealed) { opacity: 0; transform: translateY(var(--reveal-y)); }
+.has-reveal [data-reveal="fade"]:not(.is-revealed) { transform: none; }
+.has-reveal [data-reveal="photo"]:not(.is-revealed) { transform: scale(1.05); }
+
+/* ---------- Lenis (smooth scroll) ---------- */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }

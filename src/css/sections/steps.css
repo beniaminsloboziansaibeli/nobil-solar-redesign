@@ -1,0 +1,87 @@
+/*
+ * „So arbeiten wir" (Home, approved: „Der erste Schritt"). Step 01 is the question that starts the quiz — the service
+ * links jump to #quiz and tick that service (module quiz, [data-quiz-pick]); steps 02–03 say what happens next.
+ */
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@container (min-width: 60rem) {
+  .steps { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-5); }
+}
+
+.steps__first {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+
+  & h3 { margin: 0; }
+  & > p { margin: 0; max-width: 32rem; color: var(--color-muted); }
+  & strong { color: var(--color-ink); }
+}
+
+.steps__num {
+  font-size: var(--text-num);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-num);
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps__picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: var(--control-h);
+    padding: 0 var(--space-3);
+    border: var(--hairline) solid var(--color-line-strong);
+    color: var(--color-ink);
+    font-size: var(--text-s);
+    text-decoration: none;
+    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  & .icon { width: var(--icon-s); height: var(--icon-s); color: var(--color-accent); transition: transform var(--dur) var(--ease); }
+  & a:hover { color: var(--color-bg); background: var(--color-ink); border-color: var(--color-ink); }
+  & a:hover .icon { transform: translateX(var(--nudge)); }
+}
+
+.steps__next {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--hairline) solid var(--color-line);
+
+  & li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+    border-bottom: var(--hairline) solid var(--color-line);
+  }
+  & div { display: grid; gap: 0.35rem; }
+  & h3 { margin: 0; font-size: var(--text-l); font-weight: var(--weight-regular); line-height: var(--leading-l); letter-spacing: 0; }
+  & p { margin: 0; max-width: 34rem; font-size: var(--text-s); color: var(--color-muted); }
+}
+
+.steps__n {
+  font-size: var(--text-l);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-l);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps__tag { font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-accent-text); }
+
+/* service pages: the „Hinweis" under the three steps */
+.steps__note { max-width: var(--measure); margin: var(--space-4) 0 0; font-size: var(--text-xs); line-height: var(--leading-xs); color: var(--color-muted); }

@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Outlook e-mail signature banner, 600×170 CSS px rendered at 2× (1200×340 PNG).
+     Render: tools/email-signature/render.sh → src/assets/email/. `?v=light` = light variant. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Geist; font-weight: 400; src: url(../../presentation/fonts/geist-400.woff2) format("woff2"); }
+  @font-face { font-family: Geist; font-weight: 500; src: url(../../presentation/fonts/geist-500.woff2) format("woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  :root { --graphite: #1f2024; --accent: #ef7830; --paper: #f6f6f5; --ink: #1f2024; --muted: #5b5d63; }
+  html, body { width: 600px; height: 170px; overflow: hidden; background: #fff; }
+  .b { display: grid; grid-template-columns: 252px 1fr 1fr 1fr; gap: 2px; width: 600px; height: 170px; font-family: Geist, sans-serif; background: #fff; }
+  .txt { background: var(--graphite); color: #fff; padding: 20px 20px 18px; display: flex; flex-direction: column; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  h1 { margin-top: auto; font-weight: 500; font-size: 22px; line-height: 1.12; letter-spacing: -0.02em; }
+  p { margin-top: 8px; font-size: 12.5px; line-height: 1.35; color: rgb(255 255 255 / 0.78); }
+  .ph { position: relative; overflow: hidden; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(20 21 24 / 0) 55%, rgb(20 21 24 / 0.7) 100%); }
+  .ph span { position: absolute; left: 10px; bottom: 9px; z-index: 1; color: #fff; font-size: 12px; font-weight: 500; letter-spacing: 0.01em; }
+  .pv img { object-position: 62% 50%; }
+  .sp img { object-position: 50% 50%; }
+  .wp img { object-position: 62% 50%; }
+  /* light variant */
+  .light .txt { background: var(--paper); color: var(--ink); }
+  .light p { color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="b" id="b">
+    <div class="txt">
+      <span class="dot"></span>
+      <h1>Solaranlage, Speicher &amp; Wärmepumpe</h1>
+      <p>Planung und Montage<br>aus einer Hand.</p>
+    </div>
+    <div class="ph pv"><img src="src/pv-haus.png" alt=""><span>Photovoltaik</span></div>
+    <div class="ph sp"><img src="src/speicher.png" alt=""><span>Speicher</span></div>
+    <div class="ph wp"><img src="src/waermepumpe.png" alt=""><span>Wärmepumpe</span></div>
+  </div>
+  <script>if (location.search.includes('v=light')) document.getElementById('b').classList.add('light');</script>
+</body>
+</html>

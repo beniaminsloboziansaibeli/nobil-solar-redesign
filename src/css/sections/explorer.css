@@ -1,0 +1,255 @@
+/*
+ * Haus-Explorer (Home „Leistungen", approved): the house is the menu. Orange „+" hotspots on the illustration;
+ * a click shows that service beside the house (module switcher), arrows step through all six.
+ * Without JS every service is listed under the house.
+ */
+.explorer {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+@container (min-width: 60rem) {
+  .explorer { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+}
+
+.explorer__scene {
+  position: relative;
+  margin: 0;
+
+  & .ill-house { filter: drop-shadow(0 30px 40px var(--shadow-obj-color)); }
+}
+
+.explorer__spot {
+  position: absolute;
+  left: var(--hx);
+  top: var(--hy);
+  width: var(--control-h-s);
+  height: var(--control-h-s);
+  box-shadow: 0 6px 18px var(--glow-pin);
+  translate: -50% -50%;
+
+  /* pulse ring until the visitor has used the house once */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--hairline) * -1);
+    border: 2px solid var(--color-accent);
+    animation: spot-pulse var(--dur-pulse) var(--ease) infinite;
+    pointer-events: none;
+  }
+  &[aria-pressed="true"]::before,
+  .explorer.is-used &::before { animation: none; opacity: 0; }
+}
+
+@keyframes spot-pulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(2); opacity: 0; }
+}
+
+/* no JS: no pressed state to show — the hotspots stay decorative, the list below does the work */
+.explorer:not(.is-enhanced) .explorer__spot { pointer-events: none; }
+
+.explorer__side { display: grid; gap: var(--space-3); }
+
+.explorer__detail {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+
+  & h3 { margin: 0; }
+  & p { margin: 0 0 var(--space-2); max-width: 30rem; color: var(--color-muted); }
+  & .link-plus { justify-self: start; }
+}
+
+.explorer:not(.is-enhanced) .explorer__detail + .explorer__detail { padding-top: var(--space-3); border-top: var(--hairline) solid var(--color-line); }
+.explorer__detail[hidden] { display: none; }
+.explorer.is-enhanced .explorer__detail:not([hidden]) { animation: detail-in var(--dur) var(--ease) both; }
+
+.explorer__meta {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.explorer__num {
+  font-size: var(--text-num);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-num);
+  letter-spacing: var(--tracking-tight);
+
+  & small { font-size: 0.32em; letter-spacing: 0; color: var(--color-muted); }
+}
+
+.explorer__kpi { font-size: var(--text-s); font-weight: var(--weight-medium); color: var(--color-accent-text); }
+
+.explorer__stepper { display: flex; gap: var(--space-1); }
+.explorer:not(.is-enhanced) .explorer__stepper { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer__spot::before { animation: none; opacity: 0; }
+}
+
+/* ---------- Variations for more contrast (user 2026-10-07, choose in home-kombi.html; ✓ = plain on white) ---------- */
+
+/* „Karte": the service detail sits on a quiet surface card beside the house — the house stays free on white */
+.explorer--card .explorer__side {
+  align-self: center;
+  min-height: 24rem; /* the card keeps its size while the visitor clicks through the six services */
+  align-content: space-between;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  background: var(--color-surface);
+}
+
+/* „Feld": house and detail share one surface field — the whole section reads as one object */
+.explorer--field {
+  padding: var(--space-4) var(--space-3);
+  background: var(--color-surface);
+}
+
+@container (min-width: 60rem) {
+  .explorer--card .explorer__side { padding: var(--space-4); }
+  .explorer--field { padding: var(--space-5) var(--space-4); }
+}
+
+/* phones: the field runs edge to edge */
+@container (max-width: 36rem) {
+  .explorer--field { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+}
+
+/* „Foto" (2026-10-13): the service-page hero photo on top of the card — same picture the visitor meets one click later */
+.explorer--photo .explorer__side { min-height: 0; padding-top: var(--space-3); }
+
+/* all six details share one grid cell → the card is as tall as the longest service and never changes height on click
+   (the house is centred against the card, so a changing card made the house jump — user 2026-10-14) */
+.explorer--photo.is-enhanced {
+  & .explorer__detail { grid-area: 1 / 1; }
+  & .explorer__detail[hidden] { display: grid; visibility: hidden; }
+  & .explorer__stepper { grid-area: 2 / 1; }
+}
+
+.explorer__photo {
+  display: block;
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--space-2);
+  overflow: hidden;
+
+  & img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50%) 50%; }
+}
+
+@container (min-width: 60rem) {
+  .explorer--photo .explorer__side { padding-top: var(--space-4); }
+}
+
+/* phones (user 2026-10-27): house + service card must fit one screen — flatter photo, tighter card, no arrows:
+   the card is swiped (switcher [data-swipe]) and the house pins still pick a service */
+@container (max-width: 36rem) {
+  .explorer { gap: var(--space-3); }
+  .explorer--photo .explorer__side { padding: var(--space-2); }
+  .explorer__photo { aspect-ratio: 2 / 1; }
+  .explorer__detail p { margin-bottom: var(--space-1); }
+  .explorer--photo.is-enhanced .explorer__stepper { display: none; }
+}
+
+/* „Neues Haus" (2026-10-13): the house of the PV page — light SVG twin (.ill2, sky cut off in home.mjs) or, on wide
+   screens, the Three.js house (module house3d) over it. The canvas keeps the PV stage frame (5 : 4) and reaches up into
+   the cut-off sky (transparent, no pointer events); in 3D the hotspots are moved onto their parts every frame. */
+.explorer__scene--h2 {
+  container-type: inline-size;
+
+  & .ill2 { display: block; width: 100%; height: auto; }
+}
+
+.explorer__3d {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(100cqw / 1.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-long) var(--ease);
+
+  & canvas { display: block; width: 100%; height: 100%; }
+}
+
+/* pin layer = the same 5 : 4 frame as the canvas; pins are placed with translate only (--px/--py in % of the frame),
+   so the hand-over to 3D (house3d writes `transform`) never moves them through layout (no CLS) */
+.explorer__pins {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(100cqw / 1.25);
+  container-type: size;
+  pointer-events: none;
+
+  & .explorer__spot {
+    left: 0;
+    top: 0;
+    translate: calc(var(--px) * 1cqw - 50%) calc(var(--py) * 1cqh - 50%);
+    pointer-events: auto;
+  }
+}
+
+.explorer__scene.is-3d {
+  & .explorer__3d { opacity: 1; }
+  & .ill2 { visibility: hidden; } /* keeps its size → no layout shift */
+  & .explorer__spot { translate: -50% -50%; }
+}
+
+/* phones: the tech gable carries four hotspots close together — smaller pins so they never overlap */
+@container (max-width: 30rem) {
+  .explorer__scene--h2 .explorer__spot { width: var(--control-h-xs); height: var(--control-h-xs); }
+}
+
+/* „Linien" (user 2026-10-14: the pins hid the parts they point at): each „+" is moved by --ox/--oy (% of the stage width)
+   into free space; a hairline runs back to a small sun dot on the part. Length and angle are computed in CSS. */
+.explorer--lines {
+  & .explorer__pins .explorer__spot { translate: calc((var(--px) + var(--ox)) * 1cqw - 50%) calc(var(--py) * 1cqh + var(--oy) * 1cqw - 50%); }
+  & .explorer__scene.is-3d .explorer__spot { translate: calc(var(--ox) * 1cqw - 50%) calc(var(--oy) * 1cqw - 50%); }
+}
+
+.explorer__lead {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(hypot(var(--ox), var(--oy)) * 1cqw);
+  height: var(--hairline);
+  transform-origin: 0 50%;
+  rotate: atan2(calc(var(--oy) * -1), calc(var(--ox) * -1));
+  /* starts at the pin edge (the pin is painted under its own children) */
+  background: linear-gradient(90deg, transparent 0.75em, color-mix(in srgb, var(--color-ink) 55%, transparent) 0.75em);
+  font-size: var(--control-h-s);
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: var(--radius-round);
+    background: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-bg);
+    translate: 50% -50%;
+  }
+}
+
+@container (max-width: 30rem) {
+  .explorer__lead { font-size: var(--control-h-xs); }
+}
+
+/* ---------- phones: swipe affordance (user 2026-11-19) — six quiet segments beside „06 / 06“, the current one longer and
+   orange (a one-time nudge was tried and dropped, user 2026-11-19) */
+.explorer__dots { display: none; }
+
+@container (max-width: 36rem) {
+  .explorer.is-enhanced .explorer__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+  .explorer.is-enhanced .explorer__dots {
+    display: flex;
+    gap: 0.25rem;
+
+    & i { display: block; width: 0.75rem; height: 2px; background: var(--color-line-strong); }
+    & i.is-on { width: 1.5rem; background: var(--color-accent); }
+  }
+}

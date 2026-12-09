@@ -1,0 +1,146 @@
+/*
+ * TEMPORARY — „FAQ & Kontakt" (task 1.3 exploration, richtung-ab.html).
+ * EKD principle: accordion left (native <details name="faq">, one open at a time, no JS), contact right —
+ * phone / WhatsApp / e-mail + short form on a quiet grey field (not sticky: taller than the viewport). Square corners.
+ * Form fields reuse .qz-input / .qz-check from quiz.css.
+ */
+
+[data-direction="ab"] {
+  --fq-panel: #f6f6f5;
+  --fq-plus: 2.25rem;
+}
+
+.fq {
+  display: grid;
+  gap: var(--d-space-5);
+  align-items: start;
+}
+
+@container (min-width: 60rem) {
+  .fq { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+}
+
+.fq__title {
+  margin: 0 0 var(--d-space-3);
+  font-family: var(--d-font-display);
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  font-weight: var(--d-display-weight);
+  letter-spacing: var(--d-display-tracking);
+  line-height: 1.05;
+}
+
+/* ---------- accordion ---------- */
+.fq-item {
+  border-bottom: var(--d-hairline) solid var(--d-line);
+
+  &:first-of-type { border-top: var(--d-hairline) solid var(--d-line); }
+
+  & summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--d-space-3);
+    padding-block: var(--d-space-3);
+    font-size: var(--d-size-l);
+    line-height: 1.3;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--d-dur) var(--d-ease);
+  }
+  & summary::-webkit-details-marker { display: none; }
+  /* square „+" that turns into an orange „−" (no rotation: a rotated square would read as a diamond) */
+  & summary::after {
+    content: "+";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--fq-plus);
+    height: var(--fq-plus);
+    border: var(--d-hairline) solid var(--d-part-right);
+    color: var(--d-ink);
+    font-size: 1.3rem;
+    font-weight: 300;
+    line-height: 1;
+    transition: background-color var(--d-dur) var(--d-ease), color var(--d-dur) var(--d-ease), border-color var(--d-dur) var(--d-ease);
+  }
+  & summary:hover::after { border-color: var(--d-ink); }
+  &[open] summary::after { content: "−"; color: #ffffff; background: var(--d-accent); border-color: var(--d-accent); }
+  & summary:focus-visible { outline: var(--d-focus) solid var(--d-ink); outline-offset: 2px; }
+}
+
+.fq-item__a {
+  max-width: 44rem;
+  padding: 0 calc(var(--fq-plus) + var(--d-space-3)) var(--d-space-3) 0;
+  color: var(--d-muted);
+
+  & p { margin: 0 0 var(--d-space-2); }
+  & ul { margin: 0 0 var(--d-space-2); padding-left: 1.1em; }
+  & li { margin-bottom: 0.25rem; }
+  & li::marker { color: var(--d-accent); }
+}
+
+.fq-item[open] .fq-item__a { animation: detail-in var(--d-dur) var(--d-ease) both; }
+
+.fq__more {
+  margin: var(--d-space-3) 0 0;
+  font-size: var(--d-size-s);
+  color: var(--d-muted);
+
+  & a { color: var(--d-ink); text-underline-offset: 0.25em; text-decoration-thickness: var(--d-hairline); }
+}
+
+/* ---------- contact ---------- */
+.fq-contact {
+  display: grid;
+  gap: var(--d-space-2);
+  padding: var(--d-space-4) var(--d-space-3);
+  background: var(--fq-panel);
+
+  & > p { margin: 0; color: var(--d-muted); }
+}
+
+.fq-contact__title {
+  margin: 0;
+  font-family: var(--d-font-display);
+  font-size: var(--d-size-xl);
+  font-weight: var(--d-heading-weight);
+  letter-spacing: var(--d-display-tracking);
+  line-height: 1.1;
+}
+
+.fq-contact__ways {
+  margin: var(--d-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & li { border-bottom: var(--d-hairline) solid var(--d-part-right); }
+  & a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--d-space-2);
+    padding-block: var(--d-space-2);
+    color: var(--d-ink);
+    text-decoration: none;
+  }
+  & span { font-size: var(--d-size-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--d-muted); align-self: center; }
+  & a:hover { color: var(--d-accent-text); }
+  & a:focus-visible { outline: var(--d-focus) solid var(--d-ink); outline-offset: 2px; }
+}
+
+.fq-contact .fq-contact__hours { font-size: var(--d-size-s); }
+
+.fq-form {
+  display: grid;
+  gap: var(--d-space-2);
+  margin-top: var(--d-space-2);
+
+  & .qz-input input { max-width: none; }
+  & .qz-check { align-items: start; }
+  & .qz-check input { margin-top: 0.15rem; }
+  & .qz-check a { color: var(--d-ink); text-underline-offset: 0.2em; }
+  & .dir__btn { justify-self: start; border: 0; font: inherit; font-size: var(--d-size-s); font-weight: 600; cursor: pointer; }
+  & .dir__btn:focus-visible { outline: var(--d-focus) solid var(--d-ink); outline-offset: 2px; }
+}
+
+.fq-form__note { margin: 0; font-size: var(--d-size-xs); color: var(--d-muted); }

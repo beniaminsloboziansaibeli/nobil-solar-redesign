@@ -1,0 +1,25 @@
+# robots.txt — nobil-solar.de (webspace root, next to wp-config.php)
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /trackback
+Disallow: */trackback
+Disallow: */*/trackback
+Disallow: */*/feed/*/
+Disallow: */feed
+Disallow: /tag
+Disallow: /*edit-account/
+Disallow: *?swcfpc=1*
+
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: Google-Extended
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+Allow: /
+Disallow: /wp-admin/
+
+Sitemap: https://nobil-solar.de/sitemap_index.xml

@@ -1,0 +1,112 @@
+/*
+ * Key figures B „Sichtbar" (Home „Zahlen", ✓ user 2026-10-25; „Sockel" kept on home-kombi): big thin numbers, each with a small drawing that
+ * shows what it means — the warranty span on a 0–25 years axis, 80 % as a filled line, 15+ as fifteen dots.
+ * The drawings build as they scroll in (CSS scroll-driven, transform/opacity only); static and complete under reduced
+ * motion or without support. Drawings are aria-hidden: the dt/dd text says it all.
+ */
+.figures {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+/* three in a row only from 60rem: below that „10–25 Jahre" no longer fits a third of the width */
+@container (min-width: 60rem) {
+  .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--color-line);
+
+  & dt { order: 3; margin-top: var(--space-3); font-size: var(--text-s); color: var(--color-muted); }
+  & dd { margin: 0; }
+}
+
+.figure__num {
+  order: 1;
+  font-size: var(--text-num);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-num);
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  & span { font-size: 0.4em; letter-spacing: 0; color: var(--color-accent-text); }
+  & small { font-size: max(var(--text-xs), 0.22em); letter-spacing: 0; color: var(--color-muted); vertical-align: 0.9em; }
+}
+
+/* ---------- the drawings: one shared height, so the three labels line up ---------- */
+.figure .figure__viz {
+  order: 2;
+  position: relative;
+  height: 2.5rem;
+  margin-top: var(--space-4);
+}
+
+.figure__track {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--bar);
+  background: var(--color-line);
+  overflow: clip; /* not hidden: that would make the track a scroll container and stop the view() timeline */
+
+  & b {
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent);
+    transform-origin: left;
+  }
+}
+
+/* span 10–25 of 0–25: the orange piece starts at --from and runs to the end */
+.figure__viz--span .figure__track b { left: calc(var(--from) * 100%); }
+/* 80 %: the line is filled to --to */
+.figure__viz--bar .figure__track b { transform: scaleX(var(--to)); }
+
+.figure__ticks {
+  position: absolute;
+  inset: calc(var(--bar) + var(--space-1)) 0 auto;
+  font-size: var(--text-xs);
+  line-height: 1;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+
+  & span { position: absolute; left: calc(var(--at) * 100%); transform: translateX(calc(var(--at) * -100%)); white-space: nowrap; }
+}
+
+/* 15 Fachberater = 15 dots, the last few leave room for the „+" */
+.figure__viz--dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: calc(var(--dot-figure) * 0.6);
+
+  & i { width: var(--dot-figure); height: var(--dot-figure); border-radius: var(--radius-round); background: var(--color-accent); }
+}
+
+@keyframes figure-fill { from { transform: scaleX(0); } }
+@keyframes figure-fill-to { from { transform: scaleX(0); } to { transform: scaleX(var(--to)); } }
+@keyframes figure-dot { from { opacity: 0; transform: scale(0.3); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .figure__viz--span .figure__track b { animation: figure-fill linear both; animation-timeline: view(); animation-range: entry 40% cover 45%; }
+    .figure__viz--bar .figure__track b { animation: figure-fill-to linear both; animation-timeline: view(); animation-range: entry 40% cover 45%; }
+    .figure__viz--dots i {
+      animation: figure-dot linear both;
+      animation-timeline: view();
+      animation-range: entry calc(30% + var(--i) * 4%) entry calc(60% + var(--i) * 4%);
+    }
+  }
+}
+
+/* tablets: one figure per row, number left, its drawing right (after the base rules so it wins) */
+@container (min-width: 36rem) and (max-width: 59.99rem) {
+  .figure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-4); align-items: end; }
+  .figure .figure__num { grid-column: 1; grid-row: 1; }
+  .figure .figure__viz { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .figure dt { grid-column: 1 / -1; grid-row: 2; }
+}

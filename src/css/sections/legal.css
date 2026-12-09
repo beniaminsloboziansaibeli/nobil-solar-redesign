@@ -1,0 +1,101 @@
+/*
+ * 404, Impressum, Datenschutz (task 3.8). Datenschutz uses the Ratgeber reading layout (article--side: sticky TOC +
+ * progress); Impressum = the facts as label → value rows. 404: „4●4" — the sun is the zero; A „Hell" / B „Dunkel".
+ */
+.legal .article-head { max-width: none; }
+
+/* long legal text: smaller sub-heads, quieter rhythm */
+.legal__body {
+  & h3 { font-size: var(--text-m); }
+  & h4 { font-size: var(--text-s); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); }
+  & a { overflow-wrap: anywhere; }
+  & > h2:first-child { margin-top: 0; }
+}
+
+/* ---------- Impressum ---------- */
+.legal--imprint { padding-bottom: var(--section-space); }
+
+.legal__grid {
+  display: grid;
+  gap: var(--space-5) var(--space-5);
+  padding-top: var(--space-4);
+}
+
+@container (min-width: 60rem) {
+  .legal__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.legal__grid > section { display: grid; gap: var(--space-2); align-content: start; }
+.legal__grid p { max-width: var(--measure); margin: 0; color: var(--color-muted); }
+
+.legal__h2 { margin: 0; font-size: var(--text-l); font-weight: var(--weight-medium); line-height: var(--leading-l); letter-spacing: 0; }
+
+.legal__facts {
+  margin: 0;
+  border-top: var(--hairline) solid var(--color-line);
+
+  & > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    border-bottom: var(--hairline) solid var(--color-line);
+  }
+  & dt { font-size: var(--text-s); color: var(--color-muted); }
+  & dd { margin: 0; }
+  & a { color: inherit; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
+}
+
+.legal__more { margin: var(--space-5) 0 0; }
+
+/* ---------- 404 ---------- */
+.nf {
+  container-type: inline-size;
+  padding-block: var(--space-5) var(--section-space);
+  overflow: clip;
+}
+
+/* B ends on the dark footer without a white strip (as the quiz) */
+main:has(> .nf--dark:last-child) + .site-footer.on-dark { margin-top: 0; border-top: var(--hairline) solid var(--color-line); }
+
+.nf__grid { display: grid; gap: var(--space-5); align-items: center; }
+
+@container (min-width: 60rem) {
+  .nf__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+}
+
+.nf__text { display: grid; gap: var(--space-3); justify-items: start; }
+
+.nf__code {
+  display: flex;
+  align-items: center;
+  gap: 0.08em;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-mega);
+  font-weight: var(--weight-light);
+  line-height: 0.85;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* the zero is the sun */
+.nf__sun {
+  width: 0.62em;
+  aspect-ratio: 1;
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 0.08em var(--glow-sun), 0 0 0.6em 0.1em var(--glow-pin);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nf__sun { animation: nf-rise 1.6s var(--ease) both; }
+}
+
+@keyframes nf-rise {
+  from { opacity: 0; transform: translateY(0.35em) scale(0.8); }
+}
+
+.nf__title { max-width: 18ch; margin: 0; font-size: var(--text-h2); font-weight: var(--weight-light); line-height: var(--leading-h2); letter-spacing: var(--tracking-tight); }
+.nf__lead { max-width: var(--measure); margin: 0; font-size: var(--text-l); line-height: var(--leading-l); color: var(--color-muted); }
+.nf__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-1); }
+.nf__call { font-size: var(--text-s); color: var(--color-muted); }
+.nf__ways { display: grid; gap: var(--space-2); }

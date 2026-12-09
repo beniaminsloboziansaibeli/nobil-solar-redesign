@@ -1,0 +1,41 @@
+[
+ {
+  "page": "notstrom",
+  "q": "Was passiert bei einem Stromausfall mit dem Sigen Energy Gateway?",
+  "a": [
+   "Das Gateway erkennt den Netzausfall automatisch und trennt Ihr Haus vom öffentlichen Netz. Ohne Unterbrechung auf der Verbraucherseite (0 ms) übernehmen Solaranlage und SigenStor die Versorgung.",
+   "Licht, Heizung, Kühlschrank und Internet laufen weiter – Geräte starten nicht neu."
+  ]
+ },
+ {
+  "page": "notstrom",
+  "q": "Brauche ich für Notstrom einen Stromspeicher?",
+  "a": [
+   "Ja. Das Sigen Energy Gateway arbeitet in Kombination mit dem Energiespeicher SigenStor. Tagsüber kann die Solaranlage Haus und Speicher gemeinsam versorgen, nachts übernimmt der Speicher.",
+   "Wie lange der Notstrom reicht, hängt von der Speichergröße und Ihrem Verbrauch ab – das berechnen wir in der Planung für Ihr Haus."
+  ]
+ },
+ {
+  "page": "notstrom",
+  "q": "Wird das ganze Haus versorgt oder nur einzelne Steckdosen?",
+  "a": [
+   "Das ganze Haus. Netzanschluss und Backup-Port des Gateways sind für bis zu 100 A ausgelegt. Welche Leistung im Notstrombetrieb zur Verfügung steht, hängt vom Gateway-Modell und der Anzahl der Speicher ab:",
+   "- Gateway Home und HomePro einphasig: 12 kW (HomePro SP-F: 22 kW)",
+   "- Gateway Home und HomePro dreiphasig: 30 kW"
+  ]
+ },
+ {
+  "page": "notstrom",
+  "q": "Kann ich zusätzlich einen Generator anschließen?",
+  "a": [
+   "Ja. Das Sigen Energy Gateway unterstützt die Anbindung eines Dieselgenerators mit Zweidraht-Start. Den Generator steuern und überwachen Sie in Echtzeit aus der mySigen App – sinnvoll für sehr lange Ausfälle oder einen hohen Verbrauch."
+  ]
+ },
+ {
+  "page": "notstrom",
+  "q": "Wie wird die Notstromfunktion geprüft?",
+  "a": [
+   "Wir nehmen die Anlage in Betrieb, richten alle Einstellungen in der mySigen App ein und testen den Notstrombetrieb live bei der Übergabe. Danach überwachen wir Ihr System online."
+  ]
+ }
+]

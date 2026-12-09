@@ -1,0 +1,41 @@
+User-agent: *
+Disallow: /wp-admin
+Disallow: /trackback
+Disallow: */trackback
+Disallow: */*/trackback
+Disallow: */*/feed/*/
+Disallow: */feed
+Disallow: /tag
+Disallow: /*edit-account/
+
+Sitemap:https://mitrax.ua/sitemap_index.xml
+
+User-agent: GoogleBot
+Disallow: /wp-admin
+Disallow: /trackback
+Disallow: */trackback
+Disallow: */*/trackback
+Disallow: */*/feed/*/
+Disallow: */feed
+Disallow: /tag
+Disallow: *?swcfpc=1*
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /

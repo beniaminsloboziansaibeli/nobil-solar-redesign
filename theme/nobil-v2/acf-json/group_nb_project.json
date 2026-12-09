@@ -1,0 +1,416 @@
+{
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "show_in_rest": 0,
+    "key": "group_nb_project",
+    "title": "Projekt (Nobil v2)",
+    "description": "Kundenprojekt: Stimme, Video, Daten, Karte.",
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "project"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "fields": [
+        {
+            "key": "field_tab_1",
+            "label": "Kunde",
+            "name": "",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_nb_customer",
+            "label": "Kunde (Name wie freigegeben)",
+            "name": "nb_customer",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nb_place",
+            "label": "Ort",
+            "name": "nb_place",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nb_quote",
+            "label": "Zitat",
+            "name": "nb_quote",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_nb_summary",
+            "label": "Kurzbeschreibung (2–4 Sätze)",
+            "name": "nb_summary",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tab_2",
+            "label": "Video & Bilder",
+            "name": "",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_nb_youtube",
+            "label": "YouTube-ID",
+            "name": "nb_youtube",
+            "aria-label": "",
+            "instructions": "Nur die ID, z. B. dQw4w9WgXcQ",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nb_video_format",
+            "label": "Videoformat",
+            "name": "nb_video_format",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "type": "select",
+            "choices": {
+                "vertical": "Hochformat 9:16",
+                "wide": "Querformat 16:9"
+            },
+            "default_value": "vertical",
+            "return_format": "value",
+            "ui": 0,
+            "allow_null": 0
+        },
+        {
+            "key": "field_nb_poster",
+            "label": "Vorschaubild (4:5)",
+            "name": "nb_poster",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_nb_poster_wide",
+            "label": "Vorschaubild (16:9)",
+            "name": "nb_poster_wide",
+            "aria-label": "",
+            "instructions": "Nur bei Querformat-Video: für die Projektseite",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_nb_gallery",
+            "label": "Fotos",
+            "name": "nb_gallery",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "gallery",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tab_3",
+            "label": "Anlage",
+            "name": "",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_nb_specs",
+            "label": "Daten",
+            "name": "nb_specs",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Eintrag hinzufügen",
+            "sub_fields": [
+                {
+                    "key": "field_nb_specs__label",
+                    "label": "Bezeichnung",
+                    "name": "label",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text",
+                    "placeholder": "Leistung"
+                },
+                {
+                    "key": "field_nb_specs__value",
+                    "label": "Wert",
+                    "name": "value",
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "60",
+                        "class": "",
+                        "id": ""
+                    },
+                    "type": "text",
+                    "placeholder": "9,8 kWp"
+                }
+            ]
+        },
+        {
+            "key": "field_nb_month",
+            "label": "Montage (Monat/Jahr)",
+            "name": "nb_month",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "30",
+                "class": "",
+                "id": ""
+            },
+            "type": "text"
+        },
+        {
+            "key": "field_nb_services",
+            "label": "Leistungen",
+            "name": "nb_services",
+            "aria-label": "",
+            "instructions": "Leistungsseiten, zu denen das Projekt passt",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "70",
+                "class": "",
+                "id": ""
+            },
+            "type": "relationship",
+            "post_type": [
+                "product"
+            ],
+            "filters": [
+                "search"
+            ],
+            "return_format": "id"
+        },
+        {
+            "key": "field_tab_4",
+            "label": "Karte",
+            "name": "",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_nb_lat",
+            "label": "Breitengrad",
+            "name": "nb_lat",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "type": "number",
+            "step": "any"
+        },
+        {
+            "key": "field_nb_lon",
+            "label": "Längengrad",
+            "name": "nb_lon",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "type": "number",
+            "step": "any"
+        },
+        {
+            "key": "field_nb_dx",
+            "label": "Versatz x (Kartenpunkte)",
+            "name": "nb_dx",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "type": "number"
+        },
+        {
+            "key": "field_nb_dy",
+            "label": "Versatz y",
+            "name": "nb_dy",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "type": "number"
+        },
+        {
+            "key": "field_nb_on_map",
+            "label": "Auf der Karte zeigen",
+            "name": "nb_on_map",
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1
+        }
+    ],
+    "modified": 1795124004
+}

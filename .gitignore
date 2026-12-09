@@ -1,0 +1,46 @@
+# Raw backups & extracted data — never commit
+_backup/
+*.wpress
+*.sql
+
+# Build / deps
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+**/@eaDir/
+.vscode/*
+!.vscode/extensions.json
+*.log
+.env
+
+# Large local reference images — kept on disk only, not versioned (decision 2026-10-05)
+docs/inspiration/screenshots/
+docs/current-site/*.png
+
+# Claude Code — personal, machine-specific settings
+.claude/settings.local.json
+
+# Raw media candidates (stock downloads, AI generations) — local only
+_media-inbox/
+
+# Design-concept deck: screenshots and output are generated (presentation/*.mjs) — local only
+presentation/shots/
+presentation/out/
+
+# WordPress theme: assets/ is a copy of dist/ + src/assets/ made by `npm run theme`
+theme/nobil-v2/assets/
+
+# Prototype content export for the WordPress import (tools/proto/export-wp.mjs)
+tools/wp/content.json
+
+# Release packages (npm run release) — local only
+release/
+
+# Before/after comparison pages (generated, local only)
+prototype/_compare/
+docs/wide-screens/
+
+# E-mail signature: PNG copies of the service photos (render input, regenerable via sips)
+tools/email-signature/src/

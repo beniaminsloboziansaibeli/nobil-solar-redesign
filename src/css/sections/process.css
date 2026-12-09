@@ -1,0 +1,193 @@
+/*
+ * TEMPORARY — „So arbeiten wir" process section variants (task 1.3 exploration, richtung-ab.html).
+ * Kept: „Der erste Schritt" (step 1 = quiz start). New, deliberately quiet: „Klarer Ablauf" (sticky aside + plain steps)
+ * and „In einem Satz" (the process read as one sentence; each line opens its details — native <details>, no JS).
+ * Builds on [data-direction="ab"] tokens + .idea rules in direction-ab.css.
+ */
+
+.pr-variant {
+  margin: calc(var(--d-space-5) * 1.2) 0 var(--d-space-3);
+  font-size: var(--d-size-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--d-accent-text);
+}
+
+.pr-num {
+  font-family: var(--d-font-display);
+  font-size: clamp(3rem, 2rem + 4vw, 6rem);
+  font-weight: var(--d-display-weight);
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  color: var(--d-ink);
+}
+
+.pr-text {
+  display: grid;
+  gap: 0.35rem;
+
+  & h4 { margin: 0; font-family: var(--d-font-display); font-size: var(--d-size-l); font-weight: var(--d-heading-weight); }
+  & p { margin: 0; max-width: 34rem; font-size: var(--d-size-s); color: var(--d-muted); }
+  & .tag { font-size: var(--d-size-xs); font-weight: 500; color: var(--d-accent-text); }
+}
+
+/* ---------- „Klarer Ablauf" — what happens after your request; the aside answers „how do I start" ---------- */
+.flow {
+  display: grid;
+  gap: var(--d-space-4);
+  align-items: start;
+}
+
+@container (min-width: 56rem) {
+  .flow { grid-template-columns: 5fr 7fr; gap: var(--d-space-5); }
+  .flow__aside { position: sticky; top: var(--d-space-5); }
+}
+
+.flow__aside {
+  display: grid;
+  gap: var(--d-space-2);
+
+  & h3 { margin: 0; font-family: var(--d-font-display); font-size: var(--d-size-xl); font-weight: var(--d-display-weight); letter-spacing: var(--d-display-tracking); line-height: 1.08; }
+  & > p { margin: 0; max-width: 26rem; color: var(--d-muted); }
+  & .dir__actions { margin-top: var(--d-space-1); }
+}
+
+.flow__call {
+  margin: 0;
+  font-size: var(--d-size-s);
+  color: var(--d-muted);
+
+  & a { color: var(--d-ink); font-weight: 500; text-decoration: none; border-bottom: var(--d-hairline) solid var(--d-part-right); }
+  & a:hover { border-color: var(--d-ink); }
+}
+
+.flow__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: flow;
+
+  & li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: var(--d-space-2);
+    padding-block: var(--d-space-3);
+    border-top: var(--d-hairline) solid var(--d-line);
+    counter-increment: flow;
+  }
+  & li:last-child { border-bottom: var(--d-hairline) solid var(--d-line); }
+  & li::before {
+    content: counter(flow, decimal-leading-zero);
+    padding-top: 0.2rem;
+    font-size: var(--d-size-s);
+    color: var(--d-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ---------- „In einem Satz" — the whole process as one readable sentence ---------- */
+.sentence {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--d-hairline) solid var(--d-line);
+}
+
+.sentence details { border-bottom: var(--d-hairline) solid var(--d-line); }
+
+.sentence summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--d-space-3);
+  padding-block: var(--d-space-3);
+  font-family: var(--d-font-display);
+  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
+  font-weight: var(--d-display-weight);
+  letter-spacing: var(--d-display-tracking);
+  line-height: 1.1;
+  color: var(--d-ink);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker { display: none; }
+  & .when { flex: none; font-family: var(--d-font-body); font-size: var(--d-size-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--d-muted); }
+  &::after {
+    content: "";
+    flex: none;
+    align-self: center;
+    width: 0.9rem;
+    height: 0.9rem;
+    background: linear-gradient(var(--d-ink), var(--d-ink)) center / 100% 1.5px no-repeat, linear-gradient(var(--d-ink), var(--d-ink)) center / 1.5px 100% no-repeat;
+    transition: transform var(--d-dur) var(--d-ease);
+  }
+  &:hover { color: var(--d-accent-text); }
+  &:focus-visible { outline: var(--d-focus) solid var(--d-ink); outline-offset: 4px; }
+}
+
+.sentence summary .txt { flex: 1; }
+.sentence details[open] summary::after { transform: rotate(45deg); }
+.sentence details > p { margin: calc(var(--d-space-2) * -1) 0 var(--d-space-3); max-width: 38rem; color: var(--d-muted); }
+
+/* ---------- „Der erste Schritt" — step 1 is already the start (kept) ---------- */
+.first {
+  display: grid;
+  gap: var(--d-space-4);
+  align-items: start;
+}
+
+@container (min-width: 56rem) {
+  .first { grid-template-columns: 1.4fr 1fr; gap: var(--d-space-5); }
+}
+
+.first__start {
+  display: grid;
+  gap: var(--d-space-2);
+
+  & .pr-num { color: var(--d-accent); }
+  & h4 { margin: 0; font-family: var(--d-font-display); font-size: var(--d-size-xl); font-weight: var(--d-display-weight); letter-spacing: var(--d-display-tracking); line-height: 1.05; }
+  & > p { margin: 0; max-width: 32rem; color: var(--d-muted); }
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--d-space-1);
+  margin: var(--d-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 3rem;
+    padding: 0 var(--d-space-3);
+    border: var(--d-hairline) solid var(--d-part-right);
+    border-radius: var(--d-radius-s);
+    color: var(--d-ink);
+    font-size: var(--d-size-s);
+    text-decoration: none;
+    transition: background-color var(--d-dur) var(--d-ease), color var(--d-dur) var(--d-ease), border-color var(--d-dur) var(--d-ease);
+  }
+  & a::after { content: "→"; color: var(--d-accent); transition: transform var(--d-dur) var(--d-ease); }
+  & a:hover { color: #ffffff; background: var(--d-ink); border-color: var(--d-ink); }
+  & a:hover::after { transform: translateX(3px); }
+}
+
+.first__next {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--d-hairline) solid var(--d-line);
+
+  & li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--d-space-2); padding-block: var(--d-space-3); border-bottom: var(--d-hairline) solid var(--d-line); }
+  & .n { font-family: var(--d-font-display); font-size: var(--d-size-l); font-weight: var(--d-display-weight); color: var(--d-muted); }
+}
+
+/* phones: the time label sits above the line instead of competing with it */
+@media (max-width: 40rem) {
+  .sentence summary { flex-wrap: wrap; row-gap: 0.4rem; }
+  .sentence summary .when { order: -1; flex-basis: 100%; }
+  .sentence summary .txt { flex: 1 1 0; }
+}

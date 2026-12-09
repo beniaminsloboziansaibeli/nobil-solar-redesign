@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- Prototype tool (3c.4, 2026-11-17): the product-section variants of a service page side by side (page + lead product selectable).
+     Each column is /warmepumpen-kombi.html#products=<variant> in an iframe, rendered at the chosen viewport width and scaled
+     to the column; everything except the product section is hidden inside the frame. Not part of the site. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Produkt-Varianten im Vergleich | Nobil Solar (Prototyp)</title>
+  <link rel="stylesheet" href="/dist/main.css">
+  <style>
+    body { background: var(--color-surface); }
+    .cmp-bar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; justify-content: space-between;
+      padding: var(--space-2) var(--gutter);
+      background: var(--color-bg); border-bottom: var(--hairline) solid var(--color-line);
+    }
+    .cmp-bar h1 { margin: 0; font-size: var(--text-l); font-weight: var(--weight-medium); letter-spacing: 0; }
+    .cmp-ctl { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); align-items: center; font-size: var(--text-s); }
+    .cmp-ctl fieldset { display: flex; gap: var(--space-1); align-items: center; margin: 0; padding: 0; border: 0; }
+    .cmp-ctl legend { float: left; margin-right: var(--space-1); color: var(--color-muted); }
+    .cmp-ctl button {
+      min-height: var(--control-h-xs); padding: 0 var(--space-2); border: var(--hairline) solid var(--color-line-strong);
+      background: var(--color-bg); color: var(--color-ink); font: inherit; cursor: pointer;
+    }
+    .cmp-ctl button[aria-pressed="true"] { background: var(--color-graphite); border-color: var(--color-graphite); color: var(--color-on-dark); }
+    .cmp-sel select { margin-left: 0.4em; min-height: var(--control-h-xs); font: inherit; }
+    .cmp-ctl label { display: inline-flex; gap: 0.4em; align-items: center; cursor: pointer; }
+
+    .cmp-grid { display: grid; gap: var(--space-3); align-items: start; padding: var(--space-3) var(--gutter) var(--space-5); }
+    .cmp-col { display: grid; gap: var(--space-2); min-width: 0; }
+    .cmp-col[hidden] { display: none; }
+    .cmp-head { display: grid; gap: 0.2em; padding-bottom: var(--space-1); border-bottom: var(--line-active) solid var(--color-line-strong); }
+    .cmp-head h2 { margin: 0; font-size: var(--text-h3); line-height: var(--leading-h3); }
+    .cmp-head p { margin: 0; font-size: var(--text-s); color: var(--color-muted); }
+    .cmp-head .cmp-tag { color: var(--color-accent-text); font-weight: var(--weight-medium); }
+    .cmp-head a { font-size: var(--text-xs); }
+    .cmp-frame { position: relative; overflow: hidden; background: var(--color-bg); box-shadow: var(--shadow-1); }
+    .cmp-frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+    .cmp-frame.is-loading::after { content: "Lädt …"; position: absolute; inset: var(--space-3) auto auto var(--space-3); font-size: var(--text-s); color: var(--color-muted); }
+  </style>
+</head>
+<body>
+  <header class="cmp-bar">
+    <h1>Produkt-Varianten nebeneinander</h1>
+    <div class="cmp-ctl">
+      <fieldset data-width>
+        <legend>Bildschirm</legend>
+        <button type="button" data-w="375">Handy 375</button>
+        <button type="button" data-w="768">Tablet 768</button>
+        <button type="button" data-w="1440" aria-pressed="true">Laptop 1440</button>
+        <button type="button" data-w="1920">Monitor 1920</button>
+      </fieldset>
+      <label class="cmp-sel">Seite <select data-page>
+        <option value="warmepumpen">Wärmepumpe</option>
+        <option value="stromspeicher">Stromspeicher</option>
+        <option value="klimaange">Klimaanlage</option>
+        <option value="photovoltaik">Photovoltaik</option>
+        <option value="notstrom">Notstrom</option>
+      </select></label>
+      <label class="cmp-sel">Hauptprodukt <select data-lead></select></label>
+      <fieldset data-show>
+        <legend>Varianten</legend>
+      </fieldset>
+    </div>
+  </header>
+
+  <main class="cmp-grid" data-grid></main>
+
+  <script>
+    // Inside each frame: only the product section, no Lenis (the outer page scrolls), no variant bar / consent.
+    const HIDE = '.skip-link, .site-header, .site-footer, .kb-bar, .kb-end, .consent, main > :not([data-slot="products"]) { display: none !important; } body { padding: 0 !important; }';
+    const VARIANTS = [
+      ['showcase', 'Gewählt ✓', 'Die für diese Seite gewählte Kombination (Wärmepumpe I4 + H2, Speicher I, Klima I3 + H2, PV I2 + H2, Notstrom I).', true],
+      ['brands', 'E „Marken“', 'Bisher: drei Markenkarten, Modelle als Tabs.', false],
+      ['bento', 'I „Bento“ + H', 'Hauptprodukt als Raster, die anderen Marken als H-Bänder.', false],
+      ['bentoDark', 'I2 „Bento dunkel“', 'Dasselbe Raster auf dunklem Band – technisch, Premium (EKD).', true],
+      ['bentoPano', 'I3 „Panorama“', 'Produktfoto über die ganze Breite, Kennzahlen in einer Reihe darunter.', true],
+      ['bentoHot', 'I4 „Hotspots“', '„+“-Punkte auf dem Produkt: Klick zeigt die Erklärung.', true],
+      ['bentoModels', 'I + H2', 'Wie I, die anderen Marken mit Modell-Tabs (Foto + Daten wechseln).', false],
+      ['splitModels', 'H2 „Split + Modelle“', 'Nur Bänder, Marken mit mehreren Modellen bekommen Tabs.', false],
+      ['split', 'H „Split“', 'Nur Bänder, ein Hauptmodell pro Marke.', false],
+      ['stage', 'G „Bühne“', 'Eine Marke zur Zeit, Hauptmodell sehr groß.', false],
+    ];
+    const LEADS = {
+      stromspeicher: [['fronius-reserva', 'Fronius Reserva'], ['solax-x3', 'SolaX X3-HYB-G4 PRO']],
+      warmepumpen: [['viessmann-250-a', 'Viessmann Vitocal 250-A'], ['bosch-5800i', 'Bosch Compress 5800i AW']],
+      klimaange: [['daikin-perfera', 'Daikin Perfera']],
+      photovoltaik: [['heckert-zeus', 'Heckert Solar ZEUS 3.0+']],
+      notstrom: [['sigen-gateway', 'Sigen Energy Gateway']],
+    };
+    const grid = document.querySelector('[data-grid]');
+    const show = document.querySelector('[data-show]');
+    const pageSel = document.querySelector('[data-page]');
+    const leadSel = document.querySelector('[data-lead]');
+    let width = 1440;
+
+    show.insertAdjacentHTML('beforeend', VARIANTS.map(([v, name, , on]) => `<label><input type="checkbox" value="${v}"${on ? ' checked' : ''}> ${v === 'bentoModels' ? 'I+H2' : v === 'showcase' ? 'Gewählt' : name.split(' ')[0]}</label>`).join(''));
+    grid.innerHTML = VARIANTS.map(([v, name, text, on]) => `<section class="cmp-col" data-v="${v}"${on ? '' : ' hidden'}>
+      <div class="cmp-head"><h2>${name}</h2><p>${text}</p></div>
+      <div class="cmp-frame"></div>
+    </section>`).join('');
+    const cols = [...grid.querySelectorAll('.cmp-col')];
+    const setLeads = () => { leadSel.innerHTML = LEADS[pageSel.value].map(([k, l], i) => `<option value="${k}">${l}${i ? '' : ' ✓'}</option>`).join(''); };
+
+    const fit = (frame) => {
+      const iframe = frame.querySelector('iframe');
+      const doc = iframe?.contentDocument;
+      if (!doc?.body) return;
+      const h = Math.ceil(doc.body.getBoundingClientRect().height); // the content, not the frame (scrollHeight never shrinks below it)
+      const scale = frame.clientWidth / width;
+      iframe.style.width = `${width}px`;
+      iframe.style.height = `${h}px`;
+      iframe.style.transform = `scale(${scale})`;
+      frame.style.height = `${Math.ceil(h * scale)}px`;
+    };
+
+    const load = (col) => {
+      const frame = col.querySelector('.cmp-frame');
+      if (col.hidden) { frame.innerHTML = ''; return; }
+      frame.classList.add('is-loading');
+      frame.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.title = `Variante ${col.dataset.v}`;
+      iframe.style.width = `${width}px`;
+      iframe.style.height = '900px';
+      iframe.src = `/${pageSel.value}-kombi.html#products=${col.dataset.v}&lead=${leadSel.value}`;
+      // set up as soon as the frame's DOM is parsed (not on load: images + the dev server's live reload can delay it)
+      const ready = () => {
+        const doc = iframe.contentDocument;
+        if (!doc?.documentElement || doc.readyState === 'loading' || !doc.location.pathname.endsWith('-kombi.html') || doc.documentElement.dataset.cmp) return;
+        doc.documentElement.dataset.cmp = '1';
+        doc.head.insertAdjacentHTML('beforeend', `<style>${HIDE}</style>`);
+        doc.body.setAttribute('data-lenis-prevent', ''); // wheel over the frame scrolls this page
+        frame.classList.remove('is-loading');
+        new ResizeObserver(() => fit(frame)).observe(doc.body);
+        fit(frame);
+      };
+      const poll = setInterval(() => { ready(); if (iframe.contentDocument?.documentElement?.dataset.cmp || !iframe.isConnected) clearInterval(poll); }, 100);
+      iframe.addEventListener('load', ready);
+      frame.append(iframe);
+    };
+
+    const layout = () => {
+      const shown = cols.filter((c) => !c.hidden);
+      grid.style.gridTemplateColumns = `repeat(${shown.length}, minmax(0, 1fr))`;
+      shown.forEach((c) => fit(c.querySelector('.cmp-frame')));
+    };
+    const reload = () => { cols.forEach(load); layout(); };
+
+    document.querySelector('[data-width]').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-w]');
+      if (!b) return;
+      width = +b.dataset.w;
+      document.querySelectorAll('[data-w]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      reload(); // the frame's container queries need the new width from the start
+    });
+    show.addEventListener('change', (e) => {
+      const col = cols.find((c) => c.dataset.v === e.target.value);
+      col.hidden = !e.target.checked;
+      load(col);
+      layout();
+    });
+    pageSel.addEventListener('change', () => { setLeads(); reload(); });
+    leadSel.addEventListener('change', reload);
+    new ResizeObserver(layout).observe(grid);
+    setLeads();
+    reload();
+  </script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+/*
+ * Energiemanagement around SMARTFOX (2026-11-19, open variants on energiemanagement-kombi.html):
+ * the three money levers, the § 14a explainer (one bar: 11 kW → at least 4,2 kW + the modules), SMARTFOX as the product,
+ * and B „Tagesablauf" (a schematic 24 h chart). Markup: tools/proto/ems.mjs.
+ */
+
+.ems-source { margin: 0; font-size: var(--text-xs); line-height: var(--leading-xs); color: var(--color-muted); }
+
+/* ---------- three levers: numbered columns under a hairline (like the Vorteile, no cards) ---------- */
+.ems-levers {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+
+.ems-lever {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--color-line-strong);
+
+  & p { margin: 0; color: var(--color-muted); }
+}
+
+.ems-lever__n {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ems-lever__title { margin: 0; font-size: var(--text-l); font-weight: var(--weight-regular); line-height: var(--leading-l); letter-spacing: 0; }
+
+.ems-lever__uses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+
+  & span:not(.visually-hidden) {
+    padding: 0.2em 0.6em;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--color-ink);
+    background: var(--color-surface);
+  }
+}
+
+/* the first lever's top line carries the accent (one accent per block) */
+.ems-lever:first-child { border-top: var(--line-active) solid var(--color-accent); }
+
+@media (min-width: 48rem) {
+  .ems-levers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
+}
+
+/* ---------- § 14a ---------- */
+.ems-14a {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+
+  & .section-head { margin: 0; }
+}
+
+.ems-14a__what { display: grid; gap: var(--space-4); }
+.ems-14a__get { display: grid; gap: var(--space-3); }
+.ems-14a__sub { margin: 0; font-size: var(--text-xs); font-weight: var(--weight-medium); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-accent-text); }
+
+@media (min-width: 64rem) {
+  .ems-14a:not(.ems-14a--compact) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-5) clamp(var(--space-4), 6vw, 7rem); }
+  .ems-14a--compact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+/* the bar: full width = 11 kW, the second row is cut to the guaranteed minimum */
+.ems-bar {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+
+  & figcaption { margin-top: var(--space-1); font-size: var(--text-s); line-height: var(--leading-s); }
+}
+
+.ems-bar__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "label kw" "track track";
+  gap: var(--space-1) var(--space-2);
+  align-items: baseline;
+}
+
+.ems-bar__label { grid-area: label; font-size: var(--text-s); color: var(--color-muted); }
+.ems-bar__kw {
+  grid-area: kw;
+  font-size: var(--text-l);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.ems-bar__track {
+  grid-area: track;
+  display: block;
+  height: 0.75rem;
+  background: var(--color-bg);
+  outline: var(--hairline) solid var(--color-line);
+}
+
+.section:not(.section--tint) .ems-bar__track { background: var(--color-surface); outline: 0; }
+
+.ems-bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--color-line-strong);
+  transform-origin: left;
+}
+
+.ems-bar__row--min .ems-bar__fill { background: var(--color-accent); transform: scaleX(var(--min)); }
+
+/* the second bar shrinks from 11 kW to the minimum once it scrolls into view (motion only) */
+@media (prefers-reduced-motion: no-preference) {
+  .has-reveal .ems-bar__row--min .ems-bar__fill { transition: transform var(--dur-long) var(--ease) 300ms; }
+  .has-reveal .ems-bar:not(.is-revealed) .ems-bar__row--min .ems-bar__fill { transform: scaleX(1); }
+}
+
+.ems-modules {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ems-module {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-bg);
+
+  & h3 { margin: 0; font-size: var(--text-l); font-weight: var(--weight-regular); line-height: var(--leading-l); letter-spacing: 0; }
+  & p { margin: 0; font-size: var(--text-s); line-height: var(--leading-s); color: var(--color-muted); }
+}
+
+/* on white sections the module boxes sit on the quiet surface */
+.section:not(.section--tint) .ems-module { background: var(--color-surface); }
+
+.ems-module__tag { font-size: var(--text-xs) !important; font-weight: var(--weight-medium); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-ink) !important; }
+
+.ems-14a__foot {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+  color: var(--color-muted);
+
+  & p { margin: 0; }
+}
+
+/* compact (B, C): modules behind a disclosure */
+.ems-14a__body { display: grid; gap: var(--space-4); }
+
+.ems-14a__more {
+  border-top: var(--hairline) solid var(--color-line-strong);
+  border-bottom: var(--hairline) solid var(--color-line-strong);
+
+  & summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: var(--control-h);
+    padding: var(--space-2) 0;
+    font-size: var(--text-l);
+    line-height: var(--leading-l);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    & .icon { transition: transform var(--dur) var(--ease); }
+  }
+
+  &[open] summary .icon { transform: rotate(180deg); }
+  &[open] { padding-bottom: var(--space-3); }
+  & .ems-modules { margin-bottom: var(--space-3); }
+}
+
+/* ---------- SMARTFOX product ---------- */
+.ems-prod {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.ems-prod__media { display: grid; gap: var(--space-1); margin: 0; }
+.ems-prod__stage { aspect-ratio: 1 / 1; & img { object-position: var(--pos, 50% 50%); } } /* ambient manufacturer photo, cropped on the device */
+
+.ems-prod__body {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+
+  & .section-head { margin: 0; }
+}
+
+.ems-prod__brand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+
+  & .prod-logos { margin: 0; padding: 0; border: 0; }
+}
+
+.ems-prod__facts {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li {
+    display: grid;
+    grid-template-columns: var(--icon) minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: var(--space-2) 0;
+    border-top: var(--hairline) solid var(--color-line);
+  }
+
+  & .icon { width: var(--icon); height: var(--icon); margin-top: 0.15em; color: var(--color-muted); }
+}
+
+.ems-prod__levers {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li { display: grid; gap: var(--space-1); padding-top: var(--space-2); border-top: var(--hairline) solid var(--color-line-strong); }
+  & h3 { margin: 0; font-size: var(--text-l); font-weight: var(--weight-regular); line-height: var(--leading-l); letter-spacing: 0; }
+  & p { margin: 0; color: var(--color-muted); }
+}
+
+@media (min-width: 64rem) {
+  .ems-prod { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(var(--space-4), 6vw, 7rem); }
+  .ems-prod__media { position: sticky; top: calc(var(--header-h) + var(--space-3)); }
+}
+
+/* ---------- B „Tagesablauf" ---------- */
+.ems-day { margin: var(--space-5) 0 0; }
+
+.ems-day__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  align-items: end;
+}
+
+.ems-day__label {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-s);
+  line-height: var(--leading-s);
+
+  & small { color: var(--color-muted); font-size: var(--text-xs); }
+}
+
+.ems-day__track {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--color-surface);
+}
+
+.ems-day__track--bars { height: 3.5rem; align-items: end; background: none; border-bottom: var(--hairline) solid var(--color-line-strong); }
+.ems-day__track--runs { height: 1.25rem; }
+
+.ems-day__sun,
+.ems-day__price {
+  display: block;
+  height: 100%;
+  transform: scaleY(var(--v));
+  transform-origin: bottom;
+}
+
+.ems-day__sun { background: var(--color-accent); }
+.ems-day__price { background: var(--color-line-strong); }
+
+.ems-day__run { grid-column: var(--a) / var(--b); }
+.ems-day__run--sun,
+.ems-day__key--sun { background: var(--color-accent); }
+.ems-day__run--grid,
+.ems-day__key--grid { background: var(--color-ink); }
+.ems-day__run--out,
+.ems-day__key--out { background: repeating-linear-gradient(135deg, var(--color-line-strong) 0 2px, transparent 2px 6px); outline: var(--hairline) solid var(--color-line-strong); outline-offset: -1px; }
+
+.ems-day__hours {
+  display: grid;
+  grid-template-columns: repeat(25, minmax(0, 1fr));
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+
+  & span { grid-column: var(--a); white-space: nowrap; transform: translateX(-50%); }
+  & span:first-child { transform: none; }
+  & span:last-child { transform: translateX(-100%); }
+}
+
+.ems-day__grid > span:empty { display: none; }
+
+.ems-day__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-3);
+  font-size: var(--text-s);
+
+  & > span { display: inline-flex; gap: var(--space-1); align-items: center; }
+  & .ems-source { flex-basis: 100%; }
+}
+
+.ems-day__key { display: inline-block; width: 1rem; height: 0.75rem; }
+
+.ems-day__moments {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & li { display: grid; gap: var(--space-1); padding-top: var(--space-2); border-top: var(--hairline) solid var(--color-line-strong); }
+  & p { margin: 0; }
+  & p:not(.eyebrow) { color: var(--color-muted); }
+}
+
+@media (min-width: 48rem) {
+  .ems-day__grid { grid-template-columns: 11rem minmax(0, 1fr); align-items: center; }
+  .ems-day__label { margin: 0; }
+  .ems-day__grid > span:empty { display: block; }
+  .ems-day__moments { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
