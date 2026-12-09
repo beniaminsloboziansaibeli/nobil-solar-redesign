@@ -124,6 +124,11 @@ Repository-ul este o **copie curățată** a proiectului real, cu istoric nou:
 
 Logo-ul și numele „Nobil“ aparțin clientului și apar aici cu acordul lui.
 
+## Licență
+
+Codul este sub licența [MIT](LICENSE). Excepții: numele și logo-ul „Nobil“ (ale clientului), fonturile (SIL OFL 1.1)
+și capturile site-ului live — detalii în [`LICENSE`](LICENSE).
+
 ---
 
 Concept, design și implementare: **Beniamin Slobozian-Saibeli**
